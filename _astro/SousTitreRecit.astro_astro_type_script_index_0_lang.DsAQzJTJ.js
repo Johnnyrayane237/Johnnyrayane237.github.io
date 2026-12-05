@@ -1,0 +1,1 @@
+import{t as e}from"./recit.BdVG3PGC.js";document.body.classList.contains(`accueil`)||e();
