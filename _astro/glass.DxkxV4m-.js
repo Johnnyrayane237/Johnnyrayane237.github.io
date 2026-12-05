@@ -1,4 +1,4 @@
-import{Dt as e,J as t,f as n,gt as r,ht as i,it as a,l as o,v as s,w as c}from"./world.LPWPBklD.js";import{t as l}from"./GLTFLoader.iZUwI_Re.js";var u=`
+import{Dt as e,J as t,f as n,gt as r,ht as i,it as a,l as o,v as s,w as c}from"./world.DwC0xI04.js";import{t as l}from"./GLTFLoader.qISSK9td.js";var u=`
 varying vec3 vN; varying vec3 vV;
 void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,d=`
 uniform vec3 uTint; uniform float uSide;
