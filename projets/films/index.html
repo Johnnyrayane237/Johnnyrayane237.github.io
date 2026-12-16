@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>@view-transition { navigation: auto; }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pubs et motion design — Johanne Pamegne</title>
+<meta name="description" content="Des pubs et un film de marque animés en code : HTML et GSAP avec HyperFrames, voix off ElevenLabs, son mixé à −14 LUFS pour Instagram et TikTok.">
+<link rel="canonical" href="https://johanne.vorchex.tech/projets/films/">
+<meta name="theme-color" content="#03060F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Johanne Pamegne · HORIZON">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pubs et motion design — Johanne Pamegne">
+<meta property="og:description" content="Des pubs et un film de marque animés en code : HTML et GSAP avec HyperFrames, voix off ElevenLabs, son mixé à −14 LUFS pour Instagram et TikTok.">
+<meta property="og:url" content="https://johanne.vorchex.tech/projets/films/">
+<meta property="og:image" content="https://johanne.vorchex.tech/partage/films.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pubs et motion design : la salle du projet, en particules 3D">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/clash-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/switzer.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
+  addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
+</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pages.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="https://stats.vorchex.tech/script.js" data-website-id="a0f7794c-d814-4346-a4df-8fa1e4097102" data-domains="johanne.vorchex.tech"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Pubs et motion design","headline":"Pubs et films de marque animés en code","description":"Des pubs et un film de marque animés en code : HTML et GSAP avec HyperFrames, voix off ElevenLabs, son mixé à −14 LUFS pour Instagram et TikTok.","url":"https://johanne.vorchex.tech/projets/films/","image":"https://johanne.vorchex.tech/partage/films.jpg","inLanguage":"fr","dateCreated":"2026","author":{"@type":"Person","name":"Johanne Pamegne","url":"https://johanne.vorchex.tech/","email":"mailto:johannepamegne@gmail.com","jobTitle":"Développeur en automatisation et IA","sameAs":["https://www.linkedin.com/in/johanne-pamegne-2672b63b4","https://github.com/Johnnyrayane237"],"knowsAbout":["Automatisation","n8n","Agents IA","API Claude","three.js","Sites web","Films publicitaires"],"address":{"@type":"PostalAddress","addressRegion":"Île-de-France","addressCountry":"FR"}}}</script>
+</head>
+<body class="page page-projet">
+<a class="p-evitement" href="#contenu">Aller au contenu</a>
+<div class="p-progression" aria-hidden="true"></div>
+<header class="p-entete">
+  <a class="p-marque" href="/">Johanne Pamegne<span>HORIZON</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="/projets/">Tous les projets</a>
+    <a class="p-secondaire" href="mailto:johannepamegne@gmail.com">Me confier une tâche</a>
+    <a class="p-film" href="/#dossier/films"><i aria-hidden="true"></i>Voir en 3D</a>
+  </nav>
+</header>
+<div class="p-visuel" aria-hidden="true"><img src="/media/salles/films.jpg" alt="" fetchpriority="high"></div>
+<p class="p-legende-salle mono" aria-hidden="true"><span class="rec"></span>Salle 14 / 16 · Films publicitaires · rendu du film en 3D</p>
+<main id="contenu" class="p-colonne">
+  <article class="dossier-corps p-dossier">
+  <header class="d-tete">
+    <p class="d-sur mono"><span>Dossier 13 / 13</span><span>Films publicitaires</span></p>
+    <h1 class="d-titre">Pubs et motion design</h1>
+    <p class="d-sous">Pubs et films de marque animés en code</p>
+    <p class="d-statuts mono"><span class="fort">Fonctionnel</span><span class="">2026</span></p>
+    
+    <p class="d-resume">Des pubs et un film de marque animés en code : HTML et GSAP avec HyperFrames, voix off ElevenLabs, son mixé à −14 LUFS pour Instagram et TikTok.</p>
+    <div class="d-chiffres"><div><b data-chiffre>30 s</b><span>spot 3D noir et or pour MILLENIUM BTP</span></div><div><b data-chiffre>3 min</b><span>film « Promesses tenues » (ex-DT Design)</span></div><div><b data-chiffre>6</b><span>publicités verticales 9:16 (30 s et 15 s)</span></div><div><b data-chiffre>−14 LUFS</b><span>son prêt pour les réseaux</span></div></div>
+    <nav class="d-sommaire mono" aria-label="Sommaire du dossier"><a href="#d-s0"><b>01</b>Le problème</a><a href="#d-s1"><b>02</b>Comment ça marche</a><a href="#d-s2"><b>03</b>Ce qui est construit</a><a href="#d-s3"><b>04</b>L'état réel</a><a href="#d-s4"><b>05</b>Ce qui a cassé</a><a href="#d-s5"><b>06</b>Sous le capot</a><a href="#d-s6"><b>07</b>Les preuves</a><a href="#d-s7"><b>08</b>La suite</a></nav>
+  </header>
+  <section class="d-section " id="d-s0">
+    <p class="d-num mono d-revele"><b>01</b>Le problème</p>
+    
+    <p class="d-grand d-revele">Une pub ou un film demande un script, une voix, un montage, un mixage… puis tout est refait pour chaque format. Le but : des films animés en code, que l’on peut refaire à l’identique, avec un son prêt pour les réseaux et aucune affirmation inventée sur l’entreprise.</p>
+  </section><section class="d-section d-section-etapes" id="d-s1">
+    <p class="d-num mono d-revele"><b>02</b>Comment ça marche</p>
+    <h2 class="d-revele">La boîte noire, <em>étape par étape.</em></h2>
+    <p class="d-legende mono d-revele"><span data-nature="auto">Règle écrite en code</span><span data-nature="ia">Assistée par une IA</span><span data-nature="humain">Une personne décide</span></p>
+    <ol class="d-etapes"><li class="d-moment mono d-revele">Avant de créer</li><li class="d-etape d-revele" data-i="0" data-nature="ia">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 01</span><b class="d-nature">Assistée par une IA</b></p>
+      <h3>Partir des faits</h3>
+      <p class="d-role">Les faits viennent du site et des documents de l’entreprise ; chaque média utilisé est noté avec sa source et sa licence.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Aucun avis, chiffre ou allégation inventé : c’est un critère noté dans la grille de contrôle.</p>
+      <p class="d-puces"><span>Claude Code</span></p>
+    </li><li class="d-etape d-revele" data-i="1" data-nature="humain">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 02</span><b class="d-nature">Une personne décide</b></p>
+      <h3>Valider aux arrêts prévus</h3>
+      <p class="d-role">Johanne valide à chaque arrêt : images de style, puis animatique, puis voix et musique.</p>
+      
+      
+    </li><li class="d-moment mono d-revele">Fabriquer</li><li class="d-etape d-revele" data-i="2" data-nature="ia">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 03</span><b class="d-nature">Assistée par une IA</b></p>
+      <h3>Voix, musique et bruitages</h3>
+      <p class="d-role">Voix off et bruitages générés avec ElevenLabs ; pour le film d’anniversaire, la chanson aussi, avec le minutage de chaque mot.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Une voix faite sur un compte gratuit doit être régénérée sous une offre payante avant toute diffusion payante.</p>
+      <p class="d-puces"><span>ElevenLabs</span></p>
+    </li><li class="d-etape d-revele" data-i="3" data-nature="auto">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 04</span><b class="d-nature">Règle écrite en code</b></p>
+      <h3>Animer en code</h3>
+      <p class="d-role">Chaque scène est une page HTML animée avec GSAP, rendue image par image en vidéo par HyperFrames : le même code redonne le même film.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Vérifié sur le film d’anniversaire : 5 images identiques au pixel près sur deux rendus.</p>
+      <p class="d-puces"><span>HyperFrames</span><span>GSAP</span></p>
+    </li><li class="d-etape d-revele" data-i="4" data-nature="auto">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 05</span><b class="d-nature">Règle écrite en code</b></p>
+      <h3>Mixer et normaliser le son</h3>
+      <p class="d-role">La musique baisse sous la voix. Pour les pubs, le son est normalisé autour de −14 LUFS pour Instagram et TikTok, sans réencoder l’image.</p>
+      
+      <p class="d-puces"><span>FFmpeg</span></p>
+    </li><li class="d-moment mono d-revele">Contrôler</li><li class="d-etape d-revele" data-i="5" data-nature="ia">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 06</span><b class="d-nature">Assistée par une IA</b></p>
+      <h3>Contrôle image par image</h3>
+      <p class="d-role">Une image toutes les 0,5 s et celles qui entourent chaque coupe ; vérification automatique que chaque texte a fini de sortir avant la coupe ; note sur une grille (concept, marque, image, transitions, typographie, son, technique, conformité).</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Le son est mesuré, pas écouté par l’IA : une écoute humaine reste nécessaire.</p>
+      <p class="d-puces"><span>Claude Code</span></p>
+    </li><li class="d-etape d-revele" data-i="6" data-nature="humain">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 07</span><b class="d-nature">Une personne décide</b></p>
+      <h3>Écouter et valider</h3>
+      <p class="d-role">Johanne écoute la voix et la musique avant toute livraison.</p>
+      
+      
+    </li><li class="d-moment mono d-revele">Livrer</li><li class="d-etape d-revele" data-i="7" data-nature="auto">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 08</span><b class="d-nature">Règle écrite en code</b></p>
+      <h3>Exporter chaque format</h3>
+      <p class="d-role">Versions de 30 s et 15 s en 9:16, tirées du film validé sans le modifier ; version légère pour WhatsApp quand il le faut.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Un contrôle automatique vérifie, sur les deux versions, que chaque texte a fini de s’afficher avant la coupe.</p>
+      <p class="d-puces"><span>FFmpeg</span></p>
+    </li></ol>
+  </section><section class="d-section " id="d-s2">
+    <p class="d-num mono d-revele"><b>03</b>Ce qui est construit</p>
+    <h2 class="d-revele">Ce qui existe <em>vraiment.</em></h2>
+    
+    
+    <ul class="d-liste"><li class="d-revele">Storyboard, voix off, détourage par IA, contrôle qualité</li><li class="d-revele">Tout est piloté avec Claude Code</li><li class="d-revele">Extraits dans l'atelier</li></ul>
+  </section><section class="d-section " id="d-s3">
+    <p class="d-num mono d-revele"><b>04</b>L'état réel</p>
+    <h2 class="d-revele">Au 16 décembre 2026, <em>sans arrondir.</em></h2>
+    <div class="d-etat"><div class="d-col d-termine d-revele"><p class="mono">Terminé</p><ul><li>Spot vertical de 30 s pour MILLENIUM BTP (ex-DT Design), fait le 16/12 : le programme d’apporteurs d’affaires, en plans 3D calculés avec Three.js puis montés en code avec HyperFrames, dans le noir et or de la nouvelle marque.</li><li>Film vertical « Promesses tenues » pour DT Design, aujourd’hui MILLENIUM BTP : 2 min 58 en 1080 × 1920, livré le 17/10, avec ses versions de 30 s et 15 s.</li><li>6 pubs verticales de 30 s et 15 s pour trois marques, en maquettes personnelles non commandées ; un quatrième projet en était à la validation des images de style (20/10).</li><li>Un court-métrage d’anniversaire pour un ami (3 min 24, 11/11), sur une chanson générée et calée mot à mot.</li><li>Un film de 4 min 05 pour présenter « Le Meilleur des mondes » lors d’un exposé (22/10), avec des plans 3D Blender et Three.js et des archives du domaine public.</li></ul></div><div class="d-col d-teste d-revele"><p class="mono">Testé</p><ul><li>Fichiers finaux mesurés le 30/11 : durées exactes ; « Promesses tenues » à −14,3 LUFS ; les notes de livraison donnent −14,4 à −13,9 LUFS pour les pubs.</li><li>Grilles de contrôle consignées : la pub Endro est passée de 8,3 sur 10 au premier export à 9,3 (30 s) et 9,1 (15 s).</li></ul></div><div class="d-col d-deploye d-revele"><p class="mono">Déployé</p><ul><li>Extraits visibles dans l’atelier du site : film de marque, pub 9:16, logo animé et deux intros personnelles.</li></ul></div><div class="d-col d-pas-encore d-revele"><p class="mono">Pas encore</p><ul><li>Les voix et bruitages faits sur un compte ElevenLabs gratuit doivent être régénérés avant toute diffusion payante.</li><li>Deux projets de pub attendaient encore une validation au 20/10.</li><li>Aucune diffusion n’est mesurée ici : les fichiers existent, leur audience n’est pas connue.</li></ul></div></div>
+  </section><section class="d-section " id="d-s4">
+    <p class="d-num mono d-revele"><b>05</b>Ce qui a cassé</p>
+    <h2 class="d-revele">Ce qui a cassé, <em>et ce que j'en ai appris.</em></h2>
+    <div class="d-incidents"><details class="d-incident d-revele">
+      <summary><span class="mono"></span><b class="mono corrige">Corrigé</b><h3>Un premier export à 8,3 sur 10</h3></summary>
+      <dl><dt class="mono">Le problème</dt><dd>Le premier export de la pub Endro montrait quatre défauts : une allégation posée sur le texte de l’étiquette, des étoiles qui s’effaçaient à 24 s, un plan bleu avant le vert du logo, une voix seulement 4 à 6 dB au-dessus de la musique sur les phrases courtes.</dd><dt class="mono">La cause</dt><dd>Les étoiles suivaient la durée imposée par leur composant ; les autres défauts tenaient à la mise en page et au mixage de ce premier montage.</dd><dt class="mono">L'impact</dt><dd>Livrée en l’état, la pub aurait masqué l’étiquette et laissé la voix couverte par la musique.</dd><dt class="mono">La correction</dt><dd>Allégation en haut, étoiles intégrées à la carte, virage au vert avant le logo, musique creusée de −12 dB sous la voix.</dd><dt class="mono">Ce que j'en ai appris</dt><dd>Une grille notée oblige à regarder chaque critère, pas seulement l’impression générale.</dd><dt class="mono">Pour que ça ne revienne pas</dt><dd>Le contrôle vérifie automatiquement que chaque texte a fini de sortir avant la coupe, sur les deux versions.</dd></dl>
+    </details><details class="d-incident d-revele">
+      <summary><span class="mono"></span><b class="mono corrige">Corrigé</b><h3>Une voix qui accélérait en fin de texte</h3></summary>
+      <dl><dt class="mono">Le problème</dt><dd>Pour le film du « Meilleur des mondes », la voix générée d’une seule traite accélérait en fin de texte : environ 19 caractères par seconde, contre 13 au début.</dd><dt class="mono">La cause</dt><dd>Une seule génération pour tout le texte : le débit dérivait sur la longueur.</dd><dt class="mono">L'impact</dt><dd>Les dernières scènes auraient été dites trop vite pour un exposé.</dd><dt class="mono">La correction</dt><dd>Les quatre dernières scènes ont été régénérées une par une, avec des réglages identiques.</dd><dt class="mono">Ce que j'en ai appris</dt><dd>Une voix générée se mesure : le débit se calcule, il ne s’estime pas à l’oreille.</dd><dt class="mono">Pour que ça ne revienne pas</dt><dd>Les réglages de voix sont imposés à chaque génération, puis vérifiés dans l’historique du compte.</dd></dl>
+    </details><details class="d-incident d-revele">
+      <summary><span class="mono"></span><b class="mono corrige">Corrigé</b><h3>Un plan 3D qui aurait pris 38 heures</h3></summary>
+      <dl><dt class="mono">Le problème</dt><dd>Une image test d’un plan Blender, à moitié de la résolution, a pris 570 secondes : la séquence entière était estimée à 38 heures.</dd><dt class="mono">La cause</dt><dd>Le rendu image par image dépassait de loin les 45 minutes prévues pour ce plan.</dd><dt class="mono">L'impact</dt><dd>Le film n’aurait pas été prêt pour l’exposé.</dd><dt class="mono">La correction</dt><dd>Une seule image Blender en pleine qualité et sa carte de profondeur, animées en Three.js pour un travelling en 2,5D.</dd><dt class="mono">Ce que j'en ai appris</dt><dd>Mesurer le coût d’un rendu sur une image avant de lancer la séquence.</dd><dt class="mono">Pour que ça ne revienne pas</dt><dd>Le plan suivant a suivi la même méthode : une image test chronométrée d’abord.</dd></dl>
+    </details><details class="d-incident d-revele">
+      <summary><span class="mono"></span><b class="mono corrige">Corrigé</b><h3>Une image qui ne montrait pas sa légende</h3></summary>
+      <dl><dt class="mono">Le problème</dt><dd>L’archive choisie pour montrer la chaîne de montage de Ford datait des années 1950 et ne montrait aucune chaîne ; le premier portrait retenu était une caricature.</dd><dt class="mono">La cause</dt><dd>Le titre d’une archive ne dit pas ce qu’elle montre.</dd><dt class="mono">L'impact</dt><dd>Le film aurait illustré son propos par des images qui ne le montrent pas.</dd><dt class="mono">La correction</dt><dd>Remplacée par une vraie chaîne de montage de 1936, du domaine public, légendée sans mention de Ford ; portrait remplacé par une photographie de 1917.</dd><dt class="mono">Ce que j'en ai appris</dt><dd>Une archive se regarde avant de se légender.</dd><dt class="mono">Pour que ça ne revienne pas</dt><dd>Chaque média figure dans les crédits du film, avec sa source et sa licence vérifiée.</dd></dl>
+    </details></div>
+  </section><section class="d-section " id="d-s5">
+    <p class="d-num mono d-revele"><b>06</b>Sous le capot</p>
+    <h2 class="d-revele">Les outils, <em>et leur rôle.</em></h2>
+    <ul class="d-outils"><li class="d-revele"><b>HyperFrames</b><span>Films animés écrits en HTML.</span><i class="mono">Testé</i></li><li class="d-revele"><b>GSAP</b><span>Animations pilotées au défilement.</span><i class="mono">Testé</i></li><li class="d-revele"><b>ElevenLabs</b><span>Voix de synthèse.</span><i class="mono">Testé</i></li><li class="d-revele"><b>FFmpeg</b><span>Montage, son et formats vidéo.</span><i class="mono">Testé</i></li><li class="d-revele"><b>Claude Code</b><span>Construire en pilotant une IA qui code.</span><i class="mono">Testé</i></li></ul>
+  </section><section class="d-section " id="d-s6">
+    <p class="d-num mono d-revele"><b>07</b>Les preuves</p>
+    <h2 class="d-revele">À voir <em>de vos yeux.</em></h2>
+    
+    
+    <div class="d-films"><a class="d-revele" href="/media/films/plaq-30.mp4" data-video><b>▶ PLAQ Chocolat</b><span>Pub 30 s · maquette personnelle, non commandée par la marque</span></a><a class="d-revele" href="/media/films/meilleur-des-mondes-extrait.mp4" data-video><b>▶ Le Meilleur des mondes</b><span>Court métrage, 4 min 05 · avec Donald et Yvan</span></a><a class="d-revele" href="/media/films/sessile-15.mp4" data-video><b>▶ Sessile</b><span>Pub 15 s · maquette personnelle, non commandée par la marque</span></a><a class="d-revele" href="/media/films/radar-60.mp4" data-video><b>▶ Le Radar</b><span>Film du projet, 60 s</span></a><a class="d-revele" href="/media/films/millenium-btp-30.mp4" data-video><b>▶ MILLENIUM BTP</b><span>Spot 30 s · apporteurs d'affaires, réalisé pour l'entreprise</span></a><a class="d-revele" href="/media/films/lucie-film.mp4" data-video><b>▶ Lucie · un appel, une action</b><span>Le standardiste vocal raconté en film</span></a><a class="d-revele" href="/media/films/plaq-making-of.mp4" data-video><b>▶ PLAQ · making-of</b><span>Comment la pub est construite, en code</span></a></div>
+    <p class="d-liens d-revele"><a class="bouton fantome" href="#atelier" target="_blank" rel="noopener">Voir les films dans l'atelier ↗</a></p>
+  </section><section class="d-section " id="d-s7">
+    <p class="d-num mono d-revele"><b>08</b>La suite</p>
+    <h2 class="d-revele">Ce qui <em>vient ensuite.</em></h2>
+    <ol class="d-suite"><li class="d-revele">Régénérer les voix sous une offre payante avant toute diffusion payante.</li><li class="d-revele">Finir les deux pubs qui attendaient une validation.</li><li class="d-revele">Montrer d’autres films dans l’atelier du site, avec l’accord des personnes qui y apparaissent.</li></ol>
+  </section>
+  <footer class="d-pied">
+    <p class="d-note">Chaque fait vient du registre du portfolio en ligne et renvoie à ses preuves. Quand un projet tourne pour une entreprise fictive, le dossier le dit.</p>
+    <div class="d-nav"><a href="/projets/sites/"><span class="mono">← Dossier précédent</span><b>Sites et outils web</b></a><a href="/projets/encaisse/"><span class="mono">Dossier suivant →</span><b>Encaisse 2, l’agence IA d’une maison de parfums</b></a></div>
+    <div class="actions"><a class="bouton" href="mailto:johannepamegne@gmail.com">Me confier une tâche</a><a class="bouton fantome" href="/#dossier/films">Voir ce projet dans le film 3D</a></div>
+  </footer></article>
+</main>
+<footer class="p-pied">
+  <div><p class="p-signature">Johanne Pamegne</p><p class="mono">Automatisation &amp; IA · sites web · films publicitaires</p></div>
+  <nav aria-label="Liens utiles">
+    <a href="/">Le film 3D</a>
+    <a href="/projets/">Tous les projets</a>
+    <a href="mailto:johannepamegne@gmail.com">johannepamegne@gmail.com</a>
+    <a href="https://www.linkedin.com/in/johanne-pamegne-2672b63b4" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/Johnnyrayane237" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="/media/cv-johanne-pamegne.pdf">CV (PDF)</a>
+    <a href="/mentions-legales/">Mentions légales</a>
+  </nav>
+  <p class="p-droits mono"><span>© 2026 Johanne Pamegne</span><span>Écrit à la main, en code · aucun cookie, aucun traceur publicitaire</span></p>
+</footer>
+<div class="p-visionneuse" role="dialog" aria-modal="true" aria-label="Visionneuse" hidden>
+  <button type="button" class="p-fermer mono">Fermer ✕</button>
+  <button type="button" class="p-precedent" aria-label="Image précédente">←</button>
+  <figure class="p-scene"></figure>
+  <button type="button" class="p-suivant" aria-label="Image suivante">→</button>
+</div>
+<script src="/js/pages.js" defer></script>
+</body>
+</html>
