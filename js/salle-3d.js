@@ -2,12 +2,13 @@
 // un lien vers le dossier complet du projet et un retour au film sur le même plan.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { creerPost } from './post.js';
+import { creerPost, optiqueStudio } from './post.js';
 import { construireFormes, LIEUX, ORDRE_FORMES, COLONNES, FLUX } from './formes.js';
 import { PLANS } from './contenu.js';
 import { DOSSIERS } from './dossiers-donnees.js';
 import { boitesObstacles, rectsObstacles } from './etiquettes.js';
 import { creerRobots } from './robots.js';
+import { creerDecor } from './decor.js';
 
 const $ = (s) => document.querySelector(s);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -82,13 +83,44 @@ const nuage = new THREE.Points(geo, new THREE.ShaderMaterial({
 nuage.frustumCulled = false;
 scene.add(nuage);
 
-// la même optique de cinéma que le film : halo, vignette, grain, reflet anamorphique
+// l'optique du film (halo, vignette, grain), réglée pour les matières : laque, porcelaine, verre
 const post = creerPost(rendu, scene, camera);
+// une puce graphique modeste commence directement sur un réglage léger, pour ne jamais saccader au démarrage
+const puce = (() => { try { const gl = rendu.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); } catch { return ''; } })();
+const modeste = /Intel.*(HD|UHD) Graphics|SwiftShader|Basic Render/i.test(puce);
+optiqueStudio(rendu, post, petit || tactile || modeste ? 0 : 4);
 const compo = post.compo;
+// la qualité s'adapte à la machine : on part du meilleur rendu, et si l'image saccade on allège
+// d'abord le lissage des contours, puis la finesse ; jamais le contenu
+const PALIERS = [{ lissage: 4, finesse: 1.5 }, { lissage: 2, finesse: 1.25 }, { lissage: 0, finesse: 1.25 }, { lissage: 0, finesse: 1 }, { lissage: 0, finesse: 0.82 }, { lissage: 0, finesse: 0.7 }];
+if (petit || tactile) PALIERS[2].finesse = 1.5; // un écran de téléphone est très dense
+let palier = petit || tactile || modeste ? (modeste ? 3 : 2) : 0, mesureImages = 0, mesureTemps = 0, repos = 1.5;
+function appliquerPalier() {
+  const { lissage, finesse } = PALIERS[palier], ratio = Math.min(devicePixelRatio, finesse);
+  post.u.uLisse.value = lissage ? 0 : 1;
+  decor.simplifier(palier >= 4);
+  for (const c of [compo.renderTarget1, compo.renderTarget2]) if (c.samples !== lissage) { c.samples = lissage; c.dispose(); }
+  if (Math.abs(ratio - rendu.getPixelRatio()) > 0.01) { rendu.setPixelRatio(ratio); compo.setPixelRatio(ratio); u.uRatio.value = ratio; cadrer(); }
+}
+function surveillerFluidite(dt) {
+  if (CAPTURE || document.hidden || palier >= PALIERS.length - 1) return;
+  // une longue pause = fenêtre cachée ou page occupée à charger, pas une machine lente : on ne la compte pas
+  if (dt > 0.25) return;
+  if (repos > 0) { repos -= dt; mesureImages = mesureTemps = 0; return; }
+  mesureImages++; mesureTemps += dt;
+  if (mesureTemps < 2) return;
+  const ips = mesureImages / mesureTemps;
+  mesureImages = mesureTemps = 0;
+  if (ips < (palier < 2 ? 40 : 27)) { palier += ips < 20 && palier < 2 ? 2 : 1; appliquerPalier(); repos = 1.2; }
+}
 
 // les robots : Rhonda et ses agents, les étapes de code et les humains, qui se passent le travail (js/robots.js)
-const robots = creerRobots(scene, rendu, camera);
+const robots = creerRobots(scene, rendu, camera, { leger: petit });
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// le lieu : un tableau par projet, qui vit au rythme de la scène (js/decor.js)
+const decor = creerDecor(scene, { petit, calme: mouvementReduit, films: !CAPTURE });
+robots.surArrivee = (p, teinte) => decor.frapper(p, teinte);
+robots.surPret = () => montrerEtiquettes(SALLES[courante]);
 // le sous-titre de la scène : qui confie quoi à qui
 const sousTitre = $('#sous-titre');
 let minuterieSousTitre;
@@ -109,6 +141,7 @@ let zones = [], vueY = null, vueCible = 0;
 function mesurerZones() {
   document.documentElement.style.setProperty('--bas-salle', `${$('#bas-salle').offsetHeight}px`);
   zones = ['#entete-salle', '#bas-salle', '#sortie', '.barre-salle .marque', '#sous-titre .st-texte'].map((s) => { const r = $(s).getBoundingClientRect(); return { x0: r.left - 10, y0: r.top - 10, x1: r.right + 10, y1: r.bottom + 10 }; });
+  decor.fiche($('#entete-salle').getBoundingClientRect(), innerWidth, innerHeight);
   const bas = $('#bas-salle').offsetHeight;
   // sur ordinateur la fiche est à gauche : on remonte seulement la scène ; sur téléphone elle occupe le haut
   vueCible = innerWidth > 820 ? bas * 0.45 : (bas - $('#entete-salle').getBoundingClientRect().bottom) / 2;
@@ -125,7 +158,7 @@ function cadrer() {
   camera.aspect = a;
   rendu.setSize(W, H, !CAPTURE);
   compo.setSize(W, H);
-  post.u.uRes.value.set(W, H);
+  post.u.uRes.value.set(W * rendu.getPixelRatio(), H * rendu.getPixelRatio());
   u.uEchelle.value = THREE.MathUtils.clamp(H / (2 * Math.tan(demi)) / 875, 0.8, 1.8);
   if (CAPTURE) { camera.setViewOffset(W, H, -W * CDECAL, 0, W, H); camera.updateProjectionMatrix(); return; }
   mesurerZones();
@@ -195,25 +228,28 @@ function montrerEtiquettes(salle) {
     // un robot sur le poste : l'étiquette passe au-dessus de sa tête, ou à côté de lui
     const r = robots.poste(e.n);
     const ecart = e.cote === 'droite' ? V3(0.36 + (r ? r.dx + r.large : 0), e.dy ?? 0, 0) : e.cote === 'gauche' ? V3(-0.36 + (r ? r.dx - r.large : 0), e.dy ?? 0, 0) : V3(r ? r.dx : 0, r ? r.haut : e.dy ?? 0.32, 0);
-    etiquettes.push({ el, p: lieu[e.n].clone().add(ecart), cote: e.cote, w: el.offsetWidth, h: el.offsetHeight, d: 0, o: 0 });
+    etiquettes.push({ el, n: e.n, p: lieu[e.n].clone().add(ecart), cote: e.cote, w: el.offsetWidth, h: el.offsetHeight, d: 0, o: 0 });
   }
 }
 const ESSAIS = [0, -1, 1, -2, 2];
 const pt = new THREE.Vector3();
 function placerEtiquettes() {
-  const W = innerWidth, H = innerHeight, occupe = zones.concat(rectsObstacles(boites, camera, W, H));
+  const W = innerWidth, H = innerHeight, occupe = zones.concat(rectsObstacles(boites, camera, W, H)), cadres = robots.cadres(W, H);
   for (const e of etiquettes) {
     pt.copy(e.p).project(camera);
     const sx = (pt.x + 1) / 2 * W, sy = (1 - pt.y) / 2 * H;
+    const sien = cadres.find((c) => c.n === e.n), autres = cadres.filter((c) => c !== sien);
+    // celui qui passe derrière un autre se tait un instant
+    const masque = sien && autres.some((c) => c.d < sien.d && (sien.x0 + sien.x1) / 2 > c.x0 && (sien.x0 + sien.x1) / 2 < c.x1 && sien.y0 < c.y1 && sien.y1 > c.y0);
     let place = null;
-    if (pt.z < 1 && sx > -30 && sx < W + 30 && sy > 0 && sy < H) {
+    if (!masque && pt.z < 1 && sx > -30 && sx < W + 30 && sy > 0 && sy < H) {
       let x = e.cote === 'droite' ? sx + 4 : e.cote === 'gauche' ? sx - 4 - e.w : sx - e.w / 2;
       x = Math.min(Math.max(x, 8), W - e.w - 8);
       const y0 = e.cote ? sy - e.h / 2 : sy - e.h - 2;
       for (const d of [0, e.d, ...ESSAIS]) {
         const y = y0 + d * (e.h + 4);
         if (y < 4 || y + e.h > H - 4) continue;
-        if (occupe.every((o) => x + e.w + 3 <= o.x0 || x - 3 >= o.x1 || y + e.h + 3 <= o.y0 || y - 3 >= o.y1)) { place = { x0: x, y0: y, x1: x + e.w, y1: y + e.h }; e.d = d; break; }
+        if (occupe.concat(autres).every((o) => x + e.w + 3 <= o.x0 || x - 3 >= o.x1 || y + e.h + 3 <= o.y0 || y - 3 >= o.y1)) { place = { x0: x, y0: y, x1: x + e.w, y1: y + e.h }; e.d = d; break; }
       }
     }
     if (place) { occupe.push(place); e.el.style.transform = `translate(${place.x0.toFixed(1)}px, ${place.y0.toFixed(1)}px)`; }
@@ -241,6 +277,8 @@ function aller(k, manuel = false) {
   const avant = courante; courante = k; camLibre = false; dernierChangement = performance.now();
   u.uFa.value = index[SALLES[avant].forme]; u.uFb.value = index[SALLES[k].forme]; u.uF.value = 0;
   if (CAPTURE) { u.uFa.value = u.uFb.value; u.uF.value = 1; }
+  const [vp, vc] = VUES[SALLES[k].forme];
+  decor.aller(SALLES[k].forme, { net: CAPTURE, azimut: Math.atan2(vc[0] - vp[0], vp[2] - vc[2]), vue: vp, voisines: [SALLES[(k + 1) % SALLES.length].forme, SALLES[(k + SALLES.length - 1) % SALLES.length].forme] });
   vueBase = VUES[SALLES[k].forme]; const [p, c] = vueBase; posCible.set(...p); viseeCible.set(...c);
   robots.cacher(); bCine.hidden = true;
   // la fiche s'efface puis revient avec la nouvelle salle
@@ -302,9 +340,11 @@ if (depart > 0) {
   camera.position.copy(posCible); visee.copy(viseeCible); commandes.target.copy(visee);
 } else aller(0);
 
+if (palier && !CAPTURE) appliquerPalier();
 const horloge = new THREE.Clock();
 function boucle() {
-  const dt = Math.min(horloge.getDelta(), 0.05), t = horloge.elapsedTime;
+  const ecoule = horloge.getDelta(), dt = Math.min(ecoule, 0.05), t = horloge.elapsedTime;
+  surveillerFluidite(Math.min(ecoule, 0.5));
   u.uTemps.value = t;
   post.u.uTemps.value = t;
   u.uF.value = Math.min(1, u.uF.value + dt / 2.4);
@@ -323,6 +363,10 @@ function boucle() {
   if (auto && (robots.actif ? robots.fini(5) : performance.now() - dernierChangement > 7500)) aller((courante + 1) % SALLES.length);
   if (!CAPTURE && Math.abs(vueCible - vueY) > 0.5) poserVue(vueY + (vueCible - vueY) * (1 - Math.exp(-dt * 3)));
   camera.updateMatrixWorld();
+  decor.maj(dt, t, camera, robots.vol(), rendu);
+  // avec les robots, un halo discret qui respecte les matières ; sans eux, les particules retrouvent tout leur éclat
+  const doux = 1 - Math.exp(-dt * 1.8), seul = robots.actif ? 0 : 1, L = post.lueur;
+  L.threshold += ((seul ? 0.22 : 0.82) - L.threshold) * doux; L.strength += ((seul ? 0.62 : 0.34) - L.strength) * doux;
   if (!CAPTURE) placerEtiquettes();
   compo.render();
   requestAnimationFrame(boucle);

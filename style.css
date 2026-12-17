@@ -104,7 +104,7 @@ body.en-intermede { --entracte: 0; transition-duration: .35s; }
 .sur { color: var(--bleu-clair); display: flex; align-items: center; gap: 10px; margin-bottom: clamp(14px, 2.6vh, 24px); font-size: 10px; line-height: 1.6; }
 .pastille { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--menthe); box-shadow: 0 0 10px var(--menthe); }
 .titre { font-family: 'Clash'; font-weight: 500; font-size: clamp(56px, min(9.4vw, 15.5vh), 150px); line-height: .86; letter-spacing: -.035em; display: grid; }
-.titre .l:last-child { padding-left: .5em; background: linear-gradient(100deg, #fff 20%, var(--bleu-clair) 55%, var(--bleu) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.titre .l:last-child { padding: 0 .06em .16em .5em; margin-bottom: -.16em; background: linear-gradient(100deg, #fff 20%, var(--bleu-clair) 55%, var(--bleu) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .chapeau { margin-top: clamp(18px, 3.4vh, 30px); font-size: clamp(16px, 1.45vw, 20px); line-height: 1.45; color: var(--glace); max-width: 32ch; }
 .trois { margin-top: clamp(20px, 3.6vh, 32px); display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--glace); }
 .trois button { font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit; padding: 4px 0; transition: color .3s; }

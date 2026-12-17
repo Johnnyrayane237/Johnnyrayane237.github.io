@@ -29,11 +29,19 @@
   addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
   addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
 </script>
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/pages.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/style.css?v=b9d14481">
+<link rel="stylesheet" href="/pages.css?v=cf8a06d4">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('horizon:entree')===location.pathname)document.documentElement.classList.add('entree');sessionStorage.removeItem('horizon:entree')}catch(e){}for(const n of ['pageswap','pagereveal'])addEventListener(n,(e)=>{const v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach((p)=>p&&p.catch(()=>{}))})</script>
 <script defer src="https://stats.vorchex.tech/script.js" data-website-id="a0f7794c-d814-4346-a4df-8fa1e4097102" data-domains="johanne.vorchex.tech"></script>
 
+<script type="importmap">
+{ "imports": {
+  "/js/pages-vivantes.js": "/js/pages-vivantes.js?v=29020ada",
+  "/js/relief.js": "/js/relief.js?v=4ec42360",
+  "/js/lieux.js": "/js/lieux.js?v=3cbebbb8",
+  "/js/activite-n8n.js": "/js/activite-n8n.js?v=de149251"
+} }
+</script>
 </head>
 <body class="page page-texte">
 <a class="p-evitement" href="#contenu">Aller au contenu</a>
@@ -87,6 +95,6 @@
   </nav>
   <p class="p-droits mono"><span>© 2026 Johanne Pamegne</span><span>Écrit à la main, en code · aucun cookie, aucun traceur publicitaire</span></p>
 </footer>
-<script src="/js/pages.js" defer></script>
+<script src="/js/pages.js?v=b2fd6b02" defer></script>
 </body>
 </html>

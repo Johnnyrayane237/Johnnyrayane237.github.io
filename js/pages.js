@@ -38,7 +38,7 @@
 
   // ---- l'étape lue (celle qui passe un peu au-dessus du milieu de l'écran), et la barre de lecture
   const etapes = $$('.d-etape'), barre = $('.p-progression');
-  let attente = false;
+  let attente = false, lue = -1;
   const suivre = () => {
     attente = false;
     const ligne = innerHeight * 0.55;
@@ -47,6 +47,8 @@
     const zone = $('.d-section-etapes')?.getBoundingClientRect();
     if (zone && (zone.bottom < innerHeight * 0.3 || zone.top > innerHeight * 0.75)) actif = -1;
     etapes.forEach((el) => el.classList.toggle('actif', Number(el.dataset.i) === actif));
+    // le lieu répond à chaque nouvelle étape lue (js/pages-vivantes.js)
+    if (actif !== lue) { lue = actif; if (actif >= 0) dispatchEvent(new CustomEvent('horizon:etape', { detail: { i: actif, nature: etapes[actif]?.dataset.nature } })); }
     if (barre) {
       const max = document.documentElement.scrollHeight - innerHeight;
       barre.style.transform = `scaleX(${max > 0 ? (scrollY / max).toFixed(4) : 0})`;
@@ -105,23 +107,6 @@
     });
   }
 
-  // ---- 404 : un ciel de particules en 2D (aucune 3D nécessaire)
-  const ciel = $('.p-etoiles');
-  if (ciel && !reduit) {
-    const ctx = ciel.getContext('2d'), points = [];
-    const taille = () => { ciel.width = innerWidth * devicePixelRatio; ciel.height = innerHeight * devicePixelRatio; };
-    taille(); addEventListener('resize', taille);
-    for (let k = 0; k < 220; k++) points.push({ x: Math.random(), y: Math.random(), z: Math.random(), v: 0.2 + Math.random() * 0.8 });
-    const dessiner = (t) => {
-      ctx.clearRect(0, 0, ciel.width, ciel.height);
-      for (const p of points) {
-        const x = ((p.x + t * 0.000006 * p.v) % 1) * ciel.width, y = p.y * ciel.height, r = (0.4 + p.z * 1.4) * devicePixelRatio;
-        ctx.globalAlpha = 0.25 + 0.6 * p.z * (0.6 + 0.4 * Math.sin(t * 0.001 * p.v + p.x * 9));
-        ctx.fillStyle = p.z > 0.8 ? '#8DB8FF' : '#2F80FF';
-        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-      }
-      requestAnimationFrame(dessiner);
-    };
-    requestAnimationFrame(dessiner);
-  }
+  // ---- les lieux de la Station Horizon, vivants derrière le texte (une image fixe suffit si la machine ne suit pas)
+  if ($('.p-visuel[data-lieu], .p-rotonde, .p-machines, .p-ciel')) import('/js/pages-vivantes.js').then((m) => m.animer({ calme: reduit })).catch(() => {});
 })();

@@ -9,9 +9,13 @@ html:not(.js) .d-etape.d-revele { opacity: 1; }
 .p-evitement { position: absolute; left: 12px; top: -60px; z-index: 40; padding: 10px 16px; border-radius: 999px; background: var(--bleu); color: #fff; }
 .p-evitement:focus { top: 12px; }
 
+/* d'une page à l'autre, un fondu plutôt qu'un écran noir (les navigateurs qui ne savent pas faire changent de page comme d'habitude) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
 /* ---------- en-tête ---------- */
 .p-entete { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px var(--marge);
-  background: linear-gradient(rgba(3, 6, 15, .92), rgba(3, 6, 15, .55) 70%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  background: linear-gradient(rgba(3, 6, 15, .94), rgba(3, 6, 15, .74) 48%, rgba(3, 6, 15, .28) 80%, transparent); }
 .p-marque { font-family: 'Clash'; font-weight: 500; font-size: 17px; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .p-marque span { font-family: 'Plex'; font-size: 10px; letter-spacing: .2em; color: var(--bleu-clair); }
 .p-entete nav { display: flex; align-items: center; gap: clamp(10px, 2vw, 26px); font-size: 14px; }
@@ -23,16 +27,17 @@ html:not(.js) .d-etape.d-revele { opacity: 1; }
 .p-entete .p-film:hover { border-color: var(--bleu-clair); background: rgba(47, 128, 255, .14); }
 .p-progression { position: fixed; left: 0; top: 0; z-index: 31; height: 2px; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--bleu), var(--bleu-clair)); box-shadow: 0 0 12px var(--bleu); }
 
-/* ---------- le visuel de la salle 3D, à droite, comme dans le film ---------- */
-.p-visuel { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-  background: radial-gradient(55% 55% at 72% 50%, rgba(47, 128, 255, .22), transparent 70%); }
-.p-visuel img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; object-position: 70% 50%; opacity: 0; transition: opacity 1.6s var(--courbe);
-  animation: p-respire 22s ease-in-out infinite alternate; will-change: transform; }
+/* ---------- les lieux de la Station Horizon : l'image fixe, et par-dessus elle le lieu vivant (js/relief.js), au même cadrage ---------- */
+.p-relief { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.p-visuel img, .p-rotonde-image img, .p-machines-image img, .p-ciel img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.35) contrast(1.04); }
+/* une page projet : le cœur du lieu est au milieu de la partie libre, à droite du texte */
+.p-visuel { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(55% 55% at 72% 50%, rgba(47, 128, 255, .16), transparent 70%); }
+.p-visuel img { left: calc(var(--colonne) / 2); object-position: 50% 96%; opacity: 0; transition: opacity 1.2s var(--courbe); }
 .p-visuel img.charge { opacity: 1; }
+.entree .p-visuel img { opacity: 1; transition: none; } /* on arrive par une porte de la rotonde : la salle est déjà là */
 .p-visuel::after { content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, var(--nuit) 0%, rgba(3, 6, 15, .94) calc(var(--colonne) * .82), rgba(3, 6, 15, .35) calc(var(--colonne) + 8vw), rgba(3, 6, 15, .15)),
-    linear-gradient(transparent 70%, rgba(3, 6, 15, .8)), radial-gradient(120% 90% at 70% 50%, transparent 55%, rgba(3, 6, 15, .7)); }
-@keyframes p-respire { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.07) translate3d(-1.2%, -1%, 0); } }
+  background: linear-gradient(90deg, rgba(3, 6, 15, .96) 0%, rgba(3, 6, 15, .88) calc(var(--colonne) * .74), rgba(3, 6, 15, .34) calc(var(--colonne) + 2vw), transparent calc(var(--colonne) + 16vw)),
+    linear-gradient(transparent 78%, rgba(3, 6, 15, .72)); }
 .p-legende-salle { position: fixed; right: var(--marge); bottom: 26px; z-index: 2; display: flex; align-items: center; gap: 10px; color: var(--glace); font-size: 10px; opacity: .8; }
 .p-legende-salle .rec { width: 7px; height: 7px; border-radius: 50%; background: var(--bleu); box-shadow: 0 0 10px var(--bleu); }
 
@@ -65,12 +70,46 @@ html:not(.js) .d-etape.d-revele { opacity: 1; }
 .p-sans3d b { color: var(--blanc); font-weight: 500; }
 
 /* ---------- tous les projets ---------- */
-.p-tous { position: relative; z-index: 2; padding: clamp(120px, 18vh, 170px) var(--marge) 40px; }
-.p-intro { max-width: 980px; }
-.p-intro .p-sur { color: var(--bleu-clair); }
-.p-intro h1 { margin-top: 22px; font-family: 'Clash'; font-weight: 500; font-size: clamp(46px, 7.4vw, 118px); line-height: .94; letter-spacing: -.035em; }
-.p-intro h1 em { letter-spacing: -.02em; }
-.p-intro > p:not(.mono):not(.p-sans3d) { margin-top: 26px; max-width: 60ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: var(--glace); }
+.p-tous { position: relative; z-index: 2; padding: 0 var(--marge) 40px; }
+/* la rotonde aux treize portes : chaque porte est un vrai lien, posé sur sa porte par js/pages-vivantes.js */
+.p-rotonde { position: relative; height: 100vh; height: 100svh; min-height: 600px; margin: 0 calc(-1 * var(--marge)); overflow: hidden; }
+.p-rotonde-image { position: absolute; inset: 0; overflow: hidden; }
+.p-rotonde-image img { object-position: 50% 12%; }
+.p-rotonde::before, .p-rotonde::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; transition: opacity .6s; }
+.p-rotonde::before { top: 0; height: 52%; background: radial-gradient(70% 90% at 50% 18%, rgba(3, 6, 15, .78), transparent 78%), linear-gradient(rgba(3, 6, 15, .5), transparent); }
+.p-rotonde::after { bottom: 0; height: 34%; background: linear-gradient(transparent, rgba(3, 6, 15, .55) 45%, var(--nuit)); }
+.p-rotonde-texte { position: absolute; z-index: 3; top: clamp(88px, 13.5vh, 156px); left: var(--marge); right: var(--marge); display: grid; justify-items: center; text-align: center; pointer-events: none; transition: opacity .45s, transform .9s var(--courbe); }
+.p-rotonde-texte .p-sur { color: var(--bleu-clair); }
+.p-rotonde-texte h1 { margin-top: 16px; font-family: 'Clash'; font-weight: 500; font-size: clamp(40px, min(6.2vw, 12.2vh), 108px); line-height: .96; letter-spacing: -.035em; text-shadow: 0 0 60px rgba(3, 6, 15, .9); }
+.p-rotonde-texte h1 em { letter-spacing: -.02em; }
+.p-rotonde-phrase { margin-top: 18px; font-size: clamp(15px, 1.2vw, 18px); color: var(--glace); text-shadow: 0 0 24px var(--nuit); }
+.p-rotonde-texte .p-sans3d { text-align: left; background: rgba(6, 14, 34, .86); }
+.p-sans3d.vu + .p-rotonde-phrase { display: none; }
+.p-portes { list-style: none; opacity: 0; transition: opacity 1s .2s; }
+.p-rotonde.posee .p-portes { opacity: 1; }
+.js .p-porte { position: absolute; left: 0; top: 0; z-index: 2; display: block; will-change: transform; border-radius: 999px 999px 4px 4px; -webkit-tap-highlight-color: transparent; }
+.p-porte::before { content: ''; position: absolute; inset: -14px -9px -10px; } /* la porte se laisse attraper un peu plus large qu'elle n'est */
+.p-porte:focus-visible { outline: 2px solid var(--bleu-clair); outline-offset: 5px; }
+.p-porte i { position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translateX(-50%); font-style: normal; font-size: 10px; letter-spacing: .12em; color: var(--glace); opacity: .5; transition: opacity .4s, color .4s; }
+.p-porte.ouverte i { opacity: 1; color: #fff; text-shadow: 0 0 14px var(--bleu); }
+.p-porte::after { content: ''; position: absolute; left: 50%; top: calc(100% + 4px); width: 1px; height: 26px; background: linear-gradient(var(--blanc), rgba(141, 184, 255, .15)); transform: scaleY(0); transform-origin: top; transition: transform .5s var(--courbe); }
+.p-porte.ouverte::after { transform: none; }
+.p-porte-nom { position: absolute; left: 50%; top: calc(100% + 38px); display: grid; gap: 6px; width: min(300px, 84vw); margin-left: max(-150px, -42vw); text-align: center; pointer-events: none; opacity: 0; transform: translate(var(--dx, 0), 10px); transition: opacity .35s, transform .6s var(--courbe); }
+.p-porte.ouverte .p-porte-nom { opacity: 1; transform: translate(var(--dx, 0), 0); }
+.p-porte-nom small { color: var(--bleu-clair); font-size: 9.5px; }
+.p-porte-nom b { font-family: 'Clash'; font-weight: 500; font-size: clamp(22px, 2vw, 30px); line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 0 26px var(--nuit); }
+.p-porte-nom > span { font-size: 13.5px; line-height: 1.4; color: var(--glace); text-shadow: 0 0 18px var(--nuit); }
+/* on franchit une porte : le texte s'efface, la salle prend tout l'écran */
+.p-rotonde.franchie { cursor: progress; }
+.p-rotonde.franchie .p-rotonde-texte { opacity: 0; transform: translateY(-16px); }
+.p-rotonde.franchie .p-portes { opacity: 0; transition: opacity .35s; }
+.p-rotonde.franchie::before, .p-rotonde.franchie::after { opacity: 0; }
+html:not(.js) .p-portes { position: relative; z-index: 2; opacity: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; padding: 46vh var(--marge) 0; }
+html:not(.js) .p-rotonde { height: auto; } html:not(.js) .p-porte-nom, html:not(.js) .p-porte i { position: static; opacity: 1; transform: none; margin: 0; text-align: left; }
+html:not(.js) .p-porte::after, html:not(.js) .p-porte::before { display: none; }
+
+.p-intro { position: relative; max-width: 980px; padding-top: 10px; }
+.p-intro > p { max-width: 60ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: var(--glace); }
 .p-intro .actions { margin-top: 30px; }
 .p-chiffres-cles { margin-top: clamp(40px, 7vh, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--trait); }
 .p-chiffres-cles div { padding: 20px 18px 20px 0; border-bottom: 1px solid var(--trait); }
@@ -110,15 +149,23 @@ html:not(.js) .d-etape.d-revele { opacity: 1; }
 .p-texte a:hover { color: var(--blanc); border-color: var(--blanc); }
 .p-texte strong { color: var(--blanc); font-weight: 500; }
 
-/* ---------- 404 ---------- */
-.p-404 { position: relative; z-index: 2; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 120px var(--marge) 60px; text-align: center; }
-.p-404 .p-code { font-family: 'Clash'; font-weight: 500; font-size: clamp(120px, 26vw, 360px); line-height: .8; letter-spacing: -.06em;
-  background: linear-gradient(180deg, var(--blanc), var(--bleu) 70%, transparent); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(47, 128, 255, .35)); }
+/* ---------- 404 : la passerelle ; le zéro est la porte, tout au bout ---------- */
+.page-404 { overflow-x: hidden; }
+.p-ciel { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.p-ciel img { object-position: 50% 50%; }
+.p-ciel::after { content: ''; position: absolute; inset: 0; background: radial-gradient(46% 34% at 50% 80%, rgba(3, 6, 15, .62), transparent), linear-gradient(transparent 78%, rgba(3, 6, 15, .5)); }
+.p-404 { --ligne: 47vh; --haut: clamp(130px, 31vh, 330px); position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; padding: calc(var(--ligne) + var(--haut) * .5 + 22px) var(--marge) 40px; text-align: center; }
+.p-404 .p-code { position: absolute; left: 50%; top: var(--ligne); display: flex; align-items: center; gap: clamp(10px, 2.2vw, 34px); height: var(--haut); transform: translate(-50%, -50%); font-family: 'Clash'; font-weight: 500; font-size: calc(var(--haut) * 1.22); line-height: .8; letter-spacing: -.05em; }
+.p-404 .p-code span { background: linear-gradient(180deg, var(--blanc), var(--bleu-clair) 46%, rgba(47, 128, 255, .28)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 34px rgba(47, 128, 255, .45)); }
+.p-404 .p-zero { display: block; width: calc(var(--haut) * .60); height: calc(var(--haut) * .96); border: 2px solid rgba(207, 224, 255, .9); border-radius: 999px;
+  box-shadow: 0 0 34px rgba(47, 128, 255, .75), 0 0 110px rgba(47, 128, 255, .35), inset 0 0 46px rgba(47, 128, 255, .38); transition: box-shadow .7s, border-color .5s, transform .9s var(--courbe); animation: p-porte-appel 5.2s ease-in-out infinite; }
+.p-404 .p-zero:hover, .page-404:has(.bouton[data-porte-film]:hover, .bouton[data-porte-film]:focus-visible) .p-zero { border-color: #fff; transform: scale(1.05); box-shadow: 0 0 60px rgba(47, 128, 255, 1), 0 0 170px rgba(47, 128, 255, .6), inset 0 0 70px rgba(141, 184, 255, .55); }
+@keyframes p-porte-appel { 50% { box-shadow: 0 0 48px rgba(47, 128, 255, .95), 0 0 140px rgba(47, 128, 255, .48), inset 0 0 58px rgba(47, 128, 255, .5); } }
+.p-404-texte { display: grid; justify-items: center; gap: 14px; text-shadow: 0 0 22px var(--nuit); }
 .p-404 h1 { font-family: 'Clash'; font-weight: 500; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.02em; }
-.p-404 p:not(.mono) { color: var(--glace); max-width: 46ch; line-height: 1.6; }
+.p-404 p:not(.mono):not(.p-code) { color: var(--glace); max-width: 50ch; line-height: 1.55; }
 .p-404 .mono { color: var(--bleu-clair); }
-.p-404 .actions { justify-content: center; }
-.p-etoiles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.p-404 .actions { justify-content: center; margin-top: 4px; }
 
 /* ---------- visionneuse (captures n8n et films) ---------- */
 .p-visionneuse { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 70px 20px 30px; background: rgba(3, 6, 15, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -138,7 +185,7 @@ html:not(.js) .d-etape.d-revele { opacity: 1; }
   .p-entete { padding: 14px var(--marge); }
   .p-entete nav .p-secondaire { display: none; }
   .p-visuel { position: absolute; height: 62vh; inset: 0 0 auto 0; }
-  .p-visuel img { object-position: 60% 50%; }
+  .p-visuel img { left: 0; }
   .p-visuel::after { background: linear-gradient(rgba(3, 6, 15, .55), rgba(3, 6, 15, .2) 30%, rgba(3, 6, 15, .75) 70%, var(--nuit)); }
   .p-legende-salle { display: none; }
   .p-dossier.dossier-corps { padding-top: 34vh; }
@@ -163,9 +210,19 @@ html:not(.js) .d-etape.d-revele { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .p-visuel img, .p-entete .p-film i { animation: none; }
+  .p-entete .p-film i, .p-404 .p-zero { animation: none; }
 }
 
-/* le pouls réel du serveur sur la page des projets */
+/* le pouls réel du serveur sur la page des projets : la salle des machines bat une fois par heure relevée */
+.p-machines { position: relative; margin-left: calc(-1 * var(--marge)); margin-right: calc(-1 * var(--marge)); padding: clamp(70px, 11vh, 120px) var(--marge) 0; }
+.p-machines > * { position: relative; z-index: 1; }
+.p-machines .p-machines-image { position: absolute; z-index: 0; inset: 0 0 auto; height: min(112vh, 62vw + 200px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 62%, transparent 98%); mask-image: linear-gradient(transparent, #000 16%, #000 62%, transparent 98%); }
+.p-machines-image img { object-position: 50% 42%; }
+.p-battement { display: grid; gap: 8px; justify-items: center; min-height: 46px; margin: clamp(300px, 56vh, 620px) 0 30px; text-align: center; opacity: 0; transition: opacity 1s; }
+.p-machines.vivante .p-battement { opacity: 1; }
+.p-battement b { font-family: 'Clash'; font-weight: 500; font-size: clamp(22px, 2.2vw, 34px); letter-spacing: -.02em; text-transform: none; text-shadow: 0 0 26px var(--nuit); }
+.p-battement span { color: var(--glace); font-size: 10.5px; }
 .p-pouls-corps { max-width: none; }
 .p-pouls-corps .d-pouls-graphe svg { height: 150px; }
+.p-pouls-corps .d-pouls-graphe rect { transition: fill .9s; }
+.p-pouls-corps .d-pouls-graphe rect.bat { fill: #fff; transition: none; filter: drop-shadow(0 0 2px var(--bleu-clair)); }

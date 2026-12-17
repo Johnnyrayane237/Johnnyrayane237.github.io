@@ -14,6 +14,7 @@ import { creerMedias } from './js/medias.js';
 import { creerInterface } from './js/interface.js';
 import { creerDossier } from './js/dossier.js';
 import { creerSon } from './js/son.js';
+import { creerDecor } from './js/decor.js';
 
 const gsap = window.gsap;
 const $ = (s) => document.querySelector(s);
@@ -30,6 +31,7 @@ if (!(essai.getContext('webgl2') || essai.getContext('webgl'))) await versionLec
 
 // ================================================================ construction des salles, derrière le rideau
 const LIGNES = mobile ? 52 : 64;
+fetch(`media/decors/observatoire${mobile ? '-petit' : ''}.webp`).catch(() => {}); // le premier lieu arrive pendant ce temps
 $('.rideau-sous').textContent = `${PLANS.length} plans · ${(LIGNES * 1024).toLocaleString('fr-FR')} particules`;
 const { tex, N, index } = await construireFormes(LIGNES, (p) => { $('#compte').textContent = String(Math.round(p * 100)).padStart(3, '0'); });
 
@@ -43,6 +45,7 @@ rendu.setPixelRatio(ratio);
 rendu.setSize(innerWidth, innerHeight);
 rendu.setClearColor(0x03060f, 1);
 const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x03060f); // la nuit : posée ici et non au moteur, qui la laisserait virer au gris
 const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 220);
 
 const { nuage, u, geo } = creerNuage({ tex, N, lignes: LIGNES, ratio });
@@ -54,6 +57,29 @@ scene.add(cometes.points);
 const post = creerPost(rendu, scene, camera);
 const son = creerSon();
 const etiquettes = creerEtiquettes($('#etiquettes-salles'), { seulementFortes: mobile });
+
+// ================================================================ les lieux : chaque salle de particules est dans une pièce de l'observatoire
+// son cœur se place derrière la scène, vu du milieu du plan
+const decor = creerDecor(scene, { petit: mobile, calme: reduit, reflets: false });
+const JOUR = 0.86; // les lieux se voient vraiment ; sous le texte, ils s'effacent tout seuls (decor.fiche)
+const PLACES = [];
+PLANS.forEach((p, k) => {
+  if (k && PLANS[k - 1].forme === p.forme) { PLACES.push(PLACES[k - 1]); return; }
+  const c = cadrage({ k, enPose: true, u: 0.5, v: 0 }), azimut = Math.atan2(c.c.x - c.p.x, c.p.z - c.c.z);
+  PLACES.push({ forme: p.forme, azimut, milieu: azimut, vue: c.p.toArray() });
+});
+// dans deux plans la caméra fait un tour complet : le lieu l'accompagne aux quatre cinquièmes, et son cœur reste dans l'image
+const TOURS = ['encaisse', 'atelier'].map((id) => PLANS.findIndex((p) => p.id === id));
+function accompagner(seg, dt, t) {
+  for (const k of TOURS) {
+    const l = PLACES[k], u = seg.k === k && seg.enPose ? seg.u : Number(seg.k >= k);
+    const cible = dossier.k === k ? Math.atan2(dir.x, -dir.z) + 0.2 * Math.sin(t * 0.06) : l.milieu - Math.PI * 1.6 * (u - 0.5);
+    l.azimut += Math.atan2(Math.sin(cible - l.azimut), Math.cos(cible - l.azimut)) * (1 - Math.exp(-dt * 8));
+  }
+}
+let placeVue = PLACES[0], placeVoisine = -1;
+// le texte à l'écran, derrière lequel le lieu s'efface : sa place suit les panneaux en douceur
+const texte = { rect: null, dose: 0, cible: 0 };
 
 // ================================================================ défilement
 const lenis = new Lenis({ duration: 1.4, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: !reduit, touchMultiplier: 1.4 });
@@ -91,7 +117,7 @@ addEventListener('touchstart', () => arreterFilm(), { passive: true });
 addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) arreterFilm(); });
 
 // ================================================================ les dossiers : la caméra quitte le défilement et s'approche de la salle
-const dossier = { k: -1, mix: 0, morph: 1, depuis: 0, cible: 0, depart: null, tl: null };
+const dossier = { k: -1, mix: 0, morph: 1, depuis: 0, cible: 0, depart: null, tl: null, place: null };
 let dernierCad = null;
 const copieCad = (c) => ({ ...c, p: c.p.clone(), c: c.c.clone() });
 
@@ -101,6 +127,7 @@ function ouvrirDossierScene(id) {
   ui.fermerRecruteur();
   dossier.depuis = u.uF.value < 0.5 ? u.uFa.value : u.uFb.value;
   dossier.cible = index[PLANS[k].forme];
+  dossier.place = placeVue;
   dossier.k = k;
   dossier.depart = dernierCad ? copieCad(dernierCad) : null;
   dossier.tl?.kill();
@@ -213,6 +240,9 @@ setInterval(() => {
     ? [$('.entete'), $('#dossier-defile'), $('.legende-etape.vu'), ...document.querySelectorAll('.hud')]
     : [$('.entete'), ui.panneauActif(), $('#fil.vu'), ...document.querySelectorAll('.hud'), $('#frise'), $('#frise .actif span'), $('.site-etiquette')];
   etiquettes.fixerZones(zones.filter(Boolean).map((el) => el.getBoundingClientRect()));
+  const bloc = dossierUI.courant ? $('#dossier-defile') : gen.fini ? ui.panneauActif() : null, b = bloc?.getBoundingClientRect();
+  texte.cible = b && b.width ? 1 : 0;
+  if (texte.cible) texte.but = { left: b.left, top: Math.max(b.top, 0), right: b.right, bottom: Math.min(b.bottom, innerHeight) };
 }, 300);
 addEventListener('resize', () => {
   rendu.setSize(innerWidth, innerHeight); post.compo.setSize(innerWidth, innerHeight);
@@ -261,9 +291,9 @@ function reguler(dt) {
   qualite.niveau++;
   if (qualite.niveau === 1) { changerRatio(Math.min(ratio, 1.15)); qualite.flare = 0.6; }
   if (qualite.niveau === 2) { geo.setDrawRange(0, Math.floor(N * 0.75)); qualite.rayons = 0.5; qualite.ouverture = 0.7; }
-  if (qualite.niveau === 3) { changerRatio(Math.min(ratio, 0.9)); qualite.flou = 0; }
+  if (qualite.niveau === 3) { changerRatio(Math.min(ratio, 0.9)); qualite.flou = 0; decor.simplifier(true); }
   if (qualite.niveau === 4) { geo.setDrawRange(0, Math.floor(N * 0.55)); qualite.ouverture = 0.4; }
-  if (qualite.niveau === 5) { changerRatio(0.75); qualite.rayons = 0; }
+  if (qualite.niveau === 5) { changerRatio(0.75); qualite.rayons = 0; } // le lieu reste toujours là : c'est la finesse qui cède, jamais le décor
 }
 
 // visibilité d'un groupe de plans (1 pendant la pose, fondu pendant les transitions)
@@ -344,6 +374,21 @@ function boucle() {
   u.uIntro.value = gen.intro; u.uTemps.value = t; u.uEchelle.value = echelle; cometes.u.uEchelle.value = echelle;
   u.uOuverture.value = cad.ouv * qualite.ouverture; u.uFoyer.value = foyer;
 
+  // ---- le lieu : il s'ouvre au même rythme que la métamorphose, et se referme si l'on remonte
+  let de = PLACES[seg.k], vers = de, ouverture = 1;
+  if (dossier.k >= 0) { vers = PLACES[dossier.k]; de = dossier.morph < 1 ? dossier.place ?? vers : vers; ouverture = dossier.morph * 0.62; }
+  else if (!seg.enPose) { vers = PLACES[seg.k + 1]; ouverture = PLANS[seg.k + 1].entree === 'coupe' ? Number(seg.v >= 0.5) : clamp((seg.v - 0.18) / 0.62, 0, 1) * 0.62; }
+  if (!gen.fini) de = vers = PLACES[0];
+  placeVue = ouverture > 0.3 ? vers : de;
+  accompagner(seg, dt, t);
+  decor.suivre(de, vers, ouverture);
+  decor.lumiere(JOUR * (gen.fini ? 1 : gen.intro));
+  if (placeVoisine !== kSalle) { placeVoisine = kSalle; decor.prevoir([PLANS[kSalle + 1]?.forme, PLANS[kSalle - 1]?.forme], 700); }
+  texte.dose += (texte.cible * (dossier.k >= 0 ? wD : seg.enPose ? 1 : 0) - texte.dose) * (1 - Math.exp(-dt * 5));
+  if (texte.but) { const f = texte.dose < 0.05 || !texte.rect ? 1 : 1 - Math.exp(-dt * 7); texte.rect ??= { ...texte.but }; for (const c in texte.rect) texte.rect[c] = lerp(texte.rect[c], texte.but[c], f); }
+  decor.fiche(texte.rect, W, H, texte.dose);
+  decor.maj(dt, t, camera, null, rendu);
+
   // ---- étiquettes, fil en direct, comètes
   if (kSalle !== salle) { salle = kSalle; cometes.vider(); }
   etiquettes.montrer(plan.id, lieu, plan.etiquettes, plan.obstacles);
@@ -352,7 +397,7 @@ function boucle() {
   if (posePaisible && plan.fil && !ui.ouvert() && dossier.k < 0) ui.filActiver(plan, t); else if (!seg.enPose || !plan.fil || dossier.k >= 0) ui.filArreter();
   ui.filMaj(t, ([de, vers]) => {
     const a = lieu[de], b = lieu[vers];
-    if (a && b && a !== b) { cometes.lancer(a, b, { type: 'evenement', duree: 1.5, taille: 8, lum: 1.6, maintenant: t }); setTimeout(() => son.impact(), 1500); }
+    if (a && b && a !== b) { cometes.lancer(a, b, { type: 'evenement', duree: 1.5, taille: 8, lum: 1.6, maintenant: t }); setTimeout(() => { son.impact(); decor.frapper(b, 0x8db8ff); }, 1500); }
     else if (b) cometes.onde(b, t);
     son.signal(1 + Math.random() * 0.25);
   });
@@ -413,7 +458,7 @@ function boucle() {
   if (!gen.fini) { tmp.set(0, 0, 0).project(camera); post.u.uLumiere.value.set((tmp.x + 1) / 2, (tmp.y + 1) / 2); rayons = Math.max(rayons, gen.rayons); }
   post.u.uRayons.value = rayons * qualite.rayons;
   post.u.uTemps.value = t;
-  post.u.uAberr.value = 0.012 + Math.min(vit * 0.02, 0.04);
+  post.u.uAberr.value = 0.003 + Math.min(vit * 0.008, 0.014); // à peine : sur l'architecture, davantage ferait des franges arc-en-ciel
   post.u.uFlare.value = (0.45 + Math.min(vit * 0.4, 0.8)) * qualite.flare;
   post.u.uNoir.value = gen.fini ? cad.noir : 0;
   post.lueur.strength = 0.55 + Math.min(vit * 0.25, 0.4);

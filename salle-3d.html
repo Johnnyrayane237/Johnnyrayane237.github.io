@@ -22,7 +22,7 @@
   addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
   addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=b9d14481">
 <style>
   body { overflow: hidden; }
   /* la barre du haut : la marque à gauche, le retour au film à droite */
@@ -88,7 +88,36 @@
   }
 </style>
 <script type="importmap">
-{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/jsm/",
+  "./js/activite-n8n.js": "./js/activite-n8n.js?v=de149251",
+  "./js/camera.js": "./js/camera.js?v=9a5b7425",
+  "./js/cometes.js": "./js/cometes.js?v=e50f5e49",
+  "./js/contenu.js": "./js/contenu.js?v=6ff2c602",
+  "./js/decor.js": "./js/decor.js?v=bb8e1118",
+  "./js/dossier-html.js": "./js/dossier-html.js?v=bc8e637f",
+  "./js/dossier.js": "./js/dossier.js?v=419eb60e",
+  "./js/dossiers-donnees.js": "./js/dossiers-donnees.js?v=dff0b55e",
+  "./js/etiquettes.js": "./js/etiquettes.js?v=f5061b0b",
+  "./js/formes.js": "./js/formes.js?v=99a8d356",
+  "./js/interface.js": "./js/interface.js?v=29107efd",
+  "./js/lieux.js": "./js/lieux.js?v=3cbebbb8",
+  "./js/matieres.js": "./js/matieres.js?v=46c6bc2b",
+  "./js/medias.js": "./js/medias.js?v=235c78d5",
+  "./js/pages-vivantes.js": "./js/pages-vivantes.js?v=29020ada",
+  "./js/pages.js": "./js/pages.js?v=b2fd6b02",
+  "./js/particules.js": "./js/particules.js?v=072e3c84",
+  "./js/personnages-secours.js": "./js/personnages-secours.js?v=48463255",
+  "./js/personnages.js": "./js/personnages.js?v=43a8ea02",
+  "./js/post.js": "./js/post.js?v=c903139a",
+  "./js/relief.js": "./js/relief.js?v=4ec42360",
+  "./js/robots.js": "./js/robots.js?v=1bbb0723",
+  "./js/ruban.js": "./js/ruban.js?v=edf16435",
+  "./js/salle-3d.js": "./js/salle-3d.js?v=1be5a053",
+  "./js/son.js": "./js/son.js?v=be70a427",
+  "./js/troupes.js": "./js/troupes.js?v=ce25df5b"
+} }
 </script>
 </head>
 <body>
@@ -110,6 +139,6 @@
   <p id="aide" class="mono"></p>
   <nav id="salles" aria-label="Les seize salles"></nav>
 </div>
-<script type="module" src="js/salle-3d.js"></script>
+<script type="module" src="js/salle-3d.js?v=1be5a053"></script>
 </body>
 </html>

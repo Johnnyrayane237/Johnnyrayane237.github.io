@@ -13,7 +13,9 @@ const HOLO = /* glsl */`
     float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
     vec3 bleu = vec3(.25, .58, 1.);
     vec3 col = mix(bleu * (.5 + encre * 2.2), c * 1.4, sat * .55);
-    col = mix(col, c * .6, uSurvol * .92); // au survol, la vraie capture, tamisée pour rester lisible sous la lueur
+    // au survol, l'écran devient plein et net : fond de nuit, traits clairs, et les vraies couleurs des nœuds, sans jamais éblouir
+    vec3 net = mix(vec3(.008, .024, .075), vec3(.40, .60, .95), smoothstep(.08, .62, encre));
+    col = mix(col, mix(net, c * c * .55, smoothstep(.16, .5, sat)), uSurvol);
     float bord = max(step(vUv.x, .006) + step(.994, vUv.x), step(vUv.y, .01) + step(.99, vUv.y));
     float balayage = smoothstep(.02, 0., abs(fract(vUv.y - uTemps * .08) - .5)) * .35;
     float a = mix(clamp(encre * 1.6 + sat * .8 + .07, 0., 1.), 1., uSurvol);

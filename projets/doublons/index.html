@@ -29,11 +29,19 @@
   addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
   addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
 </script>
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/pages.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/style.css?v=b9d14481">
+<link rel="stylesheet" href="/pages.css?v=cf8a06d4">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('horizon:entree')===location.pathname)document.documentElement.classList.add('entree');sessionStorage.removeItem('horizon:entree')}catch(e){}for(const n of ['pageswap','pagereveal'])addEventListener(n,(e)=>{const v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach((p)=>p&&p.catch(()=>{}))})</script>
 <script defer src="https://stats.vorchex.tech/script.js" data-website-id="a0f7794c-d814-4346-a4df-8fa1e4097102" data-domains="johanne.vorchex.tech"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Un client saisi une fois, partout à jour","headline":"CRM, facturation, tableur et agenda synchronisés, doublons bloqués","description":"Dans beaucoup d'entreprises, un nouveau client est saisi trois ou quatre fois : CRM, facturation, tableur de suivi, agenda. Ici, il est saisi une seule fois dans HubSpot ; en moins d'une minute, il apparaît dans Zoho Invoice, dans un tableur Google et dans Google Agenda, avec son premier rendez-vous posé sur un créneau libre. Si un collègue le ressaisit autrement, le doublon est bloqué et la raison est expliquée en clair. Démo réalisée avec des clients fictifs sur de vrais comptes, adaptable à tout métier qui gère des clients.","url":"https://johanne.vorchex.tech/projets/doublons/","image":"https://johanne.vorchex.tech/partage/doublons.jpg","inLanguage":"fr","dateCreated":"2026","author":{"@type":"Person","name":"Johanne Pamegne","url":"https://johanne.vorchex.tech/","email":"mailto:johannepamegne@gmail.com","jobTitle":"Développeur en automatisation et IA","sameAs":["https://www.linkedin.com/in/johanne-pamegne-2672b63b4","https://github.com/Johnnyrayane237"],"knowsAbout":["Automatisation","n8n","Agents IA","API Claude","three.js","Sites web","Films publicitaires"],"address":{"@type":"PostalAddress","addressRegion":"Île-de-France","addressCountry":"FR"}}}</script>
+<script type="importmap">
+{ "imports": {
+  "/js/pages-vivantes.js": "/js/pages-vivantes.js?v=29020ada",
+  "/js/relief.js": "/js/relief.js?v=4ec42360",
+  "/js/lieux.js": "/js/lieux.js?v=3cbebbb8",
+  "/js/activite-n8n.js": "/js/activite-n8n.js?v=de149251"
+} }
+</script>
 </head>
 <body class="page page-projet">
 <a class="p-evitement" href="#contenu">Aller au contenu</a>
@@ -46,8 +54,8 @@
     <a class="p-film" href="/#dossier/doublons"><i aria-hidden="true"></i>Voir en 3D</a>
   </nav>
 </header>
-<div class="p-visuel" aria-hidden="true"><img src="/media/salles/doublons.jpg" alt="" fetchpriority="high"></div>
-<p class="p-legende-salle mono" aria-hidden="true"><span class="rec"></span>Salle 11 / 16 · Zéro doublon · rendu du film en 3D</p>
+<div class="p-visuel" data-lieu="mecanismes" data-projet="doublons" aria-hidden="true"><picture><source media="(max-width: 820px)" srcset="/media/decors/mecanismes-petit.webp"><img src="/media/decors/mecanismes.webp" alt="" fetchpriority="high"></picture></div>
+<p class="p-legende-salle mono" aria-hidden="true"><span class="rec"></span>La salle des mécanismes · salle 11 / 16</p>
 <main id="contenu" class="p-colonne">
   <article class="dossier-corps p-dossier">
   <header class="d-tete">
@@ -191,6 +199,6 @@
   <figure class="p-scene"></figure>
   <button type="button" class="p-suivant" aria-label="Image suivante">→</button>
 </div>
-<script src="/js/pages.js" defer></script>
+<script src="/js/pages.js?v=b2fd6b02" defer></script>
 </body>
 </html>
