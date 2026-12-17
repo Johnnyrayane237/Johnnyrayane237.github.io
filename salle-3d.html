@@ -22,7 +22,7 @@
   addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
   addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
 </script>
-<link rel="stylesheet" href="style.css?v=b9d14481">
+<link rel="stylesheet" href="style.css?v=a3ac8328">
 <style>
   body { overflow: hidden; }
   /* la barre du haut : la marque à gauche, le retour au film à droite */
@@ -98,10 +98,10 @@
   "./js/decor.js": "./js/decor.js?v=bb8e1118",
   "./js/dossier-html.js": "./js/dossier-html.js?v=bc8e637f",
   "./js/dossier.js": "./js/dossier.js?v=419eb60e",
-  "./js/dossiers-donnees.js": "./js/dossiers-donnees.js?v=dff0b55e",
+  "./js/dossiers-donnees.js": "./js/dossiers-donnees.js?v=c5bfc06c",
   "./js/etiquettes.js": "./js/etiquettes.js?v=f5061b0b",
   "./js/formes.js": "./js/formes.js?v=99a8d356",
-  "./js/interface.js": "./js/interface.js?v=29107efd",
+  "./js/interface.js": "./js/interface.js?v=ea0622f7",
   "./js/lieux.js": "./js/lieux.js?v=3cbebbb8",
   "./js/matieres.js": "./js/matieres.js?v=46c6bc2b",
   "./js/medias.js": "./js/medias.js?v=235c78d5",
@@ -114,7 +114,7 @@
   "./js/relief.js": "./js/relief.js?v=4ec42360",
   "./js/robots.js": "./js/robots.js?v=1bbb0723",
   "./js/ruban.js": "./js/ruban.js?v=edf16435",
-  "./js/salle-3d.js": "./js/salle-3d.js?v=1be5a053",
+  "./js/salle-3d.js": "./js/salle-3d.js?v=61f486a9",
   "./js/son.js": "./js/son.js?v=be70a427",
   "./js/troupes.js": "./js/troupes.js?v=ce25df5b"
 } }
@@ -128,8 +128,8 @@
 </header>
 <section id="entete-salle">
   <div id="etat" class="mono"><span class="pastille"></span><span id="etat-texte">Construction des salles…</span></div>
-  <h1 id="titre-salle"></h1>
-  <p id="phrase-salle"></p>
+  <h1 id="titre-salle">Salle 3D</h1>
+  <p id="phrase-salle">Les projets d'automatisation et d'IA, les sites et les films de Johanne Pamegne, mis en scène en 3D : une salle par projet.</p>
   <div id="troupe-salle"></div>
   <div id="actions-salle"></div>
 </section>
@@ -137,8 +137,24 @@
 <div id="sous-titre" aria-live="polite"><p class="st-qui mono"></p><p class="st-texte"></p></div>
 <div id="bas-salle">
   <p id="aide" class="mono"></p>
-  <nav id="salles" aria-label="Les seize salles"></nav>
+  <nav id="salles" aria-label="Les seize salles">
+<!-- texte:debut (écrit par outils/generer-pages.mjs) -->
+<a href="/projets/encaisse/">Rhonda et ses agents</a>
+<a href="/projets/radar/">Le Radar</a>
+<a href="/projets/eclaireur/">L'Éclaireur</a>
+<a href="/projets/doublage/">Agence de doublage</a>
+<a href="/projets/standardiste/">Standardiste vocal</a>
+<a href="/projets/sms/">Accueil par SMS</a>
+<a href="/projets/devis/">Devis IA</a>
+<a href="/projets/aiguilleur/">Aiguilleur IA</a>
+<a href="/projets/rapport/">Le rapport du lundi</a>
+<a href="/projets/doublons/">Zéro doublon</a>
+<a href="/projets/atelier/">L'atelier n8n</a>
+<a href="/projets/sites/">Sites web</a>
+<a href="/projets/films/">Films publicitaires</a>
+<!-- texte:fin -->
+</nav>
 </div>
-<script type="module" src="js/salle-3d.js?v=1be5a053"></script>
+<script type="module" src="js/salle-3d.js?v=61f486a9"></script>
 </body>
 </html>

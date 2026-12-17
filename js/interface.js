@@ -26,7 +26,7 @@ const htmlContact = () => `<div class="actions contact">
   <a class="bouton fantome" href="${CONTACT.github}" target="_blank" rel="noopener">GitHub ↗</a>
   <a class="bouton fantome" href="${CONTACT.cv}" download>Télécharger le CV</a>
 </div>
-<p class="liens-pied mono"><a href="projets/">Tous les projets, sans 3D</a><span aria-hidden="true">·</span><a href="mentions-legales/">Mentions légales</a></p>`;
+<p class="liens-pied mono"><a href="projets/">Tous les projets, sans 3D</a><span aria-hidden="true">·</span><a href="a-propos/">Qui suis-je</a><span aria-hidden="true">·</span><a href="mentions-legales/">Mentions légales</a></p>`;
 
 function htmlPanneau({ id, panneau: p }) {
   const dossier = DOSSIERS[id] ? `<button class="bouton bouton-dossier" data-dossier="${id}">Ouvrir le dossier complet <i aria-hidden="true">→</i></button>` : '';

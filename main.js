@@ -25,7 +25,12 @@ const ACCORDS = [55, 49, 58.27, 51.91, 55, 46.25, 61.74, 55, 49, 51.91, 58.27, 4
 
 // ================================================================ sans 3D, la version lecture prend le relais
 // (vieux PC sans WebGL, 3D désactivée par l'entreprise…) : on ne laisse jamais un visiteur devant un écran figé
-function versionLecture(raison) { location.replace(`projets/?sans-3d=${raison}`); return new Promise(() => {}); }
+function versionLecture() {
+  const dossier = /^#dossier\/([a-z]+)$/.exec(location.hash);
+  if (dossier) location.replace(`projets/${dossier[1]}/`); // un lien direct vers un dossier mène à sa page
+  else { document.documentElement.classList.remove('film'); $('#vt-alerte').hidden = false; } // sinon l'accueil montre sa version texte, sans changer d'adresse
+  return new Promise(() => {});
+}
 const essai = document.createElement('canvas');
 if (!(essai.getContext('webgl2') || essai.getContext('webgl'))) await versionLecture('webgl');
 

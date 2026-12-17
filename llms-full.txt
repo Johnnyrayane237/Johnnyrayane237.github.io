@@ -1,0 +1,511 @@
+# Johanne Pamegne
+
+> Johanne Pamegne est développeur en automatisation et IA, en Île-de-France. Il conçoit des équipes d'agents IA et des workflows n8n, des sites web et des films publicitaires animés en code. Il cherche une alternance en automatisation et IA, ou en développement web, en Île-de-France ou à distance, au rythme choisi par l'entreprise.
+
+Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français). Informations à jour au 17 décembre 2026.
+
+## Quels outils utilise-t-il ?
+
+Workflows n8n, Agents IA (API Claude), Orchestration multi-agents, Tests automatiques, Astro, three.js, GSAP, React 19, TypeScript, Docker, Coolify, VPS, Films en code (HyperFrames).
+
+## Que sait-il automatiser ?
+
+L'accueil téléphonique et par SMS, les devis et leurs relances, le tri des e-mails clients, le rapport des ventes, la synchronisation entre CRM, facturation et agenda, la recherche d'offres, l'audit de sites et le doublage de vidéos.
+
+## Ses projets servent-ils à de vrais clients ?
+
+Plusieurs sont des démonstrations complètes, réalisées pour des entreprises fictives : chaque dossier le dit. Le Radar et l'Éclaireur servent à sa propre recherche, et le spot MILLENIUM BTP a été réalisé pour l'entreprise.
+
+## Qu'est-ce que VorcheX ?
+
+VorcheX est le nom de son infrastructure : un serveur qu'il administre lui-même, avec n8n et PostgreSQL, déployés avec Docker et Coolify. Ce site y est aussi hébergé.
+
+## Contact
+
+- E-mail : johannepamegne@gmail.com
+- LinkedIn : https://www.linkedin.com/in/johanne-pamegne-2672b63b4
+- GitHub : https://github.com/Johnnyrayane237
+- CV (PDF) : https://johanne.vorchex.tech/media/cv-johanne-pamegne.pdf
+
+## Encaisse 2, l’agence IA d’une maison de parfums
+
+Rhonda et six agents veillent sur l’argent, le stock et les clients d’une boutique qui vend sur trois plateformes. Page : https://johanne.vorchex.tech/projets/encaisse/
+
+Ambrelune, une maison de parfums fictive, vend sur Shopify, TikTok Shop et Faire. Rhonda, la cheffe d’orchestre, confie le travail à six agents : l’argent rapproché au centime, les relances, le stock avant Noël, les messages des clients, la prospection et la veille. Les calculs sont du code testé, et rien ne part vers un client sans un clic humain.
+
+**Le problème.** Une petite maison de parfums vend sur trois plateformes : Shopify, TikTok Shop et Faire. Chacune verse l’argent à sa façon, avec ses commissions, ses frais et ses sommes retenues. Les boutiques revendeuses paient en retard, le stock est le même pour les trois canaux, et Noël approche. La fondatrice ne voit plus où part l’argent. Le but : une équipe d’agents IA qui surveille tout chaque jour, explique ce qu’elle trouve, et ne fait rien partir sans son accord.
+
+**En chiffres**
+
+- 134 : tests automatiques, rejouables dans le dépôt
+- 6 + 1 : six agents et leur cheffe d’orchestre, Rhonda
+- 7/7 : au contrôle qualité de Rhonda, dont 3 pièges
+- 30 s : pour une journée complète de l’agence, 0,15 $ d’IA
+- 3 $ : de dépense IA par jour au plus, puis version de secours
+
+**Terminé (au 5 décembre 2026)**
+
+- Rhonda et ses six agents actifs, dans 17 circuits n8n générés par le code.
+- Une tour de contrôle en ligne : radar des agents, bureau de validation, argent, stock et preuves.
+- Une boutique Shopify de démonstration reliée en lecture seule ; Telegram et le classeur Google Sheets branchés.
+
+**Testé**
+
+- 134 tests rejoués au vert le 5/12.
+- Contrôle qualité : 7 sur 7 en 16 s, pour 0,404 $.
+- Journée complète en 30 s pour 0,15 $ ; le Trésorier repère la commande Shopify SH-1055 (89 €) absente du registre.
+
+**Déployé**
+
+- La tour de contrôle et les circuits tournent sur le serveur VorcheX (Coolify), avec des données fictives.
+
+**Pas encore**
+
+- Aucune vraie boutique : la maison Ambrelune, ses ventes et ses clients sont fictifs, et aucun courriel réel n’est envoyé.
+- TikTok Shop et Faire sont simulés : seul Shopify est relié, sur une boutique de développement.
+- Les boutons de la tour sont publics : n’importe quel visiteur peut relancer la démonstration, dans la limite du plafond de 3 $ par jour.
+- Le coût des conversations avec Rhonda n’est pas encore mesuré.
+
+## Le Radar
+
+Système multi-agent de recherche d'alternance. Page : https://johanne.vorchex.tech/projets/radar/
+
+Des agents cherchent les offres, les notent, trouvent le bon contact et préparent chaque candidature. Un agent vérificateur relit tout : la base refuse un e-mail sans relecture réussie, et rien ne part sans validation humaine.
+
+**Le problème.** Chercher une alternance, ce sont des heures à trier des offres, retrouver une adresse et réécrire chaque lettre. Le but : un système qui cherche, note, rédige et fait relire, mais qui ne laisse rien partir sans mon clic.
+
+**En chiffres**
+
+- 74 → 34 : offres reçues puis retenues, sur un test réel
+- 13/13 : candidatures correctement vérifiées
+- 0,07 $ : coût mesuré par candidature
+- 68 : offres nouvelles une fois les doublons écartés
+
+**Terminé (au 16 décembre 2026)**
+
+- 46 workflows n8n déployés depuis le code par un script, dont 45 actifs au relevé du 16/12.
+- 21 tables Postgres au 6/11, toutes protégées ligne par ligne (Row Level Security) ; n8n passe par un rôle limité.
+- Cartes Telegram avec boutons ; poste de pilotage React en ligne, sur données fictives.
+
+**Testé**
+
+- 6/11 : chaîne complète sur de vraies offres. 74 reçues, 68 nouvelles, 34 retenues, 2 cartes rédigées ; au second passage, 0 doublon.
+- 6/11, relecture : 13 candidatures dont la bonne réponse est connue, 13 justes. Notation : 15 cas sur 15, trois fois de suite.
+- 6/11, règles de la base : 30 contrôles, 0 échec. Coût de tous les essais : 0,28 $.
+
+**Déployé**
+
+- Sur le n8n central de Johanne, hébergé sur son propre serveur : il tourne jour et nuit, ordinateur éteint.
+
+**Pas encore**
+
+- Les messages LinkedIn sont préparés par le Radar, mais envoyés à la main.
+- Peu d’offres front-end réelles : 21 titres liés au web en Île-de-France dans tout l’export du 6/11.
+
+## L’Éclaireur, l’audit prouvé d’un site d’entreprise
+
+Rhonda et dix-huit sous-agents lisent, mesurent et regardent un site, puis rendent une page, un PDF et un message. Page : https://johanne.vorchex.tech/projets/eclaireur/
+
+Avant d’écrire à une entreprise, il faut comprendre son site. L’Éclaireur le fait à ma place : Rhonda confie le site à dix-huit sous-agents en trois rangées. Ils le lisent, mesurent sa vitesse et son accessibilité, le photographient sur ordinateur et sur téléphone, puis rédigent un audit où chaque phrase cite sa preuve. Je le valide d’un clic sur Telegram : rien ne part sans moi.
+
+**Le problème.** Écrire à une entreprise sans connaître son site, c’est écrire à l’aveugle. Le lire vraiment prend du temps : sa vitesse, son affichage sur téléphone, son accessibilité, ses concurrents, ce qui marche et ce qui manque. Et un audit qui affirme sans prouver ne vaut rien : une seule erreur, et la confiance est perdue avant même la première réponse.
+
+**En chiffres**
+
+- 399 : tests automatiques au vert, rejoués le 15/12
+- 18 : sous-agents en trois rangées, dirigés par Rhonda
+- 7 min : pour le premier audit réel complet, 0,36 $ d’IA
+
+**Terminé (au 15 décembre 2026)**
+
+- La chaîne complète, de l’adresse du site à la page, au PDF et au message, avec dix-huit sous-agents.
+- Le détective sur Telegram, le repérage sur Google Maps et le type d’audit « client » pour la prospection.
+- Rhonda en direct : une page la montre au centre, avec ses sous-agents en orbite, pendant le travail.
+
+**Testé**
+
+- 399 tests rejoués au vert le 15/12.
+- Premier audit réel complet le 9/12 : 7 minutes, 0,36 $.
+- Deux repérages réels le 10/12, qui ont fait corriger le tri.
+
+**Déployé**
+
+- L’atelier et les 23 circuits « Éclaireur · » tournent sur le serveur VorcheX (Coolify et n8n) depuis le 10/12.
+
+**Pas encore**
+
+- Les audits réels « client » et « candidature spontanée » restent à faire, chacun avec mon accord avant la dépense.
+- Le dépôt est privé : ni le code ni les tests ne sont consultables par un visiteur.
+- L’audit ne regarde encore que le site : les réseaux sociaux viendront ensuite.
+
+## Agence IA de doublage vidéo
+
+Multi-agent · voix clonée. Page : https://johanne.vorchex.tech/projets/doublage/
+
+Une vidéo envoyée sur Telegram revient doublée dans une autre langue, avec la voix d'origine. Un agent directeur coordonne une équipe d'agents : traduction, voix, contrôle qualité.
+
+**Le problème.** Doubler une vidéo dans une autre langue, c’est traduire, réenregistrer, recaler la voix sur l’image… puis tout recommencer pour chaque langue. Le but : envoyer une vidéo sur Telegram et la recevoir doublée avec la voix d’origine, sans qu’aucune IA ne puisse lancer une dépense ni cloner une voix sans accord.
+
+**En chiffres**
+
+- 4 min 40 : pour doubler une vidéo réelle de 2 min 10
+- 8/10 : au contrôle qualité, voix jamais accélérée
+- 32 : workflows n8n décrits en JavaScript
+- 75 : tests automatisés
+
+**Terminé (au 30 novembre 2026)**
+
+- 32 workflows n8n décrits en JavaScript, puis déployés par script ; règles métier écrites une fois, testées, puis incrustées dans les blocs.
+- Garde-fous dans le code et la base : boutons que l’IA ne peut pas presser, clone refusé sans accord écrit, droits réduits au strict nécessaire.
+- Un simulateur de Telegram, Claude, ElevenLabs et Google, pour tout tester sans dépenser.
+
+**Testé**
+
+- 75 tests Node rejoués le 30/11 : 74 au vert sous Windows, le dernier échoue seulement à cause des fins de ligne. Les tests Python du service vidéo n’ont pas été rejoués ici.
+- 7/11, premiers doublages réels : 14,7 s en espagnol (contrôle 9/10), puis une vidéo de 2 min 10 livrée en 4 min 40, contrôle 8/10, aucune accélération, déposée dans Google Drive.
+- Le bot répond en 3,5 à 5,6 secondes.
+
+**Déployé**
+
+- Sur le PC de Johanne, avec Docker, derrière un tunnel temporaire : 28 workflows actifs sur 32 le 7/11. Rien ne tourne quand le PC est éteint.
+
+**Pas encore**
+
+- Hébergement sur un serveur, et application Google publiée : en mode Test, l’accès à Drive expire tous les 7 jours.
+- Vente et paiements en pause, par décision de Johanne (7/11) ; la prospection est prête, et chaque envoi attendrait une validation.
+- Les 22 conversations du directeur avec le vrai modèle n’étaient pas encore évaluées au 7/11.
+
+## Standardiste vocal IA
+
+Une assistante qui décroche quand personne ne peut. Page : https://johanne.vorchex.tech/projets/standardiste/
+
+« Lucie » répond au téléphone quand l'équipe est occupée. Elle prend, déplace et annule les rendez-vous, repère les urgences et prévient le responsable. Démo réalisée pour un plombier, réglable pour tout métier qui vit de ses rendez-vous.
+
+**Le problème.** Un artisan sur un chantier ne peut pas décrocher. Chaque appel manqué peut être un client perdu, et une vraie urgence (fuite, plus de chauffage) peut attendre des heures. Le but : une réponse utile dès le premier appel, sans changer les habitudes de l’artisan. Il garde son téléphone et ne reçoit que ce qui demande son attention.
+
+**En chiffres**
+
+- 60 : blocs n8n générés par du code
+- 65 : tests automatiques au vert
+- 6 : fonctions appelées par l'agent en plein appel
+- 30 j : de conservation des enregistrements (RGPD)
+
+**Terminé (au 30 novembre 2026)**
+
+- Circuit n8n de 60 blocs, généré par le code à partir de deux fichiers de réglages.
+- Agent vocal Retell avec 6 fonctions et une voix ElevenLabs.
+- Récapitulatif du soir, photo par lien signé, effacement nocturne (RGPD).
+- Export public du circuit : il s’arrête s’il reste une seule valeur privée.
+
+**Testé**
+
+- 65 tests automatiques rejoués au vert le 30/11 : 34 sur la logique, 31 sur le code réel des blocs.
+- 19–20/11 : 3 appels vocaux d’essai, une conversation écrite complète (réserver, déplacer, annuler : 7 exécutions n8n réussies) et trois refus vérifiés (mauvaise clé, autre numéro, lien trafiqué).
+
+**Déployé**
+
+- Sur le n8n auto-hébergé de Johanne ; alertes ntfy branchées le 20/11.
+- Relevé du 16/12 : workflow toujours actif, avec une exécution le jour même.
+
+**Pas encore**
+
+- Aucun vrai client ne l’utilise encore : c’est une démonstration, pour une entreprise fictive.
+- Transfert d’appel et reconnaissance du numéro : seulement avec un vrai numéro de téléphone.
+- Les SMS (Twilio) sont prévus mais désactivés.
+- Le 20/11, l’agent a une fois annoncé « Je retrouve votre rendez-vous » sans lancer la fonction ; il l’a lancée à la relance. À surveiller lors d’un essai vocal.
+
+## Accueil client IA par SMS
+
+Plus aucun client perdu, plus aucun rendez-vous oublié. Page : https://johanne.vorchex.tech/projets/sms/
+
+Quand personne ne peut décrocher, l'appelant reçoit un SMS dans la minute. L'IA comprend sa demande, propose trois créneaux vraiment libres et réserve, puis rappelle le rendez-vous, gère les annulations et la liste d'attente. Sans application : un simple SMS suffit.
+
+**Le problème.** Une entreprise qui ne décroche pas perd souvent le client : il appelle le concurrent suivant. Et un rendez-vous oublié, c’est un créneau payé pour rien. Le but : répondre dans la minute à chaque appel manqué, de jour comme de nuit, et faire baisser les absences avec des rappels auxquels on répond d’un mot.
+
+**En chiffres**
+
+- 3 : créneaux vraiment libres proposés par SMS
+- 48 : blocs n8n générés par du code
+- 69 : tests automatiques au vert
+- 2 : rappels avant chaque rendez-vous, réponse en un mot
+
+**Terminé (au 30 novembre 2026)**
+
+- Circuit n8n de 48 blocs, généré par le code à partir de deux fichiers de réglages.
+- Logique métier en JavaScript pur (conversations, créneaux, rappels, liste d’attente), testée hors de n8n puis injectée dans les blocs.
+- Page de démo à deux téléphones, avec une horloge simulée pour voir les rappels sans attendre deux jours.
+- Copie publique du circuit, sans aucune valeur privée.
+
+**Testé**
+
+- 69 tests automatiques rejoués au vert le 30/11 : 56 sur la logique, 13 sur le code réel des blocs.
+- Un vrai appel depuis un portable : la réponse vocale est passée et l’appel est arrivé sur la page de démo ; le SMS, lui, a été refusé par le compte d’essai Twilio.
+
+**Déployé**
+
+- Sur le n8n auto-hébergé de Johanne, dans sa version définitive du 21/11.
+- Relevé du 16/12 : workflow toujours actif, sans exécution sur les cinq derniers jours. Il attend une demande.
+
+**Pas encore**
+
+- Aucun vrai client ne l’utilise encore : c’est une démonstration.
+- Vrais SMS : il faut un compte Twilio payant et un numéro acheté. Avec le compte d’essai, les SMS s’affichent sur la page de démo.
+- Faire d’abord sonner le portable du responsable, et ne répondre par message que s’il ne décroche pas : pas encore construit.
+
+## Devis IA et relance automatique
+
+Chaque demande chiffrée, chaque devis relancé. Page : https://johanne.vorchex.tech/projets/devis/
+
+Une demande écrite en quelques lignes devient un devis chiffré en moins d'une minute, à partir de la grille de prix de l'entreprise : l'IA ne fixe jamais un prix. Le responsable valide d'un geste, le client accepte en ligne, et sans réponse des relances personnalisées partent toutes seules. Démo réalisée pour une entreprise de rénovation fictive, réglable pour tout métier qui vit de devis.
+
+**Le problème.** Un devis prend du temps à rédiger, et beaucoup restent sans réponse : faute de temps, on relance peu ou pas. Le but : passer d’une demande en texte libre à un devis propre en quelques minutes, sans jamais laisser l’IA inventer un prix, avec le responsable maître de chaque envoi et une relance pour chaque devis.
+
+**En chiffres**
+
+- < 1 min : de la demande au brouillon de devis chiffré
+- 0 : prix fixé par l'IA : chaque montant vient de la grille
+- 3 : relances sur mesure, arrêtées dès que le client répond
+- 41 : tests automatiques au vert, 44 blocs n8n
+
+**Terminé (au 30 novembre 2026)**
+
+- Circuit n8n de 44 blocs, généré par le code ; pages servies par n8n : devis du client, vue du responsable, démo.
+- Tableau de bord : taux de signature, montant signé après relance, délais, part des brouillons validés sans retouche.
+- Copie publique du circuit, sans aucune valeur privée.
+
+**Testé**
+
+- 41 tests automatiques rejoués au vert le 30/11 : 28 sur la logique, 13 sur le code réel des blocs.
+- Essai réel avec l’API Claude : pour une salle de bain de 6 m², 18 lignes toutes prises dans la grille, quantités expliquées, 6 questions pertinentes, en une trentaine de secondes.
+- Coût mesuré : environ 4 à 8 centimes de dollar par demande analysée, 1 centime par relance.
+
+**Déployé**
+
+- Sur le n8n auto-hébergé de Johanne.
+- Relevé du 16/12 : workflow toujours actif, sans exécution sur les cinq derniers jours. Il attend une demande.
+
+**Pas encore**
+
+- Aucun vrai client ne l’utilise encore : c’est une démonstration, pour une entreprise fictive.
+- Les réponses envoyées par e-mail ne sont pas encore lues, et aucun compte d’envoi d’e-mails n’est branché.
+- Pas encore d’espace privé du responsable : tout vit dans la page de démo.
+- Avant un vrai formulaire public : une protection contre les abus (limite de débit, test anti-robot).
+- Un test dépend d’une adresse d’alerte écrite en dur : à rendre réglable.
+
+## Aiguilleur IA
+
+Tri automatique des e-mails clients. Page : https://johanne.vorchex.tech/projets/aiguilleur/
+
+Il relève la boîte contact@ d'une entreprise toutes les 15 secondes. Un seul appel à Claude classe l'e-mail, mesure l'urgence, résume, rédige un brouillon et le confie au bon collègue.
+
+**Le problème.** La boîte contact@ d’une entreprise reçoit de tout : demandes simples, urgences, factures, spam. Chaque e-mail doit être lu, compris et transféré, et une urgence peut attendre des heures. Le but : que chaque e-mail arrive vite au bon collègue avec une fiche claire, qu’une question simple reçoive une réponse prête à valider, et qu’aucune urgence ne reste sans prise en charge.
+
+**En chiffres**
+
+- 32/32 : e-mails de test bien classés
+- 1,5 ct : par e-mail analysé
+- 15 s : entre deux relèves de la boîte
+- 85 % : de confiance minimum, sinon une personne tranche
+
+**Terminé (au 30 novembre 2026)**
+
+- Un moteur commun et un modèle par métier (syndic, commerce) : 7 workflows n8n générés pour chaque entreprise.
+- Démo « Lisière Syndic », un cabinet fictif : équipe, 8 résidences, copropriétaires, base de connaissances, 32 e-mails de test.
+- Mémoire de l’expéditeur, échéances légales, apprentissage des corrections, chien de garde, rapport du lundi.
+- Une vitrine publique et ses pages de confidentialité, exigées par Google pour l’accès à Gmail.
+
+**Testé**
+
+- Banc d’essai : 32 e-mails sur 32 bien traités, deux fois de suite, environ 1,5 centime par e-mail, sans envoyer d’e-mail.
+- En direct le 31/10, sur une vraie boîte : 27 e-mails traités sur 32, les 27 conformes, aucune réponse automatique interdite, 1,53 centime et 7,2 s en moyenne par e-mail.
+- Essai réel : une seule correction sur une climatisation suffit ensuite pour bien aiguiller une pompe à chaleur.
+
+**Déployé**
+
+- Sur le PC de Johanne, n8n dans Docker. L’Aiguilleur est éteint, et ne s’allume que pour un essai ou un tournage.
+
+**Pas encore**
+
+- Un serveur allumé jour et nuit, et un accès Google qui n’expire plus tous les 7 jours.
+- Les papiers RGPD (contrat, durée de conservation) et un guide d’installation pas à pas.
+- Outlook en plus de Gmail ; rangement des pièces jointes dans Google Drive ; tournage de la démo.
+
+## Le rapport du lundi qui se vérifie tout seul
+
+Des chiffres justes, un commentaire IA vérifié nombre par nombre. Page : https://johanne.vorchex.tech/projets/rapport/
+
+Chaque lundi matin, l'export des ventes devient un rapport prêt à lire : les erreurs du fichier sont trouvées et écartées, les chiffres clés calculés, et l'IA rédige le commentaire. Avant l'envoi, chaque nombre de ce commentaire est comparé aux calculs : un seul chiffre inventé, et le texte est rejeté. Démo réalisée pour une entreprise fictive, adaptable à tout service qui fait un point chiffré chaque semaine.
+
+**Le problème.** Dans beaucoup de PME, le rapport du lundi se fait à la main : copier l’export, corriger ce qui cloche, refaire les graphiques, écrire trois lignes. Une à deux heures par semaine, et deux risques : une erreur du fichier passe inaperçue et fausse tout, ou le commentaire ne colle pas aux chiffres. Avec une IA, c’est pire : elle peut écrire un pourcentage plausible mais faux.
+
+**En chiffres**
+
+- 42 239 € : d'erreurs écartées en une semaine : le rapport aurait annoncé +47 % au lieu de −2,2 %
+- 18/18 : nombres du commentaire IA retrouvés dans les calculs, 0 inventé
+- 9 : erreurs du fichier trouvées et traitées, chaque décision notée
+- 33 : tests automatiques : si un seul échoue, rien ne part
+
+**Terminé (au 30 novembre 2026)**
+
+- Six étapes en Python : contrôler, calculer, commenter, mettre en page, exporter, envoyer.
+- Un rapport HTML autonome où chaque nombre du commentaire est relié à son origine.
+- 4 fichiers propres et un guide pour construire le tableau Power BI.
+- La programmation sur GitHub Actions : les tests d’abord, le rapport ensuite.
+
+**Testé**
+
+- 33 tests rejoués au vert le 30/11, avec une fausse IA : gratuits et toujours identiques.
+- Sur la démo : les 9 erreurs glissées exprès sont toutes trouvées ; 18 nombres cités, 18 retrouvés, 0 inventé.
+
+**Déployé**
+
+- Une exécution réussie sur GitHub Actions, lancée à la main le 27/11.
+
+**Pas encore**
+
+- Aucune exécution programmée n’est encore partie seule : rien le lundi 30/11 à 6 h (UTC).
+- Les nombres écrits en toutes lettres ne sont pas contrôlés.
+- Le contrôle vérifie qu’un nombre existe, pas qu’il est attaché au bon sujet (la bonne région, par exemple).
+- Les données sont fictives et recréées à chaque lancement ; le fichier Power BI lui-même n’est pas fourni.
+
+## Un client saisi une fois, partout à jour
+
+CRM, facturation, tableur et agenda synchronisés, doublons bloqués. Page : https://johanne.vorchex.tech/projets/doublons/
+
+Dans beaucoup d'entreprises, un nouveau client est saisi trois ou quatre fois : CRM, facturation, tableur de suivi, agenda. Ici, il est saisi une seule fois dans HubSpot ; en moins d'une minute, il apparaît dans Zoho Invoice, dans un tableur Google et dans Google Agenda, avec son premier rendez-vous posé sur un créneau libre. Si un collègue le ressaisit autrement, le doublon est bloqué et la raison est expliquée en clair. Démo réalisée avec des clients fictifs sur de vrais comptes, adaptable à tout métier qui gère des clients.
+
+**Le problème.** Dans beaucoup d’entreprises, un nouveau client est saisi trois ou quatre fois : CRM, facturation, tableur de suivi, agenda. Ça prend du temps, ça crée des fautes, et surtout des doublons : deux fiches pour le même client, deux factures, deux relances. Le but : saisir une seule fois, et bloquer le doublon en expliquant pourquoi.
+
+**En chiffres**
+
+- 100 % : de précision : aucun vrai client bloqué par erreur
+- 99,6 % : des doublons bloqués d'office, 100 % avec la vérification humaine
+- 10 000 : fiches de test jamais vues, dont 800 doublons cachés
+- < 1 min : entre la saisie dans HubSpot et la copie dans les 3 outils
+
+**Terminé (au 30 novembre 2026)**
+
+- 4 circuits n8n : synchronisation (24 étapes), alerte de panne, contrôle de nuit, banc d’essai.
+- Toute la logique en JavaScript, un fichier par étape, assemblée dans les circuits par des scripts : le code testé est celui qui tourne.
+
+**Testé**
+
+- Banc d’essai rejoué le 30/11 : 10 000 fiches en 20 lots, dont 800 doublons ; 100 % de précision, 99,6 % des doublons bloqués d’office, 100 % avec « à vérifier ».
+- Essais réels de bout en bout sur de vrais comptes HubSpot, Zoho et Google, avec des clients fictifs.
+
+**Déployé**
+
+- Aucune mise en service continue déclarée : la synchronisation a tourné pour les essais, sur de vrais comptes.
+
+**Pas encore**
+
+- Un client supprimé dans HubSpot n’est pas supprimé ailleurs : le contrôle de nuit le signale, une personne décide.
+- Le rendez-vous n’est posé qu’à la création du client : un changement d’adresse ensuite n’y est pas reporté.
+- Le tableau de bord des synchronisations est prévu ; le tableur et le journal n8n en tiennent lieu.
+
+## Infrastructure VorcheX
+
+Serveur d'automatisation auto-hébergé. Page : https://johanne.vorchex.tech/projets/atelier/
+
+Mon propre serveur d'automatisation : un n8n central et sa base PostgreSQL sur un VPS que j'administre, déployés avec Docker et Coolify, sous mon domaine. Ce portfolio y est aussi hébergé.
+
+**Le problème.** Des outils éparpillés, des accès partout, et personne ne sait vraiment ce qui tourne. Avec 8 Go de mémoire, impossible aussi de donner à chaque projet son propre n8n, sa base et sa surveillance. Le but : un seul serveur administré par Johanne, un n8n central pour tous les projets, et chaque service ajouté seulement s’il sert.
+
+**En chiffres**
+
+- 3 : ports ouverts seulement : 22, 80, 443
+- HTTPS : sur chaque sous-domaine
+- 1 : n8n central pour toutes les agences
+- 8 Go : de RAM, architecture pensée pour tenir dedans
+
+**Terminé (au 18 novembre 2026)**
+
+- Installation du 13/11 : domaine en joker, Coolify, pare-feu limité à 3 ports, mémoire d’échange, fail2ban, mises à jour.
+- Un n8n central et sa base PostgreSQL ; ce portfolio et sa mesure d’audience hébergés sur le même serveur.
+
+**Testé**
+
+- Alertes ntfy reçues sur téléphone, PDF d’essai produit par Gotenberg, première sauvegarde de la base n8n envoyée vers un stockage externe (17/11).
+- Redéploiement automatique du portfolio à chaque publication (corrigé le 14/11, voir « Ce qui a cassé »).
+
+**Déployé**
+
+- Inventaire en lecture seule du 18/11 : 15 services en marche sous Coolify, plus l’application du portfolio.
+
+**Pas encore**
+
+- Seuls 3 services servent une réalisation de façon prouvée : n8n, ntfy et Umami. Gotenberg n’a produit qu’un PDF d’essai ; les autres sont installés, sans usage prouvé ici.
+- La restauration d’une sauvegarde n’a pas encore été essayée.
+- Pas de mémoire documentaire : la base de n8n n’a pas l’extension vectorielle.
+
+## Sites et outils web
+
+Vitrines, tableaux de bord, outils internes. Page : https://johanne.vorchex.tech/projets/sites/
+
+Je crée aussi les sites : ce portfolio en three.js et GSAP, la vitrine de l'Aiguilleur, le poste de pilotage du Radar en React. La station « Sites » imagine l'étape suivante : une équipe d'agents qui construit le site, et une personne qui valide la mise en ligne. Cette partie-là est encore une vision.
+
+**Le problème.** Un projet d’automatisation se juge mal sur une description : il faut le voir. Et certains services l’exigent : Google ne donne l’accès à Gmail qu’à une application qui publie sa page d’accueil et sa politique de confidentialité. Le but : des sites clairs, rapides, accessibles, publiés et tenus à jour.
+
+**En chiffres**
+
+- 3 : sites en ligne présentés dans l'atelier
+- 26 000 : points de lumière dans le nuage de ce portfolio
+- React 19 : pour le poste de pilotage du Radar
+
+**Terminé (au 30 novembre 2026)**
+
+- Le portfolio HORIZON, en français et en anglais (voir son propre dossier).
+- Le poste de pilotage du Radar : radar des offres, agents en direct, tableau à glisser-déposer, statistiques, et une page qui dessine la machine à états à partir du code.
+- La vitrine de l’Aiguilleur : accueil, confidentialité, conditions d’utilisation (30/10).
+
+**Testé**
+
+- Poste de pilotage : contrôle du code, tests et construction réussis le 6/11 dans l’intégration continue publique.
+- Un bug de glisser-déposer trouvé par un test dans un vrai navigateur (voir « Ce qui a cassé »).
+
+**Déployé**
+
+- Les trois sites sont en ligne (vérifié le 30/11) : le portfolio sur le serveur VorcheX et sur GitHub Pages, les deux autres sur GitHub Pages.
+
+**Pas encore**
+
+- Le poste de pilotage tourne sur des données fictives : il n’est pas branché sur le vrai Radar.
+- La station « Sites » du voyage imagine une équipe d’agents qui construit le site : c’est une vision, rien de cela n’est construit.
+
+## Pubs et motion design
+
+Pubs et films de marque animés en code. Page : https://johanne.vorchex.tech/projets/films/
+
+Des pubs et un film de marque animés en code : HTML et GSAP avec HyperFrames, voix off ElevenLabs, son mixé à −14 LUFS pour Instagram et TikTok.
+
+**Le problème.** Une pub ou un film demande un script, une voix, un montage, un mixage… puis tout est refait pour chaque format. Le but : des films animés en code, que l’on peut refaire à l’identique, avec un son prêt pour les réseaux et aucune affirmation inventée sur l’entreprise.
+
+**En chiffres**
+
+- 30 s : spot 3D noir et or pour MILLENIUM BTP
+- 3 min : film « Promesses tenues » (ex-DT Design)
+- 6 : publicités verticales 9:16 (30 s et 15 s)
+- −14 LUFS : son prêt pour les réseaux
+
+**Terminé (au 16 décembre 2026)**
+
+- Spot vertical de 30 s pour MILLENIUM BTP (ex-DT Design), fait le 16/12 : le programme d’apporteurs d’affaires, en plans 3D calculés avec Three.js puis montés en code avec HyperFrames, dans le noir et or de la nouvelle marque.
+- Film vertical « Promesses tenues » pour DT Design, aujourd’hui MILLENIUM BTP : 2 min 58 en 1080 × 1920, livré le 17/10, avec ses versions de 30 s et 15 s.
+- 6 pubs verticales de 30 s et 15 s pour trois marques, en maquettes personnelles non commandées ; un quatrième projet en était à la validation des images de style (20/10).
+- Un court-métrage d’anniversaire pour un ami (3 min 24, 11/11), sur une chanson générée et calée mot à mot.
+- Un film de 4 min 05 pour présenter « Le Meilleur des mondes » lors d’un exposé (22/10), avec des plans 3D Blender et Three.js et des archives du domaine public.
+
+**Testé**
+
+- Fichiers finaux mesurés le 30/11 : durées exactes ; « Promesses tenues » à −14,3 LUFS ; les notes de livraison donnent −14,4 à −13,9 LUFS pour les pubs.
+- Grilles de contrôle consignées : la pub Endro est passée de 8,3 sur 10 au premier export à 9,3 (30 s) et 9,1 (15 s).
+
+**Déployé**
+
+- Extraits visibles dans l’atelier du site : film de marque, pub 9:16, logo animé et deux intros personnelles.
+
+**Pas encore**
+
+- Les voix et bruitages faits sur un compte ElevenLabs gratuit doivent être régénérés avant toute diffusion payante.
+- Deux projets de pub attendaient encore une validation au 20/10.
+- Aucune diffusion n’est mesurée ici : les fichiers existent, leur audience n’est pas connue.

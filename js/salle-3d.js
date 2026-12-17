@@ -296,6 +296,7 @@ function aller(k, manuel = false) {
   // la salle formée, les robots prennent leur poste, puis les étiquettes se posent au-dessus d'eux
   setTimeout(() => { if (courante === k) { robots.montrer(SALLES[k].plan, LIEUX[SALLES[k].forme]); montrerEtiquettes(SALLES[k]); } }, 1700);
 }
+$('#salles').textContent = ''; // les liens de la version texte laissent la place aux boutons
 SALLES.forEach((s, k) => {
   const b = document.createElement('button');
   b.type = 'button'; b.textContent = s.nom; b.addEventListener('click', () => aller(k, true));

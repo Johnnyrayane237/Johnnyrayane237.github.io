@@ -1,3 +1,4 @@
+# Tout le monde est le bienvenu, moteurs de recherche et assistants IA compris.
 User-agent: *
 Allow: /
 

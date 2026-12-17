@@ -1,0 +1,53 @@
+# Johanne Pamegne
+
+> Johanne Pamegne est développeur en automatisation et IA, en Île-de-France. Il conçoit des équipes d'agents IA et des workflows n8n, des sites web et des films publicitaires animés en code. Il cherche une alternance en automatisation et IA, ou en développement web, en Île-de-France ou à distance, au rythme choisi par l'entreprise.
+
+Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français). Informations à jour au 17 décembre 2026.
+
+## Pages principales
+
+- [Qui est Johanne Pamegne ?](https://johanne.vorchex.tech/a-propos/) : profil, recherche d'alternance, outils, questions fréquentes
+- [Tous les projets](https://johanne.vorchex.tech/projets/) : les 13 projets documentés
+- [Salle 3D](https://johanne.vorchex.tech/salle-3d.html) : les projets mis en scène en 3D
+- [Version complète en texte](https://johanne.vorchex.tech/llms-full.txt) : tous les dossiers dans un seul fichier
+
+## Automatisation & IA
+
+- [Encaisse 2, l’agence IA d’une maison de parfums](https://johanne.vorchex.tech/projets/encaisse/) : Rhonda et six agents veillent sur l’argent, le stock et les clients d’une boutique qui vend sur trois plateformes
+- [Le Radar](https://johanne.vorchex.tech/projets/radar/) : Système multi-agent de recherche d'alternance
+- [L’Éclaireur, l’audit prouvé d’un site d’entreprise](https://johanne.vorchex.tech/projets/eclaireur/) : Rhonda et dix-huit sous-agents lisent, mesurent et regardent un site, puis rendent une page, un PDF et un message
+- [Agence IA de doublage vidéo](https://johanne.vorchex.tech/projets/doublage/) : Multi-agent · voix clonée
+- [Standardiste vocal IA](https://johanne.vorchex.tech/projets/standardiste/) : Une assistante qui décroche quand personne ne peut
+- [Accueil client IA par SMS](https://johanne.vorchex.tech/projets/sms/) : Plus aucun client perdu, plus aucun rendez-vous oublié
+- [Devis IA et relance automatique](https://johanne.vorchex.tech/projets/devis/) : Chaque demande chiffrée, chaque devis relancé
+- [Aiguilleur IA](https://johanne.vorchex.tech/projets/aiguilleur/) : Tri automatique des e-mails clients
+- [Le rapport du lundi qui se vérifie tout seul](https://johanne.vorchex.tech/projets/rapport/) : Des chiffres justes, un commentaire IA vérifié nombre par nombre
+- [Un client saisi une fois, partout à jour](https://johanne.vorchex.tech/projets/doublons/) : CRM, facturation, tableur et agenda synchronisés, doublons bloqués
+- [Infrastructure VorcheX](https://johanne.vorchex.tech/projets/atelier/) : Serveur d'automatisation auto-hébergé
+
+## Sites web & films
+
+- [Sites et outils web](https://johanne.vorchex.tech/projets/sites/) : Vitrines, tableaux de bord, outils internes
+- [Pubs et motion design](https://johanne.vorchex.tech/projets/films/) : Pubs et films de marque animés en code
+
+## Outils maîtrisés
+
+- Workflows n8n
+- Agents IA (API Claude)
+- Orchestration multi-agents
+- Tests automatiques
+- Astro, three.js, GSAP
+- React 19, TypeScript
+- Docker, Coolify, VPS
+- Films en code (HyperFrames)
+
+## À savoir sur ces projets
+
+Plusieurs sont des démonstrations complètes, réalisées pour des entreprises fictives : chaque dossier le dit. Le Radar et l'Éclaireur servent à sa propre recherche, et le spot MILLENIUM BTP a été réalisé pour l'entreprise. Les pubs PLAQ Chocolat et Sessile sont des maquettes personnelles, non commandées par les marques.
+
+## Contact
+
+- E-mail : johannepamegne@gmail.com
+- LinkedIn : https://www.linkedin.com/in/johanne-pamegne-2672b63b4
+- GitHub : https://github.com/Johnnyrayane237
+- CV (PDF) : https://johanne.vorchex.tech/media/cv-johanne-pamegne.pdf

@@ -289,7 +289,7 @@ export const DOSSIERS = {
   "registre": "jobhunter",
   "titre": "Le Radar",
   "sousTitre": "Système multi-agent de recherche d'alternance",
-  "resume": "Des agents cherchent les offres, les notent, trouvent le bon contact et préparent chaque candidature. Un agent vérificateur relit tout : la base refuse un e-mail sans relecture réussie. L'envoi par Gmail n'est pas encore branché.",
+  "resume": "Des agents cherchent les offres, les notent, trouvent le bon contact et préparent chaque candidature. Un agent vérificateur relit tout : la base refuse un e-mail sans relecture réussie, et rien ne part sans validation humaine.",
   "maturite": "Fonctionnel",
   "deploiement": null,
   "annee": "2026",
@@ -313,7 +313,7 @@ export const DOSSIERS = {
   ],
   "construit": [
    "Recherche par l'API La bonne alternance, puis notation par Claude",
-   "13 workflows générés depuis le code et déployés par script",
+   "46 workflows n8n déployés depuis le code par un script, dont 45 actifs au 16/12",
    "Base Supabase : 21 tables protégées par RLS",
    "Poste de pilotage React 19 + TypeScript, testé avec Vitest",
    "Coût de chaque appel à l’IA enregistré"
@@ -451,7 +451,7 @@ export const DOSSIERS = {
     "nature": "auto",
     "titre": "Chercher les offres",
     "role": "Le chercheur est un outil, pas une IA : il interroge l’API officielle de La bonne alternance, filtre et retire les doublons.",
-    "garde": "Un créneau manqué, PC éteint, est rattrapé une seule fois, à l’allumage.",
+    "garde": "Il tourne sur le serveur central : la recherche continue, ordinateur éteint.",
     "outils": [
      "La bonne alternance",
      "n8n"
@@ -512,7 +512,7 @@ export const DOSSIERS = {
     "nature": "auto",
     "titre": "Envoyer",
     "role": "L’envoi ne reçoit qu’un identifiant de réservation : il ne peut pas envoyer un texte libre.",
-    "garde": "Pas encore branché : la connexion à Gmail et un vrai envoi restent à faire.",
+    "garde": "Gmail est connecté depuis le 8/12. Rien ne part sans validation humaine enregistrée.",
     "outils": [
      "Gmail"
     ]
@@ -530,24 +530,22 @@ export const DOSSIERS = {
    }
   ],
   "etat": {
-   "date": "2026-11-06",
+   "date": "2026-12-16",
    "termine": [
-    "13 workflows n8n générés depuis le code et déployés par un script.",
-    "21 tables Postgres, toutes protégées ligne par ligne (Row Level Security) ; n8n passe par un rôle limité.",
+    "46 workflows n8n déployés depuis le code par un script, dont 45 actifs au relevé du 16/12.",
+    "21 tables Postgres au 6/11, toutes protégées ligne par ligne (Row Level Security) ; n8n passe par un rôle limité.",
     "Cartes Telegram avec boutons ; poste de pilotage React en ligne, sur données fictives."
    ],
    "teste": [
     "6/11 : chaîne complète sur de vraies offres. 74 reçues, 68 nouvelles, 34 retenues, 2 cartes rédigées ; au second passage, 0 doublon.",
-    "Relecture : 13 candidatures dont la bonne réponse est connue, 13 justes. Notation : 15 cas sur 15, trois fois de suite.",
-    "Règles de la base : 30 contrôles, 0 échec. Coût de tous les essais : 0,28 $."
+    "6/11, relecture : 13 candidatures dont la bonne réponse est connue, 13 justes. Notation : 15 cas sur 15, trois fois de suite.",
+    "6/11, règles de la base : 30 contrôles, 0 échec. Coût de tous les essais : 0,28 $."
    ],
    "deploye": [
-    "Sur le PC de Johanne, dans Docker : rien ne tourne quand il est éteint. Depuis internet, seuls les webhooks sont joignables."
+    "Sur le n8n central de Johanne, hébergé sur son propre serveur : il tourne jour et nuit, ordinateur éteint."
    ],
    "pasEncore": [
-    "Gmail n’est pas connecté : pour l’instant, la candidature se fait par le lien fourni.",
-    "Le test de bout en bout avec un vrai envoi reste à faire.",
-    "Les boutons ont été testés par des clics simulés ; un vrai clic n’a été fait que sur Confirmer.",
+    "Les messages LinkedIn sont préparés par le Radar, mais envoyés à la main.",
     "Peu d’offres front-end réelles : 21 titres liés au web en Île-de-France dans tout l’export du 6/11."
    ]
   },
@@ -587,7 +585,6 @@ export const DOSSIERS = {
    }
   ],
   "suite": [
-   "Connecter Gmail, puis réussir un test de bout en bout avec un vrai envoi, d’abord vers ma propre adresse.",
    "Lire le site de l’entreprise pour personnaliser chaque e-mail (l’agent enquêteur).",
    "Brancher le poste de pilotage React sur les vraies données.",
    "Clarifier la licence de La bonne alternance avant d’ouvrir le système à d’autres personnes."
@@ -1315,7 +1312,7 @@ export const DOSSIERS = {
    ],
    "deploye": [
     "Sur le n8n auto-hébergé de Johanne ; alertes ntfy branchées le 20/11.",
-    "Toujours en service selon Johanne (30/11) : à confirmer par une exécution récente."
+    "Relevé du 16/12 : workflow toujours actif, avec une exécution le jour même."
    ],
    "pasEncore": [
     "Aucun vrai client ne l’utilise encore : c’est une démonstration, pour une entreprise fictive.",
@@ -1612,7 +1609,7 @@ export const DOSSIERS = {
    ],
    "deploye": [
     "Sur le n8n auto-hébergé de Johanne, dans sa version définitive du 21/11.",
-    "Toujours en service selon Johanne (30/11) : à confirmer par une exécution récente."
+    "Relevé du 16/12 : workflow toujours actif, sans exécution sur les cinq derniers jours. Il attend une demande."
    ],
    "pasEncore": [
     "Aucun vrai client ne l’utilise encore : c’est une démonstration.",
@@ -1894,7 +1891,7 @@ export const DOSSIERS = {
    ],
    "deploye": [
     "Sur le n8n auto-hébergé de Johanne.",
-    "Toujours en service selon Johanne (30/11) : à confirmer par une exécution récente."
+    "Relevé du 16/12 : workflow toujours actif, sans exécution sur les cinq derniers jours. Il attend une demande."
    ],
    "pasEncore": [
     "Aucun vrai client ne l’utilise encore : c’est une démonstration, pour une entreprise fictive.",

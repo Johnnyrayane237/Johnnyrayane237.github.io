@@ -144,6 +144,7 @@ html:not(.js) .p-porte::after, html:not(.js) .p-porte::before { display: none; }
 .p-texte .p-sur { color: var(--bleu-clair); }
 .p-texte h2 { margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--trait); font-family: 'Clash'; font-weight: 500; font-size: 24px; letter-spacing: -.015em; }
 .p-texte p, .p-texte li { margin-top: 14px; font-size: 15.5px; line-height: 1.68; color: var(--glace); }
+.p-texte h3 { margin-top: 30px; font-family: 'Clash'; font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
 .p-texte ul { padding-left: 20px; }
 .p-texte a { color: var(--bleu-clair); border-bottom: 1px solid rgba(141, 184, 255, .35); }
 .p-texte a:hover { color: var(--blanc); border-color: var(--blanc); }
