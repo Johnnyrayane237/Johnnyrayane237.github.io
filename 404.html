@@ -29,17 +29,19 @@
   addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
   addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
 </script>
-<link rel="stylesheet" href="/style.css?v=a3ac8328">
-<link rel="stylesheet" href="/pages.css?v=38958237">
+<link rel="stylesheet" href="/style.css?v=71725a0d">
+<link rel="stylesheet" href="/pages.css?v=2bdd1be4">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('horizon:entree')===location.pathname)document.documentElement.classList.add('entree');sessionStorage.removeItem('horizon:entree')}catch(e){}for(const n of ['pageswap','pagereveal'])addEventListener(n,(e)=>{const v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach((p)=>p&&p.catch(()=>{}))})</script>
 <script defer src="https://stats.vorchex.tech/script.js" data-website-id="a0f7794c-d814-4346-a4df-8fa1e4097102" data-domains="johanne.vorchex.tech"></script>
 
 <script type="importmap">
 { "imports": {
-  "/js/pages-vivantes.js": "/js/pages-vivantes.js?v=29020ada",
-  "/js/relief.js": "/js/relief.js?v=4ec42360",
+  "/js/pages-vivantes.js": "/js/pages-vivantes.js?v=ad14f3e3",
+  "/js/relief.js": "/js/relief.js?v=5e711e04",
   "/js/lieux.js": "/js/lieux.js?v=3cbebbb8",
-  "/js/activite-n8n.js": "/js/activite-n8n.js?v=de149251"
+  "/js/activite-n8n.js": "/js/activite-n8n.js?v=de149251",
+  "/js/langue.js": "/js/langue.js?v=7057567e",
+  "/js/foyer.js": "/js/foyer.js?v=a944e699"
 } }
 </script>
 </head>
@@ -51,19 +53,36 @@
   <a class="p-marque" href="/">Johanne Pamegne<span>HORIZON</span></a>
   <nav aria-label="Navigation principale">
     <a href="/projets/">Tous les projets</a>
-    <a class="p-secondaire" href="mailto:johannepamegne@gmail.com">Me confier une tâche</a>
+    <a href="/salle-3d.html">Salle 3D</a>
+    <a href="/a-propos/">Qui suis-je</a>
+    <a href="/contact/">Me confier une tâche</a>
+    <a class="langue" href="/en/" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
     <a class="p-film" href="/"><i aria-hidden="true"></i>Le film 3D</a>
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
   </nav>
 </header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Plan du site" data-lenis-prevent hidden>
+  <div class="menu-haut"><span class="menu-marque">Johanne Pamegne</span><button type="button" class="menu-fermer">Fermer<i aria-hidden="true"></i></button></div>
+  <ul class="menu-liens">
+    <li style="--i:0"><a href="/" aria-current="page"><b>Le film 3D</b><span>Seize plans, en temps réel</span></a></li>
+    <li style="--i:1"><a href="/projets/"><b>Tous les projets</b><span>13 dossiers, du problème aux preuves</span></a></li>
+    <li style="--i:2"><a href="/salle-3d.html"><b>Salle 3D</b><span>Les robots au travail, à parcourir librement</span></a></li>
+    <li style="--i:3"><a href="/a-propos/"><b>Qui suis-je</b><span>Parcours, outils, questions fréquentes</span></a></li>
+    <li style="--i:4"><a href="/contact/"><b>Me confier une tâche</b><span>Une alternance, un projet, une question</span></a></li>
+  </ul>
+  <p class="menu-bas"><a href="/en/" lang="en" hreflang="en">English version</a><a href="mailto:johannepamegne@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/johanne-pamegne-2672b63b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Johnnyrayane237" target="_blank" rel="noopener">GitHub ↗</a><a href="/media/cv-johanne-pamegne.pdf">CV (PDF)</a></p>
+</div>
 <main id="contenu" class="p-404">
   <p class="p-code" aria-hidden="true"><span>4</span><a class="p-zero" href="/" data-porte-film tabindex="-1"></a><span>4</span></p>
   <div class="p-404-texte">
-    <p class="mono">CAM 404 · PLAN INTROUVABLE</p>
+    <p class="mono">CAM 404 · Plan introuvable</p>
     <h1>Ce plan n'a jamais été tourné.</h1>
     <p>L'adresse demandée n'existe pas, ou plus. Au bout de la passerelle, le film, lui, continue.</p>
     <div class="actions"><a class="bouton" href="/" data-porte-film>Revenir au film</a><a class="bouton fantome" href="/projets/">Tous les projets</a></div>
+    <p class="p-404-en" lang="en">This page does not exist. <a href="/en/">Go to the English version</a></p>
   </div>
 </main>
-<script src="/js/pages.js?v=b2fd6b02" defer></script>
+<script src="/js/pages.js?v=8c52582d" defer></script>
+<script src="/js/menu.js?v=97484458" type="module"></script>
 </body>
 </html>

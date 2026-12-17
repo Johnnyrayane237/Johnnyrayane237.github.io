@@ -15,6 +15,7 @@ import { creerInterface } from './js/interface.js';
 import { creerDossier } from './js/dossier.js';
 import { creerSon } from './js/son.js';
 import { creerDecor } from './js/decor.js';
+import { LOCALE, tr } from './js/langue.js';
 
 const gsap = window.gsap;
 const $ = (s) => document.querySelector(s);
@@ -32,8 +33,8 @@ if (!(essai.getContext('webgl2') || essai.getContext('webgl'))) await versionLec
 
 // ================================================================ construction des salles, derrière le rideau
 const LIGNES = mobile ? 52 : 64;
-fetch(`media/decors/observatoire${mobile ? '-petit' : ''}.webp`).catch(() => {}); // le premier lieu arrive pendant ce temps
-$('.rideau-sous').textContent = `${PLANS.length} plans · ${(LIGNES * 1024).toLocaleString('fr-FR')} particules`;
+fetch(`/media/decors/observatoire${mobile ? '-petit' : ''}.webp`).catch(() => {}); // le premier lieu arrive pendant ce temps
+$('.rideau-sous').textContent = `${PLANS.length} ${tr('plans', 'shots')} · ${(LIGNES * 1024).toLocaleString(LOCALE)} ${tr('particules', 'particles')}`;
 const { tex, N, index } = await construireFormes(LIGNES, (p) => { $('#compte').textContent = String(Math.round(p * 100)).padStart(3, '0'); });
 
 // ================================================================ moteur
@@ -184,6 +185,9 @@ const medias = creerMedias(scene, { WORKFLOWS, SITES, FILMS }, {
   surSite: ([, nom, url]) => { $('#site-nom').textContent = nom; $('#site-url').textContent = url; },
 });
 
+// le menu du site s'ouvre par-dessus le film : la caméra attend
+addEventListener('horizon:menu', (e) => { if (e.detail) { arreterFilm(); lenis.stop(); } else if (!dossierUI.courant && !ui.ouvert()) lenis.start(); });
+
 // ================================================================ souris : survol, clic, et les particules qui s'écartent
 const souris = new THREE.Vector2(9, 9), parallaxe = new THREE.Vector2(), zero = new THREE.Vector2();
 const rayon = new THREE.Raycaster(), planSouris = new THREE.Plane();
@@ -195,6 +199,8 @@ $('#scene').addEventListener('click', () => {
   if (survole.userData.type === 'workflow') ui.ouvrirWorkflow(survole.userData);
   else ui.ouvrirFilm(survole.userData.film);
 });
+
+await post.preparer(); // derrière le rideau : à son lever, l'image bouge tout de suite
 
 // ================================================================ le générique : la poussière forme le logo VX, puis la sphère
 const gen = { intro: 0, morph: 0, decal: 0, bandes: 1, rayons: 0.55, fini: false };
@@ -437,7 +443,7 @@ function boucle() {
   document.documentElement.style.setProperty('--bandes', Math.max(gen.bandes, Math.min(1, vit * 0.9) * 0.5, Math.sin(Math.PI * dossier.mix) * 0.35 * (dossier.depart ? 1 : 0)).toFixed(3));
   if (kAff !== accord) {
     // une montée sonore à chaque changement de salle, plus ample quand on change d'acte
-    const acte = (k) => PLANS[k]?.carton?.match(/^ACTE ([IVX]+)/)?.[1] ?? null;
+    const acte = (k) => PLANS[k]?.carton?.match(/^ACTE? ([IVX]+)/)?.[1] ?? null;
     if (accord >= 0 && gen.fini) son.transition(Boolean(acte(kAff)) && acte(kAff) !== acte(accord));
     accord = kAff; son.accord(ACCORDS[kAff]);
   }

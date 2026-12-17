@@ -2,13 +2,14 @@
 // Les « fils » des salles sont des reconstitutions animées : ils racontent le fonctionnement décrit dans le registre,
 // sans données réelles. Chaque salle le dit à l'écran.
 import { LIEUX, V } from './formes.js';
+import { trad } from './traduction.js';
 
 export const CONTACT = {
   email: 'johannepamegne@gmail.com',
   telephone: '+33749163792', telephoneLisible: '07 49 16 37 92',
   linkedin: 'https://www.linkedin.com/in/johanne-pamegne-2672b63b4',
   github: 'https://github.com/Johnnyrayane237',
-  cv: 'media/cv-johanne-pamegne.pdf',
+  cv: '/media/cv-johanne-pamegne.pdf',
 };
 
 export const WORKFLOWS = [
@@ -409,3 +410,5 @@ export const RECRUTEUR = {
   ],
   infra: 'Mon propre serveur d\'automatisation : n8n central et PostgreSQL sur un VPS que j\'administre, déployés avec Docker et Coolify. Seuls les ports 22, 80 et 443 sont ouverts.',
 };
+
+trad([WORKFLOWS, SITES, FILMS, PLANS, RECRUTEUR]); // sur les pages /en/ seulement

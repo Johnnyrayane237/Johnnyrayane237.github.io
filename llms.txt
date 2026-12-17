@@ -2,13 +2,15 @@
 
 > Johanne Pamegne est développeur en automatisation et IA, en Île-de-France. Il conçoit des équipes d'agents IA et des workflows n8n, des sites web et des films publicitaires animés en code. Il cherche une alternance en automatisation et IA, ou en développement web, en Île-de-France ou à distance, au rythme choisi par l'entreprise.
 
-Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français). Informations à jour au 17 décembre 2026.
+Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français ; version anglaise : https://johanne.vorchex.tech/en/). Informations à jour au 17 décembre 2026.
 
 ## Pages principales
 
 - [Qui est Johanne Pamegne ?](https://johanne.vorchex.tech/a-propos/) : profil, recherche d'alternance, outils, questions fréquentes
 - [Tous les projets](https://johanne.vorchex.tech/projets/) : les 13 projets documentés
 - [Salle 3D](https://johanne.vorchex.tech/salle-3d.html) : les projets mis en scène en 3D
+- [Me confier une tâche](https://johanne.vorchex.tech/contact/) : le formulaire de contact
+- [English version](https://johanne.vorchex.tech/en/) : le même site en anglais
 - [Version complète en texte](https://johanne.vorchex.tech/llms-full.txt) : tous les dossiers dans un seul fichier
 
 ## Automatisation & IA
@@ -47,6 +49,7 @@ Plusieurs sont des démonstrations complètes, réalisées pour des entreprises 
 
 ## Contact
 
+- Formulaire : https://johanne.vorchex.tech/contact/
 - E-mail : johannepamegne@gmail.com
 - LinkedIn : https://www.linkedin.com/in/johanne-pamegne-2672b63b4
 - GitHub : https://github.com/Johnnyrayane237

@@ -6,6 +6,7 @@
 // Chargé par js/pages.js. Sans carte graphique, ou si le visiteur demande moins de mouvement, les images fixes suffisent.
 import { creerRelief, cadreDe } from './relief.js';
 import { LIEUX_PHOTO, LIEU_DU_PROJET } from './lieux.js';
+import { EN, LOCALE, tr, nombre } from './langue.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const borner = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b), lisse = (x) => { const k = borner(x); return k * k * (3 - 2 * k); };
@@ -144,8 +145,7 @@ async function machines(section) {
   const hote = $('.p-machines-image', section), barres = $$('.d-pouls-graphe rect', section), quand = $('.p-battement b', section), combien = $('.p-battement span', section);
   const { ACTIVITE } = await import('./activite-n8n.js');
   const H = ACTIVITE.heuresCouvertes, heures = ACTIVITE.total.heures.slice(-H), max = Math.max(1, ...heures), fin = new Date(ACTIVITE.date).getTime();
-  const jour = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long' }), heure = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23' });
-  const nombre = (x) => x.toLocaleString('fr-FR').replace(/ /g, ' ');
+  const jour = new Intl.DateTimeFormat(LOCALE, { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long' }), heure = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23' });
   const api = await creerRelief(hote, { lieu: 'machines', mode: 'machines', cadrer: () => ({ x: 0.5, haut: 0.42 }), marche: 0.12, poussieres: 70 });
   if (!api) return;
   section.classList.add('vivante');
@@ -155,8 +155,9 @@ async function machines(section) {
     if (k === 0) cumul = 0;
     cumul += heures[k]; allumee?.classList.remove('bat'); allumee = barres[k]; allumee?.classList.add('bat');
     const d = fin - (H - k) * 3600000 + 1800000;
-    quand.textContent = `${jour.format(d)} · ${heure.format(d).replace(/\D/g, '')} h`;
-    combien.textContent = heures[k] ? `${nombre(heures[k])} exécution${heures[k] > 1 ? 's' : ''} dans l'heure · ${nombre(cumul)} depuis le début du relevé` : `le serveur se repose · ${nombre(cumul)} depuis le début du relevé`;
+    quand.textContent = `${jour.format(d)} · ${heure.format(d).replace(/\D/g, '')}${tr(' h', ':00')}`;
+    const s = heures[k] > 1 ? 's' : '', debut = EN ? `${nombre(cumul)} since the start of the reading` : `${nombre(cumul)} depuis le début du relevé`;
+    combien.textContent = `${heures[k] ? (EN ? `${nombre(heures[k])} run${s} within the hour` : `${nombre(heures[k])} exécution${s} dans l'heure`) : tr('le serveur se repose', 'the server is resting')} · ${debut}`;
   }
   api.surImage = (dt, t, poser) => {
     attente -= dt;

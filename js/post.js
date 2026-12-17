@@ -101,7 +101,18 @@ export function creerPost(rendu, scene, camera) {
     vertexShader: SOMMET, fragmentShader: OBJECTIF,
   });
   compo.addPass(objectif);
-  return { compo, lueur, u: objectif.uniforms };
+  // tout ce qui se dessine (la salle, le halo, l'objectif) se prépare d'avance dans la carte graphique, sans figer la page ;
+  // passé le délai, on lève le rideau quand même : le reste se préparera à la première image
+  const preparer = (delai = 4000) => {
+    const cible = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }), plan = new THREE.PlaneGeometry(2, 2);
+    const lot = (liste) => { const g = new THREE.Group(); liste.filter(Boolean).forEach((m) => g.add(new THREE.Mesh(plan, m))); return g; };
+    rendu.setRenderTarget(cible);
+    const attendre = [rendu.compileAsync(scene, camera), rendu.compileAsync(lot([lueur.materialHighPassFilter, ...lueur.separableBlurMaterials, lueur.compositeMaterial, lueur.blendMaterial]), camera)];
+    rendu.setRenderTarget(null);
+    attendre.push(rendu.compileAsync(lot([objectif.material]), camera));
+    return Promise.race([Promise.all(attendre).catch(() => {}), new Promise((ok) => setTimeout(ok, delai))]).then(() => { cible.dispose(); plan.dispose(); });
+  };
+  return { compo, lueur, u: objectif.uniforms, preparer };
 }
 
 // l'optique de studio, pour la Salle 3D : les matières passent avant la lumière.

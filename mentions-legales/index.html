@@ -7,6 +7,9 @@
 <title>Mentions légales — Johanne Pamegne</title>
 <meta name="description" content="Éditeur, hébergeur, propriété intellectuelle, données personnelles et crédits du site de Johanne Pamegne.">
 <link rel="canonical" href="https://johanne.vorchex.tech/mentions-legales/">
+<link rel="alternate" hreflang="fr" href="https://johanne.vorchex.tech/mentions-legales/">
+<link rel="alternate" hreflang="en" href="https://johanne.vorchex.tech/en/legal/">
+<link rel="alternate" hreflang="x-default" href="https://johanne.vorchex.tech/mentions-legales/">
 <meta name="theme-color" content="#03060F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Johanne Pamegne · HORIZON">
@@ -29,17 +32,19 @@
   addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
   addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
 </script>
-<link rel="stylesheet" href="/style.css?v=a3ac8328">
-<link rel="stylesheet" href="/pages.css?v=38958237">
+<link rel="stylesheet" href="/style.css?v=71725a0d">
+<link rel="stylesheet" href="/pages.css?v=2bdd1be4">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('horizon:entree')===location.pathname)document.documentElement.classList.add('entree');sessionStorage.removeItem('horizon:entree')}catch(e){}for(const n of ['pageswap','pagereveal'])addEventListener(n,(e)=>{const v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach((p)=>p&&p.catch(()=>{}))})</script>
 <script defer src="https://stats.vorchex.tech/script.js" data-website-id="a0f7794c-d814-4346-a4df-8fa1e4097102" data-domains="johanne.vorchex.tech"></script>
 
 <script type="importmap">
 { "imports": {
-  "/js/pages-vivantes.js": "/js/pages-vivantes.js?v=29020ada",
-  "/js/relief.js": "/js/relief.js?v=4ec42360",
+  "/js/pages-vivantes.js": "/js/pages-vivantes.js?v=ad14f3e3",
+  "/js/relief.js": "/js/relief.js?v=5e711e04",
   "/js/lieux.js": "/js/lieux.js?v=3cbebbb8",
-  "/js/activite-n8n.js": "/js/activite-n8n.js?v=de149251"
+  "/js/activite-n8n.js": "/js/activite-n8n.js?v=de149251",
+  "/js/langue.js": "/js/langue.js?v=7057567e",
+  "/js/foyer.js": "/js/foyer.js?v=a944e699"
 } }
 </script>
 </head>
@@ -50,10 +55,25 @@
   <a class="p-marque" href="/">Johanne Pamegne<span>HORIZON</span></a>
   <nav aria-label="Navigation principale">
     <a href="/projets/">Tous les projets</a>
-    <a class="p-secondaire" href="mailto:johannepamegne@gmail.com">Me confier une tâche</a>
+    <a href="/salle-3d.html">Salle 3D</a>
+    <a href="/a-propos/">Qui suis-je</a>
+    <a href="/contact/">Me confier une tâche</a>
+    <a class="langue" href="/en/legal/" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
     <a class="p-film" href="/"><i aria-hidden="true"></i>Le film 3D</a>
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
   </nav>
 </header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Plan du site" data-lenis-prevent hidden>
+  <div class="menu-haut"><span class="menu-marque">Johanne Pamegne</span><button type="button" class="menu-fermer">Fermer<i aria-hidden="true"></i></button></div>
+  <ul class="menu-liens">
+    <li style="--i:0"><a href="/"><b>Le film 3D</b><span>Seize plans, en temps réel</span></a></li>
+    <li style="--i:1"><a href="/projets/"><b>Tous les projets</b><span>13 dossiers, du problème aux preuves</span></a></li>
+    <li style="--i:2"><a href="/salle-3d.html"><b>Salle 3D</b><span>Les robots au travail, à parcourir librement</span></a></li>
+    <li style="--i:3"><a href="/a-propos/"><b>Qui suis-je</b><span>Parcours, outils, questions fréquentes</span></a></li>
+    <li style="--i:4"><a href="/contact/"><b>Me confier une tâche</b><span>Une alternance, un projet, une question</span></a></li>
+  </ul>
+  <p class="menu-bas"><a href="/en/legal/" lang="en" hreflang="en">English version</a><a href="mailto:johannepamegne@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/johanne-pamegne-2672b63b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Johnnyrayane237" target="_blank" rel="noopener">GitHub ↗</a><a href="/media/cv-johanne-pamegne.pdf">CV (PDF)</a></p>
+</div>
 <main id="contenu" class="p-texte">
   <p class="mono p-sur">HORIZON · johanne.vorchex.tech</p>
   <h1>Mentions <em>légales.</em></h1>
@@ -72,7 +92,8 @@
   <p>Quand un projet tourne pour une entreprise fictive, son dossier le dit.</p>
 
   <h2>Données personnelles</h2>
-  <p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun traceur publicitaire. Il ne contient aucun formulaire : pour écrire, vous utilisez votre propre messagerie.</p>
+  <p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun traceur publicitaire.</p>
+  <p>Formulaire de contact : il prépare un e-mail dans votre propre messagerie, et c'est vous qui l'envoyez. Le site n'enregistre et ne transmet rien de ce que vous y écrivez. Une fois l'e-mail reçu, il sert uniquement à vous répondre.</p>
   <p>Mesure d'audience : le site utilise Umami, installé sur un serveur de l'éditeur. Umami compte les visites de façon anonyme et globale (pages vues, pays, type d'appareil), sans cookie et sans suivre les visiteurs d'un site à l'autre. Ces chiffres ne sont ni vendus ni partagés.</p>
   <p>Vous pouvez demander l'accès, la correction ou l'effacement des informations qui vous concernent en écrivant à <a href="mailto:johannepamegne@gmail.com">johannepamegne@gmail.com</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
 
@@ -80,7 +101,7 @@
   <p>Polices : Clash Display, Switzer et Zodiak (Indian Type Foundry, Fontshare), IBM Plex Mono (licence SIL Open Font). Bibliothèques : three.js et Lenis (licence MIT), GSAP (licence gratuite de GreenSock).</p>
   <p>Les crédits des musiques, des voix et des images de chaque film sont donnés dans le film concerné.</p>
 
-  <p class="mono" style="margin-top:56px;color:var(--bleu-clair)">Dernière mise à jour : 16 décembre 2026</p>
+  <p class="mono p-date">Dernière mise à jour : 17 décembre 2026</p>
 </main>
 <footer class="p-pied">
   <div><p class="p-signature">Johanne Pamegne</p><p class="mono">Automatisation &amp; IA · sites web · films publicitaires</p></div>
@@ -88,6 +109,7 @@
     <a href="/">Le film 3D</a>
     <a href="/projets/">Tous les projets</a>
     <a href="/a-propos/">Qui suis-je</a>
+    <a href="/contact/">Me confier une tâche</a>
     <a href="mailto:johannepamegne@gmail.com">johannepamegne@gmail.com</a>
     <a href="https://www.linkedin.com/in/johanne-pamegne-2672b63b4" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a href="https://github.com/Johnnyrayane237" target="_blank" rel="noopener">GitHub ↗</a>
@@ -96,6 +118,7 @@
   </nav>
   <p class="p-droits mono"><span>© 2026 Johanne Pamegne</span><span>Écrit à la main, en code · aucun cookie, aucun traceur publicitaire</span></p>
 </footer>
-<script src="/js/pages.js?v=b2fd6b02" defer></script>
+<script src="/js/pages.js?v=8c52582d" defer></script>
+<script src="/js/menu.js?v=97484458" type="module"></script>
 </body>
 </html>

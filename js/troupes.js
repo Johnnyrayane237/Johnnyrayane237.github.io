@@ -9,6 +9,8 @@
 // « alias » fait partir un échange du robot plutôt que de son port de sortie ;
 // « d » décale un robot de son poste, « etiquette: false » laisse l'étiquette du poste à sa place.
 
+import { trad } from './traduction.js';
+
 export const TROUPES = {
   encaisse: {
     resume: 'Rhonda orchestre six agents IA · le code revérifie · la fondatrice valide d\'un clic',
@@ -143,3 +145,4 @@ export const TROUPES = {
     noms: { hubspot: 'HubSpot', zoho: 'Zoho Invoice', sheets: 'Google Sheets', agenda: 'Google Agenda', grille: '10 000 fiches' },
   },
 };
+trad(TROUPES); // sur les pages /en/ seulement

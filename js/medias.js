@@ -1,6 +1,7 @@
 // Les vrais travaux dans la scène : les 21 workflows n8n en hologrammes (l'atelier),
 // les sites en ligne allumés dans l'écran de particules, et les films dans le tunnel de pellicule.
 import * as THREE from 'three';
+import { tr } from './langue.js';
 
 const SOMMET = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
 
@@ -44,13 +45,13 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
   scene.add(atelier);
   const holos = WORKFLOWS.map(([fichier, titre, famille], k) => {
     const mat = new THREE.ShaderMaterial({
-      uniforms: { map: { value: texture(`media/n8n/${fichier}.jpg`) }, uOpacite: { value: 0 }, uSurvol: { value: 0 }, uTemps: { value: 0 } },
+      uniforms: { map: { value: texture(`/media/n8n/${fichier}.jpg`) }, uOpacite: { value: 0 }, uSurvol: { value: 0 }, uTemps: { value: 0 } },
       vertexShader: SOMMET, fragmentShader: HOLO, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
     const img = new Image();
     img.onload = () => { const r = img.width / img.height, h = Math.min(1.05, 1.75 / r); m.scale.set(h * r, h, 1); };
-    img.src = `media/n8n/${fichier}.jpg`;
+    img.src = `/media/n8n/${fichier}.jpg`;
     const a = (k / WORKFLOWS.length) * Math.PI * 2 + 0.4, R = 6.2;
     m.position.set(Math.sin(a) * R, 1.25 + (k % 2 ? 0.6 : -0.52) + Math.sin(k * 1.7) * 0.06, Math.cos(a) * R);
     m.lookAt(0, m.position.y, 0);
@@ -63,7 +64,7 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
   const W = 5.2, H = 3.2, galbe = (x) => -0.32 * (x / (W / 2)) ** 2;
   const ecranGeo = new THREE.PlaneGeometry(W * 0.985, H * 0.86, 48, 1);
   { const p = ecranGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, galbe(p.getX(i)) + 0.02); }
-  const sitesTex = SITES.map(([f]) => texture(`media/sites/${f}.jpg`));
+  const sitesTex = SITES.map(([f]) => texture(`/media/sites/${f}.jpg`));
   const ecranMat = new THREE.ShaderMaterial({
     uniforms: { tA: { value: sitesTex[0] }, tB: { value: sitesTex[1] }, uMix: { value: 0 }, uOpacite: { value: 0 }, uTemps: { value: 0 }, uAllume: { value: 0 } },
     vertexShader: SOMMET, fragmentShader: ECRAN, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
@@ -77,7 +78,7 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
   // ---------------------------------------------------------------- les films : suspendus dans la pellicule, ils jouent quand on passe devant
   const films = FILMS.map((film) => {
     const v = document.createElement('video');
-    Object.assign(v, { src: `media/films/${film.f}.mp4`, muted: true, loop: true, playsInline: true, preload: 'metadata' });
+    Object.assign(v, { src: `/media/films/${film.f}.mp4`, muted: true, loop: true, playsInline: true, preload: 'metadata' });
     const tex = new THREE.VideoTexture(v); tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshBasicMaterial({ map: tex, color: 0xb8c4d8, transparent: true, opacity: 0, side: THREE.DoubleSide, toneMapped: false });
     const plan = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
@@ -89,7 +90,7 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
     scene.add(plan);
     const etiquette = document.createElement('button');
     etiquette.className = 'etiquette';
-    etiquette.innerHTML = `<b>${film.t}</b><span>${film.d}</span><i>▶ Regarder avec le son</i>`;
+    etiquette.innerHTML = `<b>${film.t}</b><span>${film.d}</span><i>${tr('▶ Regarder avec le son', '▶ Watch with sound')}</i>`;
     etiquette.addEventListener('click', () => ouvrirFilm(film));
     conteneurFilms.appendChild(etiquette);
     return { v, plan, mat, cadre, etiquette, film };

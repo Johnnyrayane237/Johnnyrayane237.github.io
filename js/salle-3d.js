@@ -5,10 +5,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { creerPost, optiqueStudio } from './post.js';
 import { construireFormes, LIEUX, ORDRE_FORMES, COLONNES, FLUX } from './formes.js';
 import { PLANS } from './contenu.js';
-import { DOSSIERS } from './dossiers-donnees.js';
 import { boitesObstacles, rectsObstacles } from './etiquettes.js';
 import { creerRobots } from './robots.js';
 import { creerDecor } from './decor.js';
+import { ORDRE_DOSSIERS, deux } from './dossier-html.js';
+import { LOCALE, tr, adresse } from './langue.js';
 
 const $ = (s) => document.querySelector(s);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -19,7 +20,7 @@ const LIGNES = petit && !new URLSearchParams(location.search).has('capture') ? 5
 // et les images de partage ; la salle est décalée vers la droite pour laisser la place au texte à gauche
 const CAPTURE = new URLSearchParams(location.search).has('capture');
 const CW = 1920, CH = 1008, CDECAL = 0.17;
-const { tex, N, index } = await construireFormes(LIGNES, (p) => { $('#etat-texte').textContent = `Construction des salles… ${Math.round(p * 100)} %`; });
+const { tex, N, index } = await construireFormes(LIGNES, (p) => { $('#etat-texte').textContent = `${tr('Construction des salles…', 'Building the rooms…')} ${Math.round(p * 100)}${tr(' %', '%')}`; });
 
 const rendu = new THREE.WebGLRenderer({ canvas: $('#scene'), antialias: false });
 rendu.setPixelRatio(CAPTURE ? 1 : Math.min(devicePixelRatio, 1.5));
@@ -174,7 +175,7 @@ const VUES = {
 };
 const SALLES = ORDRE_FORMES.map((forme) => {
   const plan = PLANS.find((p) => p.forme === forme);
-  return { forme, plan, nom: plan ? plan.chapitre : 'Logo VX · générique', etiquettes: plan?.etiquettes || [] };
+  return { forme, plan, nom: plan ? plan.chapitre : tr('Logo VX · générique', 'VX logo · opening titles'), etiquettes: plan?.etiquettes || [] };
 });
 
 let courante = 0, auto = true, camLibre = false, dernierChangement = 0, vueBase = VUES.logo;
@@ -235,6 +236,7 @@ const ESSAIS = [0, -1, 1, -2, 2];
 const pt = new THREE.Vector3();
 function placerEtiquettes() {
   const W = innerWidth, H = innerHeight, occupe = zones.concat(rectsObstacles(boites, camera, W, H)), cadres = robots.cadres(W, H);
+  const acteurs = petit && !camLibre ? robots.acteurs() : null;
   for (const e of etiquettes) {
     pt.copy(e.p).project(camera);
     const sx = (pt.x + 1) / 2 * W, sy = (1 - pt.y) / 2 * H;
@@ -242,7 +244,7 @@ function placerEtiquettes() {
     // celui qui passe derrière un autre se tait un instant
     const masque = sien && autres.some((c) => c.d < sien.d && (sien.x0 + sien.x1) / 2 > c.x0 && (sien.x0 + sien.x1) / 2 < c.x1 && sien.y0 < c.y1 && sien.y1 > c.y0);
     let place = null;
-    if (!masque && pt.z < 1 && sx > -30 && sx < W + 30 && sy > 0 && sy < H) {
+    if (!masque && (!acteurs || acteurs.includes(e.n)) && pt.z < 1 && sx > -30 && sx < W + 30 && sy > 0 && sy < H) {
       let x = e.cote === 'droite' ? sx + 4 : e.cote === 'gauche' ? sx - 4 - e.w : sx - e.w / 2;
       x = Math.min(Math.max(x, 8), W - e.w - 8);
       const y0 = e.cote ? sy - e.h / 2 : sy - e.h - 2;
@@ -260,14 +262,14 @@ function placerEtiquettes() {
 
 // ---- la fiche de la salle : son nom, sa phrase, le dossier complet du projet et le retour au film sur ce plan
 function remplirFiche(k) {
-  const { plan, nom } = SALLES[k];
+  const { plan, nom } = SALLES[k], numero = plan ? ORDRE_DOSSIERS.indexOf(plan.id) + 1 : 0; // le même numéro que le dossier du projet, partout sur le site
   $('#titre-salle').textContent = nom;
-  $('#phrase-salle').innerHTML = !plan ? 'Le logo VX se forme en particules : c\'est l\'ouverture du film.' : plan.panneau.h1 ? plan.panneau.texte : plan.panneau.titre;
+  $('#phrase-salle').innerHTML = !plan ? tr('Le logo VX se forme en particules : c\'est l\'ouverture du film.', 'The VX logo takes shape in particles: this is how the film opens.') : plan.panneau.h1 ? plan.panneau.texte : plan.panneau.titre;
   $('#troupe-salle').innerHTML = robots.legende(plan);
-  $('#actions-salle').innerHTML = plan && DOSSIERS[plan.id] ? `<a class="bouton bouton-dossier" href="./#dossier/${plan.id}">Ouvrir le dossier complet <i>→</i></a>` : '';
-  $('#sortie').href = plan ? `./#plan/${plan.id}` : './';
-  $('#etat-texte').textContent = `Salle 3D · ${String(k + 1).padStart(2, '0')} / ${SALLES.length} · ${N.toLocaleString('fr-FR')} particules`;
-  document.title = `${nom} — Salle 3D · Johanne Pamegne`;
+  $('#actions-salle').innerHTML = plan && numero ? `<a class="bouton bouton-dossier" href="${adresse('/')}#dossier/${plan.id}">${tr('Ouvrir le dossier complet', 'Open the full case study')} <i>→</i></a>` : '';
+  $('#sortie').href = adresse('/') + (plan ? `#plan/${plan.id}` : '');
+  $('#etat-texte').textContent = `${numero ? `${tr('Salle', 'Room')} ${deux(numero)} / ${deux(ORDRE_DOSSIERS.length)}` : tr('Salle 3D', '3D room')} · ${N.toLocaleString(LOCALE)} ${tr('particules', 'particles')}`;
+  document.title = `${nom} — ${tr('Salle 3D', '3D room')} · Johanne Pamegne`;
   history.replaceState(null, '', `#${plan ? plan.id : 'logo'}`);
   requestAnimationFrame(mesurerZones);
 }
@@ -305,17 +307,17 @@ SALLES.forEach((s, k) => {
 // la visite guidée : une salle toutes les 7,5 secondes, qu'on met en pause d'un clic
 const bAuto = document.createElement('button');
 bAuto.type = 'button';
-function majAuto() { bAuto.classList.toggle('actif', auto); bAuto.textContent = auto ? '❚❚ Pause' : '▶ Visite guidée'; }
+function majAuto() { bAuto.classList.toggle('actif', auto); bAuto.textContent = auto ? '❚❚ Pause' : tr('▶ Visite guidée', '▶ Guided tour'); }
 bAuto.addEventListener('click', () => { if (auto) { auto = false; majAuto(); } else { auto = true; aller((courante + 1) % SALLES.length); } });
 $('#salles').appendChild(bAuto);
 // après un tour de caméra à la main : revenir à la caméra de cinéma
 const bCine = document.createElement('button');
-bCine.type = 'button'; bCine.textContent = '◉ Caméra cinéma'; bCine.hidden = true;
+bCine.type = 'button'; bCine.textContent = tr('◉ Caméra cinéma', '◉ Cinema camera'); bCine.hidden = true;
 bCine.addEventListener('click', () => { camLibre = false; bCine.hidden = true; });
 $('#salles').appendChild(bCine);
 $('#aide').textContent = tactile
-  ? 'Glissez pour tourner autour · pincez pour zoomer · touchez une salle pour y aller'
-  : 'Glissez pour tourner autour · molette pour zoomer · ← → pour changer de salle';
+  ? tr('Glissez pour tourner autour · pincez pour zoomer · touchez une salle pour y aller', 'Drag to look around · pinch to zoom · tap a room to go there')
+  : tr('Glissez pour tourner autour · molette pour zoomer · ← → pour changer de salle', 'Drag to look around · scroll to zoom · ← → to change room');
 addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') aller((courante + 1) % SALLES.length, true);
   if (e.key === 'ArrowLeft') aller((courante + SALLES.length - 1) % SALLES.length, true);

@@ -165,7 +165,7 @@ export function creerDecor(scene, { petit = false, calme = false, films = true, 
     const deja = reserve.get(nom);
     if (deja) { reserve.delete(nom); reserve.set(nom, deja); return deja; }
     const p = new Promise((ok) => {
-      chargeur.load(`media/decors/${nom}${petit ? '-petit' : ''}.webp`, (recu) => { const t = habiller(recu); pretes.set(nom, t); ok(t); }, undefined, () => { setTimeout(() => reserve.delete(nom), 4000); ok(null); });
+      chargeur.load(`/media/decors/${nom}${petit ? '-petit' : ''}.webp`, (recu) => { const t = habiller(recu); pretes.set(nom, t); ok(t); }, undefined, () => { setTimeout(() => reserve.delete(nom), 4000); ok(null); });
     });
     reserve.set(nom, p);
     return p;
@@ -219,7 +219,7 @@ export function creerDecor(scene, { petit = false, calme = false, films = true, 
       texFilm = new THREE.VideoTexture(video); texFilm.colorSpace = THREE.NoColorSpace; texFilm.generateMipmaps = false; texFilm.minFilter = THREE.LinearFilter;
     }
     const jeton = { nom, pret: false, k: 0 }; enCours = jeton;
-    video.src = `media/lieux/${nom}.mp4`;
+    video.src = `/media/lieux/${nom}.mp4`;
     try {
       await new Promise((ok, non) => { video.onloadeddata = ok; video.onerror = non; });
       if (enCours !== jeton) return;

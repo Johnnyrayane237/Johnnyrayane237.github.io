@@ -4,6 +4,8 @@
 import Lenis from 'lenis';
 import { DOSSIERS } from './dossiers-donnees.js';
 import { FILMS } from './contenu.js';
+import { tr } from './langue.js';
+import { foyer } from './foyer.js';
 import { ORDRE_DOSSIERS, NATURE_COURTE, ech, deux, preuvesDeLaSalle, htmlDossier } from './dossier-html.js';
 
 export { ORDRE_DOSSIERS };
@@ -20,7 +22,7 @@ function brouiller(el) {
 }
 
 export function creerDossier({ surOuverture, surFermeture, surEtape, ouvrirGalerie, ouvrirFilm }) {
-  const boite = $('#dossier'), defile = $('#dossier-defile'), corps = $('#dossier-corps'), legende = $('#legende-etape'), progression = $('#dossier-progression i');
+  const boite = $('#dossier'), defile = $('#dossier-defile'), corps = $('#dossier-corps'), legende = $('#legende-etape'), progression = $('#dossier-progression i'), clavier = foyer(boite);
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let courant = null, etapeActive = -1, observateur = null, lenis = null;
   // un défilement doux propre au dossier, créé à l'ouverture : la molette agit sur le texte
@@ -57,7 +59,7 @@ export function creerDossier({ surOuverture, surFermeture, surEtape, ouvrirGaler
       etapes.forEach((el) => el.classList.toggle('actif', Number(el.dataset.i) === actif));
       if (actif >= 0) {
         const e = DOSSIERS[courant].etapes[actif];
-        legende.innerHTML = `<span class="mono" data-nature="${e.nature}"><i></i>Étape ${deux(actif + 1)} / ${deux(DOSSIERS[courant].etapes.length)} · ${NATURE_COURTE[e.nature] ?? ''}</span><b>${ech(e.titre)}</b>`;
+        legende.innerHTML = `<span class="mono" data-nature="${e.nature}"><i></i>${tr('Étape', 'Step')} ${deux(actif + 1)} / ${deux(DOSSIERS[courant].etapes.length)} · ${NATURE_COURTE[e.nature] ?? ''}</span><b>${ech(e.titre)}</b>`;
         surEtape(actif, e);
       }
       legende.classList.toggle('vu', actif >= 0);
@@ -80,7 +82,7 @@ export function creerDossier({ surOuverture, surFermeture, surEtape, ouvrirGaler
       defile.focus({ preventScroll: true });
     };
     if (deja) { corps.classList.add('change'); setTimeout(remplir, 450); } else remplir();
-    boite.classList.add('ouvert'); boite.setAttribute('aria-hidden', 'false');
+    boite.classList.add('ouvert'); boite.setAttribute('aria-hidden', 'false'); if (!deja) clavier.entrer(defile);
     document.body.classList.add('dossier-ouvert');
     surOuverture(id);
   }
@@ -91,7 +93,7 @@ export function creerDossier({ surOuverture, surFermeture, surEtape, ouvrirGaler
     if (location.hash.startsWith('#dossier/')) history.replaceState(null, '', location.pathname + location.search);
     courant = null; etapeActive = -1;
     lenis?.destroy(); lenis = null; observateur?.disconnect();
-    boite.classList.remove('ouvert'); boite.setAttribute('aria-hidden', 'true');
+    clavier.sortir(); boite.classList.remove('ouvert'); boite.setAttribute('aria-hidden', 'true');
     legende.classList.remove('vu');
     document.body.classList.remove('dossier-ouvert');
     surFermeture();

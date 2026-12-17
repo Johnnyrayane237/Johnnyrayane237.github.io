@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { TROUPES } from './troupes.js';
 import { C, vif, commun } from './matieres.js';
 import { creerRuban } from './ruban.js';
+import { tr } from './langue.js';
 
 // les personnages : leurs modèles commencent à arriver dès l'ouverture de la page ; s'ils manquent, le secours prend la place
 const MODELES = import('./personnages.js').then(async (p) => ({ ...p, O: await p.preparer() })).catch((e) => { console.warn('Personnages de secours :', e.message); return null; });
@@ -109,8 +110,8 @@ export function creerRobots(scene, rendu, camera, { leger = false } = {}) {
     if (!api.surEvenement) return;
     if (!ev) { api.surEvenement(null); return; }
     const de = nomDe(eq, ev.de), vers = nomDe(eq, ev.vers);
-    let texte = ev.texte.replace(/<[^>]+>/g, '').replace(/^[^:→]{1,40}→[^:]{1,40} : /, '');
-    if (texte.startsWith(`${de} : `)) texte = texte.slice(de.length + 3);
+    let texte = ev.texte.replace(/<[^>]+>/g, '').replace(/^[^:→]{1,40}→[^:]{1,40} ?: /, '');
+    for (const d of [`${de} : `, `${de}: `]) if (texte.startsWith(d)) texte = texte.slice(d.length);
     api.surEvenement({ qui: ev.de === ev.vers ? de : `${de} → ${vers}`, texte: texte.charAt(0).toUpperCase() + texte.slice(1) });
   }
 
@@ -252,6 +253,13 @@ export function creerRobots(scene, rendu, camera, { leger = false } = {}) {
       const rayon = (n) => { const r = acteur(eq, n); return (r ? r.taille : eq.S) * 0.72; };
       return { a: point(eq, ev.de), b: point(eq, ev.vers), i: eq.i, s: eq.S, ra: rayon(ev.de), rb: rayon(ev.vers) };
     },
+    // les deux postes de l'échange en cours : sur téléphone, eux seuls gardent leur étiquette
+    acteurs() {
+      const eq = equipe;
+      if (!eq || eq.pause > 0 || eq.i < 0) return null;
+      const ev = eq.script[eq.i];
+      return [ev.de, ev.vers].flatMap((n) => [n, eq.cfg.alias?.[n]]).filter(Boolean);
+    },
     // l'écart entre un point et le robot le plus proche, mesuré en tailles de robot :
     // la caméra de cinéma s'en sert pour ne jamais frôler un robot du premier plan
     proche(p) {
@@ -292,9 +300,9 @@ export function creerRobots(scene, rendu, camera, { leger = false } = {}) {
       const types = new Set(cfg.membres.map((m) => m.type));
       const puces = [
         types.has('rhonda') && '<li class="l-rhonda">Rhonda</li>',
-        types.has('agent') && `<li class="l-ia">${cfg.libIA || 'Agent IA'}</li>`,
-        types.has('code') && '<li class="l-code">Étape de code</li>',
-        types.has('humain') && '<li class="l-humain">Humain</li>',
+        types.has('agent') && `<li class="l-ia">${cfg.libIA || tr('Agent IA', 'AI agent')}</li>`,
+        types.has('code') && `<li class="l-code">${tr('Étape de code', 'Code step')}</li>`,
+        types.has('humain') && `<li class="l-humain">${tr('Humain', 'Human')}</li>`,
       ].filter(Boolean);
       return `<p class="troupe-resume">${cfg.resume}</p><ul class="legende mono">${puces.join('')}</ul>`;
     },

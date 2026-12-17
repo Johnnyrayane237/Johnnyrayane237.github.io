@@ -87,6 +87,10 @@
     addEventListener('keydown', (e) => {
       if (boite.hidden) return;
       if (e.key === 'Escape') fermer();
+      if (e.key === 'Tab') { // le clavier reste dans la visionneuse tant qu'elle est ouverte
+        const l = $$('button, video', boite).filter((x) => x.getClientRects().length), k = l.indexOf(document.activeElement);
+        e.preventDefault(); l[(k + (e.shiftKey ? -1 : 1) + l.length) % l.length]?.focus();
+      }
       if (e.key === 'ArrowLeft' && liste.length > 1) { i = (i - 1 + liste.length) % liste.length; afficher(); }
       if (e.key === 'ArrowRight' && liste.length > 1) { i = (i + 1) % liste.length; afficher(); }
     });

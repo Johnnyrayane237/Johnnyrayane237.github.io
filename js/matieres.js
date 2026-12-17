@@ -225,7 +225,7 @@ export const visiereMat = (icones) => new THREE.ShaderMaterial({
 
 // ---- le chargement des modèles (fabriqués dans Blender, voir horizon-univers/blender)
 const reserve = new Map();
-export function chargerModele(nom, racine = 'media/modeles/') {
+export function chargerModele(nom, racine = '/media/modeles/') {
   if (!reserve.has(nom)) reserve.set(nom, (async () => {
     const r = await fetch(`${racine}${nom}.bin`);
     if (!r.ok) throw new Error(`modèle ${nom} : ${r.status}`);

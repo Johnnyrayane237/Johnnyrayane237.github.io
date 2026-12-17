@@ -191,16 +191,19 @@ export async function creerRelief(hote, { lieu, mode = 'lieu', cadrer = () => ({
     for (const c of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, c, gl.CLAMP_TO_EDGE);
     return t;
   };
+  // les deux dessins se préparent dans la carte graphique pendant que la page reste libre ; on ne les interroge qu'une fois prêts
+  const enParallele = gl.getExtension('KHR_parallel_shader_compile');
+  const prets = async (p) => { if (enParallele) while (!gl.isContextLost() && !gl.getProgramParameter(p, enParallele.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 30)); };
   const photo = await lire(`${dossier}/decors/${lieu}${etroit ? '-petit' : ''}.webp`);
-  const atelier = (sommet, fragment) => {
+  const atelier = async (sommet, fragment) => {
     const p = gl.createProgram();
     for (const [type, code] of [[gl.VERTEX_SHADER, sommet], [gl.FRAGMENT_SHADER, fragment]]) { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(p, s); }
-    gl.linkProgram(p);
+    gl.linkProgram(p); await prets(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join('\n') || gl.getProgramInfoLog(p));
     const places = new Map();
     return { p, u: (nom) => { if (!places.has(nom)) places.set(nom, gl.getUniformLocation(p, nom)); return places.get(nom); } };
   };
-  const image = atelier(SOMMET, IMAGE(mode)), grains = poussieres ? atelier(...POUSSIERE) : null;
+  const [image, grains] = await Promise.all([atelier(SOMMET, IMAGE(mode)), poussieres ? atelier(...POUSSIERE) : null]);
   texture(0, photo); texture(1, null, false); texture(2, null, false); texture(3, null); texture(4, null);
   gl.useProgram(image.p);
   ['tLieu', 'tFilm', 'tActeurs', 'tPieces', 'tPassage'].forEach((n, i) => gl.uniform1i(image.u(n), i));

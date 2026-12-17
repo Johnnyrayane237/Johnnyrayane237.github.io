@@ -4,6 +4,8 @@ import { PLANS, CONTACT, WORKFLOWS, FILMS, SITES, RECRUTEUR } from './contenu.js
 import { DOSSIERS } from './dossiers-donnees.js';
 import { activiteDuDossier, svgPouls, nombreFr, dureeFenetre } from './dossier-html.js';
 import { ACTIVITE } from './activite-n8n.js';
+import { LOCALE, tr, adresse, decimale } from './langue.js';
+import { foyer } from './foyer.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -20,35 +22,36 @@ function htmlAction(a) {
   return '';
 }
 const htmlContact = () => `<div class="actions contact">
-  <a class="bouton" href="mailto:${CONTACT.email}">Écrire un e-mail</a>
+  <a class="bouton" href="${adresse('/contact/')}">${tr('Me confier une tâche', 'Give me a task')}</a>
+  <a class="bouton fantome" href="mailto:${CONTACT.email}">${tr('Écrire un e-mail', 'Send an e-mail')}</a>
   <a class="bouton fantome" href="tel:${CONTACT.telephone}">${CONTACT.telephoneLisible}</a>
   <a class="bouton fantome" href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
   <a class="bouton fantome" href="${CONTACT.github}" target="_blank" rel="noopener">GitHub ↗</a>
-  <a class="bouton fantome" href="${CONTACT.cv}" download>Télécharger le CV</a>
+  <a class="bouton fantome" href="${CONTACT.cv}" download>${tr('Télécharger le CV', 'Download my CV (in French)')}</a>
 </div>
-<p class="liens-pied mono"><a href="projets/">Tous les projets, sans 3D</a><span aria-hidden="true">·</span><a href="a-propos/">Qui suis-je</a><span aria-hidden="true">·</span><a href="mentions-legales/">Mentions légales</a></p>`;
+<p class="liens-pied mono"><a href="${adresse('/projets/')}">${tr('Tous les projets, sans 3D', 'All projects, without 3D')}</a><span aria-hidden="true">·</span><a href="${adresse('/a-propos/')}">${tr('Qui suis-je', 'About me')}</a><span aria-hidden="true">·</span><a href="${adresse('/mentions-legales/')}">${tr('Mentions légales', 'Legal notice')}</a></p>`;
 
 function htmlPanneau({ id, panneau: p }) {
-  const dossier = DOSSIERS[id] ? `<button class="bouton bouton-dossier" data-dossier="${id}">Ouvrir le dossier complet <i aria-hidden="true">→</i></button>` : '';
+  const dossier = DOSSIERS[id] ? `<button class="bouton bouton-dossier" data-dossier="${id}">${tr('Ouvrir le dossier complet', 'Open the full case study')} <i aria-hidden="true">→</i></button>` : '';
   // salle en plein écran : un simple bandeau en bas, le texte complet est dans le dossier
   if (p.pleinEcran) {
     return `<p class="sur mono"><span class="pastille"></span>${p.sur}</p><p class="consigne">${p.consigne}</p>
-      <div class="actions">${dossier}${id === 'atelier' ? `<button class="bouton fantome" data-preuves="${WORKFLOWS.map((w) => w[0]).join(',')}">Voir les 21 workflows en grand</button>` : ''}</div>`;
+      <div class="actions">${dossier}${id === 'atelier' ? `<button class="bouton fantome" data-preuves="${WORKFLOWS.map((w) => w[0]).join(',')}">${tr('Voir les 21 workflows en grand', 'See all 21 workflows full size')}</button>` : ''}</div>`;
   }
   let h = `<p class="sur mono">${p.sur}</p>`;
   h += p.h1 ? `<h1 class="titre">${p.titre}</h1>` : `<h2 class="titre-2${p.grand ? ' grand' : ''}">${p.titre}</h2>`;
   if (p.texte) h += `<p class="${p.h1 ? 'chapeau' : 'texte'}">${p.texte}</p>`;
-  if (p.trois) h += `<div class="trois mono"><button data-aller="encaisse"><b>01</b> Automatisation & IA</button><button data-aller="sites"><b>02</b> Sites web</button><button data-aller="films"><b>03</b> Films publicitaires</button></div>`;
+  if (p.trois) h += `<div class="trois mono"><button data-aller="encaisse"><b>01</b> ${tr('Automatisation & IA', 'Automation & AI')}</button><button data-aller="sites"><b>02</b> ${tr('Sites web', 'Websites')}</button><button data-aller="films"><b>03</b> ${tr('Films publicitaires', 'Commercials')}</button></div>`;
   if (p.chiffres) h += `<div class="chiffres">${p.chiffres.map(([b, s]) => `<div><b data-chiffre>${b}</b><span>${s}</span></div>`).join('')}</div>`;
-  if (p.sites) h += `<ul class="projets">${SITES.map(([, nom, url]) => `<li><a href="https://${url}" target="_blank" rel="noopener"><span class="mono">En ligne</span><b>${nom}</b><i>${url} ↗</i></a></li>`).join('')}</ul>`;
+  if (p.sites) h += `<ul class="projets">${SITES.map(([, nom, url]) => `<li><a href="https://${url}" target="_blank" rel="noopener"><span class="mono">${tr('En ligne', 'Online')}</span><b>${nom}</b><i>${url} ↗</i></a></li>`).join('')}</ul>`;
   if (id === 'films') h += `<div class="films">${FILMS.map((f, i) => `<button data-film="${i}">▶ ${f.t}</button>`).join('')}</div>`;
   if (p.liste) h += `<p class="liste mono">${p.liste}</p>`;
   if (p.note) h += `<p class="note">${p.note}</p>`;
   // chaque projet a son dossier complet : c'est l'action principale, les autres passent en second
-  const autres = [...(id === 'atelier' ? [{ type: 'preuves', t: 'Voir les 21 workflows en grand', liste: WORKFLOWS.map((w) => w[0]) }] : []), ...(p.actions ?? [])];
+  const autres = [...(id === 'atelier' ? [{ type: 'preuves', t: tr('Voir les 21 workflows en grand', 'See all 21 workflows full size'), liste: WORKFLOWS.map((w) => w[0]) }] : []), ...(p.actions ?? [])];
   if (dossier || autres.length) h += `<div class="actions">${dossier}${autres.map((a) => htmlAction(dossier ? { ...a, fantome: true } : a)).join('')}</div>`;
   if (p.contact) h += htmlContact();
-  if (p.defiler) h += `<p class="defiler mono">Faites défiler <i></i></p>`;
+  if (p.defiler) h += `<p class="defiler mono">${tr('Faites défiler', 'Scroll')} <i></i></p>`;
   return h;
 }
 
@@ -112,8 +115,8 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
     const reel = $('#fil-reel'), act = activiteDuDossier(plan.id);
     reel.hidden = !act; reel.classList.remove('vu');
     if (act) {
-      const jour = new Date(ACTIVITE.date).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit' });
-      reel.innerHTML = `<p>Relevé réel · n8n · ${jour}</p><b>${nombreFr(act.fenetre)} exécutions en ${dureeFenetre()}${act.reussiteFenetre != null ? ` · ${String(act.reussiteFenetre).replace('.', ',')} % réussies` : ''}</b>${svgPouls(act, { jours: false })}`;
+      const jour = new Date(ACTIVITE.date).toLocaleDateString(LOCALE, { timeZone: 'Europe/Paris', day: '2-digit', month: tr('2-digit', 'short') });
+      reel.innerHTML = `<p>${tr('Relevé réel', 'Real reading')} · n8n · ${jour}</p><b>${nombreFr(act.fenetre)} ${tr('exécutions en', 'runs in')} ${dureeFenetre()}${act.reussiteFenetre != null ? ` · ${decimale(act.reussiteFenetre)}${tr(' % réussies', '% succeeded')}` : ''}</b>${svgPouls(act, { jours: false })}`;
       setTimeout(() => reel.classList.add('vu'), 400);
     }
     fil.el.classList.add('vu');
@@ -147,16 +150,16 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
       affiche = kAff;
       const plan = PLANS[kAff], idFrise = plan.panneauDe || plan.id;
       $('#cam').textContent = `CAM ${String(kAff + 1).padStart(2, '0')} · ${plan.mouvement}`;
-      $('#num').textContent = `${String(kAff + 1).padStart(2, '0')} / ${PLANS.length}`;
+      $('#num').textContent = `${tr('Plan', 'Shot')} ${String(kAff + 1).padStart(2, '0')} / ${PLANS.length}`;
       boutonsFrise.forEach((b) => b.classList.toggle('actif', b.dataset.aller === idFrise));
       document.querySelectorAll('.entete nav [data-aller]').forEach((a) => a.classList.toggle('actif', (a.dataset.groupe || a.dataset.aller).split(',').includes(idFrise)));
       // l'onglet « Salle 3D » ouvre la page des seize salles sur la salle qu'on regarde
       const lienSalle = $('#lien-salle');
-      if (lienSalle) lienSalle.href = `salle-3d.html#${plan.id}`;
+      if (lienSalle) lienSalle.href = `${adresse('/salle-3d.html')}#${plan.id}`;
       clearTimeout(minuterieCarton);
       if (ancien !== null && plan.carton !== ancien) {
         // un nouvel acte a droit à son intermède plein écran ; les autres salles, au simple carton
-        const acte = plan.carton.match(/^ACTE ([IVX]+) — (.+)$/), avant = ancien.match(/^ACTE ([IVX]+)/);
+        const acte = plan.carton.match(/^ACTE? ([IVX]+) — (.+)$/), avant = ancien.match(/^ACTE? ([IVX]+)/);
         if (acte && acte[1] !== avant?.[1] && !matchMedia('(prefers-reduced-motion: reduce)').matches) minuterieCarton = setTimeout(() => intermede(acte[1], acte[2]), 120);
         else minuterieCarton = setTimeout(() => carton(plan.carton), 250);
       }
@@ -173,21 +176,21 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
     clearTimeout(minuterieEntracte);
     minuterieEntracte = setTimeout(() => document.body.classList.remove('en-intermede'), 2300);
     el.querySelector('.intermede-num').textContent = numero;
-    el.querySelector('.intermede-titre').textContent = `Acte ${numero} · ${titre.toLowerCase()}`;
+    el.querySelector('.intermede-titre').textContent = `${tr('Acte', 'Act')} ${numero} · ${titre.toLowerCase()}`;
     el.classList.remove('vu'); void el.offsetWidth; el.classList.add('vu');
   }
 
   // ---------------------------------------------------------------- visionneuse : workflows en grand, films avec le son
-  const boite = $('#visionneuse'), corps = $('#visionneuse-corps');
+  const boite = $('#visionneuse'), corps = $('#visionneuse-corps'), foyerBoite = foyer(boite);
   let galerieListe = [], galerieIndex = 0, sonAvant = false;
   function ouvrir(html, classe = '') {
     corps.innerHTML = html; corps.className = `visionneuse-corps ${classe}`;
-    if (!boite.classList.contains('ouverte')) { sonAvant = son.actif; pause(); }
+    if (!boite.classList.contains('ouverte')) { sonAvant = son.actif; pause(); foyerBoite.entrer(); }
     boite.classList.add('ouverte');
   }
   function fermer() {
     if (!boite.classList.contains('ouverte')) return;
-    boite.classList.remove('ouverte'); corps.innerHTML = ''; galerieListe = [];
+    boite.classList.remove('ouverte'); corps.innerHTML = ''; galerieListe = []; foyerBoite.sortir();
     if (sonAvant && !son.actif) son.activer();
     reprise();
   }
@@ -195,10 +198,10 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
     galerieIndex = (j + galerieListe.length) % galerieListe.length;
     const [f, titre, famille] = galerieListe[galerieIndex], n = galerieListe.length;
     ouvrir(`<p class="mono">Workflow n8n · ${famille}${n > 1 ? ` · ${galerieIndex + 1} / ${n}` : ''}</p><h3>${titre}</h3>
-      <img src="media/n8n-hd/${f}.jpg" alt="Capture du workflow n8n « ${titre} »">
-      ${n > 1 ? `<div class="galerie-nav"><button class="mono" data-g="-1">← Précédent</button>
-      <div class="vignettes">${galerieListe.map(([ff], jj) => `<button data-gi="${jj}" class="${jj === galerieIndex ? 'actif' : ''}" aria-label="Workflow ${jj + 1}"><img src="media/n8n/${ff}.jpg" alt=""></button>`).join('')}</div>
-      <button class="mono" data-g="1">Suivant →</button></div>` : ''}`, 'galerie');
+      <img src="/media/n8n-hd/${f}.jpg" alt="${tr(`Capture du workflow n8n « ${titre} »`, `Screenshot of the n8n workflow “${titre}”`)}">
+      ${n > 1 ? `<div class="galerie-nav"><button class="mono" data-g="-1">${tr('← Précédent', '← Previous')}</button>
+      <div class="vignettes">${galerieListe.map(([ff], jj) => `<button data-gi="${jj}" class="${jj === galerieIndex ? 'actif' : ''}" aria-label="Workflow ${jj + 1}"><img src="/media/n8n/${ff}.jpg" alt=""></button>`).join('')}</div>
+      <button class="mono" data-g="1">${tr('Suivant →', 'Next →')}</button></div>` : ''}`, 'galerie');
   }
   function galerie(fichiers, j = 0) {
     galerieListe = fichiers.map((f) => WORKFLOWS.find((w) => w[0] === f)).filter(Boolean);
@@ -207,21 +210,21 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
   function ouvrirWorkflow({ fichier }) { galerie([fichier]); }
   function ouvrirFilm(film) {
     if (son.actif) son.couper();
-    ouvrir(`<p class="mono">Film · ${film.d}</p><h3>${film.t}</h3><video src="media/films/${film.f}.mp4" controls autoplay playsinline></video>`, 'film');
+    ouvrir(`<p class="mono">Film · ${film.d}</p><h3>${film.t}</h3><video src="/media/films/${film.f}.mp4" controls autoplay playsinline></video>`, 'film');
   }
 
   // ---------------------------------------------------------------- lecture recruteur (30 secondes)
   $('#recruteur-corps').innerHTML = `
-    <p class="mono">Lecture recruteur · 30 secondes</p>
+    <p class="mono">${tr('Lecture recruteur · 30 secondes', 'Recruiter summary · 30 seconds')}</p>
     <h2>${RECRUTEUR.titre}</h2>
     <p class="recherche">${RECRUTEUR.recherche}</p>
     <div class="savoir">${RECRUTEUR.savoir.map((s) => `<span>${s}</span>`).join('')}</div>
     <ol class="preuves">${RECRUTEUR.preuves.map(([t, d, m], i) => `<li><button data-dossier="${CIBLES_RECRUTEUR[i]}" data-fermer-recruteur><b>${t}</b><span>${d}</span><i class="mono">${m}</i></button></li>`).join('')}</ol>
     <p class="infra">${RECRUTEUR.infra}</p>
     ${htmlContact()}`;
-  const recruteur = $('#recruteur');
-  function ouvrirRecruteur() { recruteur.classList.add('ouverte'); pause(); }
-  function fermerRecruteur() { if (!recruteur.classList.contains('ouverte')) return; recruteur.classList.remove('ouverte'); reprise(); }
+  const recruteur = $('#recruteur'), foyerRecruteur = foyer(recruteur);
+  function ouvrirRecruteur() { recruteur.classList.add('ouverte'); pause(); foyerRecruteur.entrer(); }
+  function fermerRecruteur() { if (!recruteur.classList.contains('ouverte')) return; recruteur.classList.remove('ouverte'); reprise(); foyerRecruteur.sortir(); }
 
   // ---------------------------------------------------------------- un seul écouteur pour tous les boutons
   document.addEventListener('click', (e) => {
@@ -250,7 +253,7 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
       if (e.key === 'ArrowLeft') afficherGalerie(galerieIndex - 1);
     }
   });
-  function majBoutonSon(actif) { const b = $('[data-son]'); b.classList.toggle('actif', actif); b.querySelector('span').textContent = actif ? 'Son activé' : 'Son'; }
+  function majBoutonSon(actif) { document.querySelectorAll('[data-son]').forEach((b) => { b.classList.toggle('actif', actif); b.querySelector('span').textContent = b.closest('.menu') ? (actif ? tr('Couper le son', 'Turn sound off') : tr('Mettre le son', 'Turn sound on')) : actif ? tr('Son activé', 'Sound on') : tr('Son', 'Sound'); b.setAttribute('aria-pressed', actif); }); }
 
   // ---------------------------------------------------------------- curseur
   const curseur = $('#curseur'), position = { x: -100, y: -100, cx: -100, cy: -100 };

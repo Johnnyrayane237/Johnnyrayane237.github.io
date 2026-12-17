@@ -530,7 +530,7 @@ function remplir(N, { pieces, poussiere: pous }, r, data, decalage) {
 export async function construireFormes(lignes, progression = () => {}) {
   await Promise.all(['500 200px Clash', '500 200px Switzer'].map((f) => document.fonts.load(f).catch(() => {})));
   const ech = {
-    vx: await echantillonnerImage('media/vx.svg'),
+    vx: await echantillonnerImage('/media/vx.svg'),
     radar: await echantillonner('74 → 34'),
     aiguilleur: await echantillonner('32/32'),
     doublons: await echantillonner('100 %'),
