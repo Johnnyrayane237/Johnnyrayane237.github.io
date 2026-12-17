@@ -26,7 +26,18 @@
 <!-- donnees:debut (écrit par outils/generer-pages.mjs) -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://johanne.vorchex.tech/#site","url":"https://johanne.vorchex.tech/","name":"Johanne Pamegne · HORIZON","alternateName":["HORIZON","Portfolio de Johanne Pamegne"],"inLanguage":"fr","publisher":{"@id":"https://johanne.vorchex.tech/#johanne-pamegne"}},{"@type":"Person","@id":"https://johanne.vorchex.tech/#johanne-pamegne","name":"Johanne Pamegne","url":"https://johanne.vorchex.tech/","email":"mailto:johannepamegne@gmail.com","jobTitle":"Développeur en automatisation et IA","sameAs":["https://www.linkedin.com/in/johanne-pamegne-2672b63b4","https://github.com/Johnnyrayane237"],"description":"Développeur en automatisation et IA en Île-de-France. Il conçoit des agents IA et des workflows n8n, des sites web et des films publicitaires, et cherche une alternance.","seeks":{"@type":"Demand","name":"Alternance en automatisation et IA, ou en développement web","areaServed":"Île-de-France ou à distance"},"knowsAbout":["Automatisation","n8n","Agents IA","API Claude","three.js","Sites web","Films publicitaires"],"address":{"@type":"PostalAddress","addressRegion":"Île-de-France","addressCountry":"FR"}},{"@type":"ItemList","name":"Projets de Johanne Pamegne","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"name":"Encaisse 2, l’agence IA d’une maison de parfums","url":"https://johanne.vorchex.tech/projets/encaisse/"},{"@type":"ListItem","position":2,"name":"Le Radar","url":"https://johanne.vorchex.tech/projets/radar/"},{"@type":"ListItem","position":3,"name":"L’Éclaireur, l’audit prouvé d’un site d’entreprise","url":"https://johanne.vorchex.tech/projets/eclaireur/"},{"@type":"ListItem","position":4,"name":"Agence IA de doublage vidéo","url":"https://johanne.vorchex.tech/projets/doublage/"},{"@type":"ListItem","position":5,"name":"Standardiste vocal IA","url":"https://johanne.vorchex.tech/projets/standardiste/"},{"@type":"ListItem","position":6,"name":"Accueil client IA par SMS","url":"https://johanne.vorchex.tech/projets/sms/"},{"@type":"ListItem","position":7,"name":"Devis IA et relance automatique","url":"https://johanne.vorchex.tech/projets/devis/"},{"@type":"ListItem","position":8,"name":"Aiguilleur IA","url":"https://johanne.vorchex.tech/projets/aiguilleur/"},{"@type":"ListItem","position":9,"name":"Le rapport du lundi qui se vérifie tout seul","url":"https://johanne.vorchex.tech/projets/rapport/"},{"@type":"ListItem","position":10,"name":"Un client saisi une fois, partout à jour","url":"https://johanne.vorchex.tech/projets/doublons/"},{"@type":"ListItem","position":11,"name":"Infrastructure VorcheX","url":"https://johanne.vorchex.tech/projets/atelier/"},{"@type":"ListItem","position":12,"name":"Sites et outils web","url":"https://johanne.vorchex.tech/projets/sites/"},{"@type":"ListItem","position":13,"name":"Pubs et motion design","url":"https://johanne.vorchex.tech/projets/films/"}]}]}</script>
 <!-- donnees:fin -->
-<script>document.documentElement.classList.add('film')</script>
+<script>
+  // le film cache la version texte ; s'il plante avant l'ouverture du rideau (3D absente, image ou script qui n'arrive pas…), le texte revient
+  document.documentElement.classList.add('film');
+  window.filmEnPanne = function () {
+    if (window.filmPret) return;
+    var dossier = /^#dossier\/([a-z]+)$/.exec(location.hash), alerte = document.getElementById('vt-alerte');
+    if (dossier) { location.replace('projets/' + dossier[1] + '/'); return; } // un lien direct vers un dossier mène à sa page
+    document.documentElement.classList.remove('film'); // sinon l'accueil montre son texte, sans changer d'adresse
+    if (alerte) alerte.hidden = false;
+  };
+  addEventListener('error', function (e) { if (/\/(main\.js|js\/|vendor\/)/.test(e.filename || '') && e.filename.indexOf(location.origin) === 0) filmEnPanne(); });
+</script>
 <script defer src="https://stats.vorchex.tech/script.js" data-website-id="a0f7794c-d814-4346-a4df-8fa1e4097102" data-domains="johanne.vorchex.tech"></script>
 <link rel="preload" href="fonts/clash-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/switzer.woff2" as="font" type="font/woff2" crossorigin>
@@ -70,7 +81,7 @@
 } }
 </script>
 <!-- tout le code du film est demandé d'un coup, au lieu d'être découvert fichier après fichier -->
-<link rel="modulepreload" href="main.js?v=b746e59b">
+<link rel="modulepreload" href="main.js?v=bc430d00">
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/three.core.min.js">
 <link rel="modulepreload" href="vendor/lenis.js">
@@ -114,7 +125,7 @@
 <!-- La version lecture : visible sans JavaScript, sans 3D, et pour les robots qui ne lisent que le texte -->
 <!-- texte:debut (écrit par outils/generer-pages.mjs) -->
 <article class="version-texte" id="version-texte">
-  <p class="vt-alerte" id="vt-alerte" role="status" hidden><b>La 3D n'a pas pu démarrer sur cet appareil.</b> Rien n'est perdu : voici la version lecture, avec les mêmes projets.</p>
+  <p class="vt-alerte" id="vt-alerte" role="status" hidden><span data-nosnippet><b>La 3D n'a pas pu démarrer sur cet appareil.</b> Rien n'est perdu : voici la version lecture, avec les mêmes projets.</span></p>
   <p class="mono vt-sur">Disponible · alternance en automatisation &amp; IA · Île-de-France</p>
   <h1>Johanne <em>Pamegne</em></h1>
   <p class="vt-chapeau">Je construis les systèmes qui travaillent à votre place&nbsp;: <em>automatisation et IA</em>, sites web, films publicitaires.</p>
@@ -268,6 +279,6 @@
 <div id="piste" aria-hidden="true"></div>
 
 <script src="vendor/gsap.min.js"></script>
-<script type="module" src="main.js?v=b746e59b"></script>
+<script type="module" onerror="filmEnPanne()" src="main.js?v=bc430d00"></script>
 </body>
 </html>

@@ -25,12 +25,8 @@ const ACCORDS = [55, 49, 58.27, 51.91, 55, 46.25, 61.74, 55, 49, 51.91, 58.27, 4
 
 // ================================================================ sans 3D, la version lecture prend le relais
 // (vieux PC sans WebGL, 3D désactivée par l'entreprise…) : on ne laisse jamais un visiteur devant un écran figé
-function versionLecture() {
-  const dossier = /^#dossier\/([a-z]+)$/.exec(location.hash);
-  if (dossier) location.replace(`projets/${dossier[1]}/`); // un lien direct vers un dossier mène à sa page
-  else { document.documentElement.classList.remove('film'); $('#vt-alerte').hidden = false; } // sinon l'accueil montre sa version texte, sans changer d'adresse
-  return new Promise(() => {});
-}
+// (filmEnPanne est dans index.html : elle doit marcher même si ce fichier n'arrive pas ou plante en route)
+function versionLecture() { window.filmEnPanne(); return new Promise(() => {}); }
 const essai = document.createElement('canvas');
 if (!(essai.getContext('webgl2') || essai.getContext('webgl'))) await versionLecture('webgl');
 
@@ -213,6 +209,7 @@ if (location.hash.startsWith('#plan/')) history.replaceState(null, '', location.
 if (planDemande >= 0) lenis.scrollTo((DEBUTS[planDemande] + 0.04) * innerHeight, { immediate: true, force: true });
 // le générique ne se joue qu'une fois par visite, et le nom est à l'écran en moins de trois secondes
 let dejaVu = false;
+window.filmPret = true; // à partir d'ici le rideau s'ouvre : une petite erreur ne doit plus remplacer le film par le texte
 try { dejaVu = sessionStorage.getItem('horizon-generique') === 'vu'; sessionStorage.setItem('horizon-generique', 'vu'); } catch { /* navigation privée stricte */ }
 if (scrollY > innerHeight * 0.5 || reduit || dejaVu || dossierUI.idDemande() || planDemande >= 0) { $('#rideau').classList.add('fini'); gen.bandes = 0; finGenerique(); }
 else {
