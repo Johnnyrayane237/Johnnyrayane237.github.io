@@ -94,11 +94,12 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
   const site = { courant: 0, debut: -1, prochain: 0 };
   surSite(SITES[0]);
 
-  // ---------------------------------------------------------------- les films : suspendus dans la pellicule, ils jouent quand on passe devant
+  // ---------------------------------------------------------------- les films : suspendus dans la pellicule, ils jouent quand on passe devant.
+  // Ce sont des extraits légers et muets (horizon-univers/outils/extraits-films.sh), demandés un par un à l'approche de la salle ; le film entier ne voyage qu'au clic.
+  // Demandés entiers dès l'ouverture du site, ils faisaient télécharger dix mégaoctets pour rien, et tout le reste attendait derrière eux
   const films = FILMS.map((film) => {
     const v = document.createElement('video');
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'metadata' });
-    plusTard(() => { v.src = `/media/films/${film.f}.mp4`; });
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto' });
     const tex = new THREE.VideoTexture(v); tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshBasicMaterial({ map: tex, color: 0xb8c4d8, transparent: true, opacity: 0, side: THREE.DoubleSide, toneMapped: false });
     const plan = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
@@ -115,6 +116,11 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
     conteneurFilms.appendChild(etiquette);
     return { v, plan, mat, cadre, etiquette, film };
   });
+  let projete = false;
+  const projeter = async () => {
+    if (projete) return; projete = true;
+    for (const { v, film } of films) await new Promise((suite) => { v.addEventListener('loadeddata', suite, { once: true }); setTimeout(suite, 900); v.src = `/media/films/pellicule/${film.f}.mp4`; });
+  };
 
   const ecranPt = new THREE.Vector3();
   function maj(t, camera, vis, survole) {
@@ -150,7 +156,7 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
     if (vis.films > 0) { let mieux = null, force = 0.02; for (const fm of films) { const p = presence(fm) * (fm === films.elue ? 1.25 : 1); if (p > force) { force = p; mieux = fm; } } films.elue = mieux; }
     if (vis.films > 0 || !films.repos) films.forEach((fm) => {
       fm.mat.opacity = vis.films; fm.cadre.material.opacity = vis.films * (fm.plan === survole ? 1 : 0.5);
-      fm.plan.visible = vis.films > 0.001;
+      fm.plan.visible = vis.films > 0.001 && fm.v.readyState > 1; // jamais d'écran noir : il s'allume avec sa première image
       const dist = fm.plan.position.distanceTo(camera.position);
       const proche = dist < 12 && vis.films > 0.02 && fm.plan.position.z < camera.position.z + 1;
       if (proche && fm.v.paused) fm.v.play().catch(() => {});
@@ -167,5 +173,5 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
 
   const cibles = () => [...holos.filter((h) => h.material.uniforms.uOpacite.value > 0.3), ...films.filter((fm) => fm.mat.opacity > 0.3).map((fm) => fm.plan)];
   const couperSon = () => films.forEach((fm) => fm.v.pause());
-  return { maj, cibles, couperSon, charger, envoyer };
+  return { maj, cibles, couperSon, charger, envoyer, projeter };
 }

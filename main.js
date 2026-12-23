@@ -117,6 +117,7 @@ function allerA(id) {
   if (dossierUI.courant) dossierUI.fermer({ historique: false });
   const cible = arrivee(k), duree = clamp(1.2 + Math.abs(cible - lenis.scroll) / innerHeight * 0.32, 1.4, 5);
   decor.viser([k, k + (cible > lenis.scroll ? -1 : 1)].map((i) => PLANS[i]?.forme), duree * 1000);
+  if (k >= ATELIER - 1 && k < FIN) medias.projeter();
   lenis.scrollTo(cible, { duration: duree, easing: easeInOut });
 }
 
@@ -572,6 +573,7 @@ function boucle() {
   const vis = { atelier: visibilite(segVis, ['atelier']), sites: visibilite(segVis, ['sites']), films: visibilite(segVis, ['films', 'films-2']) };
   if (dossier.k >= 0) { const m = smoothstep(dossier.morph, 0.7, 1); vis.atelier *= m; vis.sites *= m; vis.films *= m; }
   if (!gen.fini) vis.atelier = vis.sites = vis.films = 0;
+  if (gen.fini && seg.k >= ATELIER - 1 && seg.k < FIN && vit < 2) medias.projeter(); // les films partent quand on approche de leur salle, jamais quand on la traverse en courant
   medias.maj(t, camera, vis, survole); if (seg.k >= ATELIER - 3 && ++envois % 5 === 0) medias.envoyer(rendu);
   const oSite = dossier.k >= 0 ? 0 : Math.round(vis.sites * 50) / 50; if (oSite !== pose.site) { pose.site = oSite; $('#site-etiquette').style.cssText = `opacity:${oSite};visibility:${oSite ? 'visible' : 'hidden'}`; }
 
