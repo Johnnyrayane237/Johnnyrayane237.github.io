@@ -115,8 +115,9 @@ function allerA(id) {
   if (k < 0) return;
   arreterFilm();
   if (dossierUI.courant) dossierUI.fermer({ historique: false });
-  const cible = arrivee(k), ecart = Math.abs(cible - lenis.scroll) / innerHeight;
-  lenis.scrollTo(cible, { duration: clamp(1.2 + ecart * 0.32, 1.4, 5), easing: easeInOut });
+  const cible = arrivee(k), duree = clamp(1.2 + Math.abs(cible - lenis.scroll) / innerHeight * 0.32, 1.4, 5);
+  decor.viser([k, k + (cible > lenis.scroll ? -1 : 1)].map((i) => PLANS[i]?.forme), duree * 1000);
+  lenis.scrollTo(cible, { duration: duree, easing: easeInOut });
 }
 
 // le mode film : la caméra parcourt les dix-sept plans toute seule (environ 3 minutes)
@@ -134,9 +135,10 @@ function lancerFilm() {
   document.body.classList.add('mode-film');
 }
 function arreterFilm() { if (!film) return; film.kill(); film = null; document.body.classList.remove('mode-film'); }
-addEventListener('wheel', () => arreterFilm(), { passive: true });
-addEventListener('touchstart', () => arreterFilm(), { passive: true });
-addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) arreterFilm(); });
+const reprendreLaMain = () => { arreterFilm(); decor.viser(); }; // le visiteur défile lui-même : ni film, ni trajet du menu
+addEventListener('wheel', reprendreLaMain, { passive: true });
+addEventListener('touchstart', reprendreLaMain, { passive: true });
+addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) reprendreLaMain(); });
 
 // ================================================================ les dossiers : la caméra quitte le défilement et s'approche de la salle
 const dossier = { k: -1, mix: 0, morph: 1, depuis: 0, cible: 0, depart: null, tl: null, place: null };

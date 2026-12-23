@@ -196,6 +196,7 @@ export function creerDecor(scene, { petit = false, calme = false, films = true, 
   // et la place de cette caméra, d'où la photographie est juste
   const doseVie = calme ? 0.3 : 1; // mouvements réduits demandés par le visiteur : le lieu respire à peine
   const places = [{}, {}], base = [V3(), V3()], allume = new Map();
+  let trajet = null; // le trajet demandé dans le menu : viser()
   let jour = 1, entre = 1; // entre : d'une salle à l'autre à l'intérieur d'un même lieu
   const nomDe = (i) => places[i].piece?.image;
   function habillerPlace(i, l) {
@@ -210,7 +211,7 @@ export function creerDecor(scene, { petit = false, calme = false, films = true, 
     if (p.t) return;
     const t = pretes.get(p.piece.image);
     (i ? u.tB : u.tA).value = t || vide;
-    if (t) { p.t = t; u.uPiece.value[i].set(p.piece.eau ?? LIEUX_PHOTO[p.piece.image].eau, 0, t.image.height / t.image.width, Math.PI / p.piece.tours); } else { u.uPiece.value[i].y = 0; charger(p.piece.image); }
+    if (t) { p.t = t; u.uPiece.value[i].set(p.piece.eau ?? LIEUX_PHOTO[p.piece.image].eau, 0, t.image.height / t.image.width, Math.PI / p.piece.tours); } else { u.uPiece.value[i].y = 0; if (!trajet || performance.now() > trajet.fin || trajet.noms.includes(p.piece.image)) charger(p.piece.image); }
   }
   // un lieu s'allume en douceur quand sa photographie arrive ; « jour » règle la lumière de tous les lieux à la fois
   let retenu = false;
@@ -277,6 +278,13 @@ export function creerDecor(scene, { petit = false, calme = false, films = true, 
       habillerPlace(0, a); habillerPlace(1, b);
       const meme = a !== b && nomDe(0) === nomDe(1);
       entre = meme ? m * m * (3 - 2 * m) : 1; u.uM.value = a === b || meme ? 1 : m;
+    },
+    // un trajet demandé dans le menu : le lieu d'arrivée se charge dès le clic, puis celui qu'on traverse juste avant lui.
+    // Les autres passent trop vite pour être vus : ils ne font plus attendre celui où l'on va
+    async viser(formes, duree = 0) {
+      const noms = (formes ?? []).map((f) => PIECES[f]?.image).filter(Boolean);
+      trajet = noms.length ? { noms, fin: performance.now() + duree } : null;
+      for (const nom of noms) await charger(nom);
     },
     // les lieux qui viendront bientôt à l'écran
     prevoir(formes, delai = 0) {
