@@ -1,4 +1,4 @@
-// La salle 3D : les seize salles de particules du film, à parcourir librement, chacune avec ses étiquettes,
+// La salle 3D : les dix-sept salles de particules du film, à parcourir librement, chacune avec ses étiquettes,
 // un lien vers le dossier complet du projet et un retour au film sur le même plan.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -22,7 +22,7 @@ const CAPTURE = new URLSearchParams(location.search).has('capture');
 const CW = 1920, CH = 1008, CDECAL = 0.17;
 const { tex, N, index } = await construireFormes(LIGNES, (p) => { $('#etat-texte').textContent = `${tr('Construction des salles…', 'Building the rooms…')} ${Math.round(p * 100)}${tr(' %', '%')}`; });
 
-const rendu = new THREE.WebGLRenderer({ canvas: $('#scene'), antialias: false });
+const rendu = new THREE.WebGLRenderer({ canvas: $('#scene'), antialias: false }); rendu.debug.checkShaderErrors = Boolean(window.verifier);
 rendu.setPixelRatio(CAPTURE ? 1 : Math.min(devicePixelRatio, 1.5));
 rendu.setClearColor(0x03060f, 1);
 const scene = new THREE.Scene();
@@ -169,7 +169,7 @@ function cadrer() {
 // ---- les vues de travail (une par forme)
 const VUES = {
   logo: [[0, 0, 9.5], [0, 0, 0]], sphere: [[0.3, 0.2, 9.6], [0, 0, 0]], rhonda: [[5.2, 4.2, 9.8], [0, 1.35, 0]], radar: [[2.6, 5.8, 9.4], [0, 0.3, 0]],
-  eclaireur: [[0.6, 1.4, 10.6], [0.4, 0.2, 0]], doublage: [[0, 0.8, 11.8], [0, 0, 0]], standardiste: [[0.5, 0.5, 11.2], [0.3, 0, 0]], sms: [[1.2, 0.9, 9.8], [0.4, 0, 0]],
+  eclaireur: [[0.6, 1.4, 10.6], [0.4, 0.2, 0]], guichet: [[0.2, 0.9, 11.4], [0.1, 0.15, 0]], doublage: [[0, 0.8, 11.8], [0, 0, 0]], standardiste: [[0.5, 0.5, 11.2], [0.3, 0, 0]], sms: [[1.2, 0.9, 9.8], [0.4, 0, 0]],
   devis: [[0, 0.6, 10.6], [-0.2, 0.1, 0]], aiguilleur: [[-0.4, 0.9, 11.6], [-0.4, 0, 0]], rapport: [[0.5, -1.4, 10], [0.3, 0.3, 0]], doublons: [[0, 9.5, 7.5], [0, -1, 0.4]],
   atelier: [[0, 4.5, 12.5], [0, -1.9, 0]], ecran: [[4.6, -1.7, 8.2], [0, 0, 0]], pellicule: [[0.5, 0.6, 14], [0, 0, -6]], horizon: [[2.4, 3.6, 9.6], [0, -0.2, 0]],
 };
@@ -290,7 +290,7 @@ function aller(k, manuel = false) {
   else { fiche.classList.add('change'); minuterieFiche = setTimeout(() => { remplirFiche(k); fiche.classList.remove('change'); }, 320); }
   const boutons = [...$('#salles').children];
   boutons.forEach((b, j) => b.classList.toggle('actif', j === k));
-  // sur téléphone, la rangée défile pour garder la salle choisie au centre
+  // la rangée défile pour garder la salle choisie au centre
   const nav = $('#salles'), b = boutons[k];
   if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - nav.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   majAuto();
@@ -307,16 +307,18 @@ SALLES.forEach((s, k) => {
 // la visite guidée : une salle toutes les 7,5 secondes, qu'on met en pause d'un clic
 const bAuto = document.createElement('button');
 bAuto.type = 'button';
-function majAuto() { bAuto.classList.toggle('actif', auto); bAuto.textContent = auto ? '❚❚ Pause' : tr('▶ Visite guidée', '▶ Guided tour'); }
+const etiqueter = (b, icone, mot) => { b.innerHTML = `<i aria-hidden="true">${icone}</i><span class="mot">${mot}</span>`; b.setAttribute('aria-label', mot); }; // au téléphone, seule l'icône reste
+function majAuto() { bAuto.classList.toggle('actif', auto); etiqueter(bAuto, auto ? '❚❚' : '▶', auto ? 'Pause' : tr('Visite guidée', 'Guided tour')); }
 bAuto.addEventListener('click', () => { if (auto) { auto = false; majAuto(); } else { auto = true; aller((courante + 1) % SALLES.length); } });
-$('#salles').appendChild(bAuto);
 // après un tour de caméra à la main : revenir à la caméra de cinéma
 const bCine = document.createElement('button');
-bCine.type = 'button'; bCine.textContent = tr('◉ Caméra cinéma', '◉ Cinema camera'); bCine.hidden = true;
+bCine.type = 'button'; etiqueter(bCine, '◉', tr('Caméra cinéma', 'Cinema camera')); bCine.hidden = true;
 bCine.addEventListener('click', () => { camLibre = false; bCine.hidden = true; });
-$('#salles').appendChild(bCine);
+// une seule rangée : les deux commandes, puis les salles ; la molette fait défiler la rangée
+const rangee = document.createElement('div'); rangee.id = 'rangee-salles'; $('#salles').before(rangee); rangee.append(bAuto, bCine, $('#salles'));
+$('#salles').addEventListener('wheel', (e) => { const nav = e.currentTarget; if (nav.scrollWidth <= nav.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); nav.scrollLeft += e.deltaY; }, { passive: false });
 $('#aide').textContent = tactile
-  ? tr('Glissez pour tourner autour · pincez pour zoomer · touchez une salle pour y aller', 'Drag to look around · pinch to zoom · tap a room to go there')
+  ? tr('Glissez pour tourner · pincez pour zoomer', 'Drag to look around · pinch to zoom')
   : tr('Glissez pour tourner autour · molette pour zoomer · ← → pour changer de salle', 'Drag to look around · scroll to zoom · ← → to change room');
 addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') aller((courante + 1) % SALLES.length, true);

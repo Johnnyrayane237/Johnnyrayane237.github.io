@@ -72,7 +72,7 @@ export function creerEtiquettes(conteneur, { seulementFortes = false } = {}) {
       }
       if (place) { occupe.push(place); e.el.style.transform = `translate(${place.x0.toFixed(1)}px, ${place.y0.toFixed(1)}px)`; }
       const o = place ? Math.round(visibilite * 20) / 20 : 0;
-      if (o !== e.o) { e.o = o; e.el.style.opacity = o; }
+      if (o !== e.o) { e.o = o; e.el.style.opacity = o; e.el.style.visibility = o ? 'visible' : 'hidden'; }
     }
   }
 

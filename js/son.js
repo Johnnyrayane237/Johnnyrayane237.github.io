@@ -75,7 +75,7 @@ export function creerSon() {
   function activer() { if (!ctx) initialiser(); ctx.resume(); actif = true; maitre.gain.setTargetAtTime(0.32, ctx.currentTime, 1.2); minuterieCloches = setTimeout(boucleCloches, 1800); }
   function couper() { if (!ctx) return; actif = false; clearTimeout(minuterieCloches); maitre.gain.setTargetAtTime(0, ctx.currentTime, 0.4); }
   function basculer() { if (actif) couper(); else activer(); return actif; }
-  function accord(frequence) { base = frequence; if (ctx) nappe.forEach(({ o, r }) => o.frequency.setTargetAtTime(frequence * r, ctx.currentTime, 1.4)); }
+  function accord(frequence) { if (!(frequence > 0)) return; base = frequence; if (ctx) nappe.forEach(({ o, r }) => o.frequency.setTargetAtTime(frequence * r, ctx.currentTime, 1.4)); }
   // la montée d'une transition : un bruit qui s'ouvre vers l'aigu ; à un changement d'acte, plus longue, avec un impact au sommet
   function transition(acte = false) {
     if (!ctx || !actif) return;

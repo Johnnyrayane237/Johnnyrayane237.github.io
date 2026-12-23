@@ -1,4 +1,4 @@
-// La caméra de cinéma : seize plans, chacun avec son mouvement (orbite, grue, bras robot, effet Vertigo…),
+// La caméra de cinéma : dix-sept plans, chacun avec son mouvement (orbite, grue, bras robot, effet Vertigo…),
 // reliés par des transitions en courbes de Hermite qui gardent l'élan du plan précédent.
 import * as THREE from 'three';
 import { PLANS } from './contenu.js';
@@ -37,6 +37,7 @@ const POSES = {
   encaisse: (u) => { const a = 0.5 + u * Math.PI * 2; return { p: V(Math.sin(a) * 10.8, 3.4 - 0.9 * u, Math.cos(a) * 10.8), c: V(0, 0.9, 0), fov: 39, ouv: 0.9 }; },
   radar: (u) => ({ p: lv(V(3.4, -0.25, 9.6), V(2.3, 7.2, 7.3), lisse(u)), c: lv(V(0, 0.3, 0), V(0, -0.6, 0), lisse(u)), fov: 40, ouv: 0.7 }),
   eclaireur: (u) => ({ p: bezier(V(-4, 2.4, 8.6), V(1, 3.2, 10.6), V(4.2, 0.8, 8.8), u), c: lv(V(-0.6, 0.2, 0), V(0.6, 0, 0), u), fov: 40, roulis: lerp(-0.05, 0.035, u), ouv: 0.8 }),
+  guichet: (u) => ({ p: lv(V(1.6, 1.3, 12.0), V(-0.3, 0.55, 9.6), lisse(u)), c: lv(V(0.5, 0.2, 0), V(-0.4, 0.1, 0), lisse(u)), fov: 40, ouv: 0.8 }),
   doublage: (u) => ({ p: lv(V(-3.2, 0.9, 10.8), V(2.6, 0.7, 10.8), u), c: lv(V(-1.4, 0, 0), V(1.2, 0, 0), u), fov: 42, ouv: 0.6 }),
   standardiste: (u) => ({ p: lv(V(0.9, 0.6, 12.2), V(0.5, 0.3, 9.9), lisse(u)), c: V(0.3, 0, 0), fov: 42, ouv: 0.7 }),
   sms: (u) => { const a = lerp(-0.42, 0.32, u); return { p: V(0.4 + Math.sin(a) * 10.2, 1.0, Math.cos(a) * 10.2), c: V(0.4, 0, 0), fov: 40, ouv: 0.8 }; },
@@ -57,7 +58,7 @@ const POSES = {
     const p = V(0.2 + 0.35 * Math.sin(u * 5.3), 0.25 * Math.cos(u * 4.1), lerp(2.5, -21, u));
     return { p, c: p.clone().add(V(0.5 + 0.3 * Math.sin(u * 3), 0.05, -6)), fov: 74, roulis: 0.22 * Math.sin(u * 6.3), decal: 0, ouv: 0.7, foyer: 3.2 };
   },
-  epilogue: (u) => ({ p: lv(V(1.8, 1.2, 6.4), V(2.4, 4, 9.6), lisse(u)), c: V(0, 0, 0), fov: 40, ouv: 0.5 }),
+  epilogue: (u) => ({ p: lv(V(1.15, -0.3, 12.7), V(0.24, 0.0, 11.5), lisse(u)), c: V(0, 0, 0), fov: 40, decal: 0.74, ouv: 0.35 }),
 };
 
 function pose(k, u) {
@@ -93,7 +94,7 @@ export function cadrage({ k, enPose, u, v }) {
   if (entree === 'coupe') {
     if (v < 0.5) { p = A.p.clone().addScaledVector(dA.p, mA * v * 1.6); c = A.c.clone().addScaledVector(dA.c, mA * v * 1.6); }
     else { p = B.p.clone().addScaledVector(dB.p, -mB * (1 - v) * 1.2); c = B.c.clone().addScaledVector(dB.c, -mB * (1 - v) * 1.2); }
-    noir = clamp(1 - Math.abs(v - 0.5) / 0.16, 0, 1);
+    noir = clamp((0.2 - Math.abs(v - 0.5)) / 0.14, 0, 1); // le noir tient un instant : c'est là que la scène suivante répète en coulisses
   } else {
     p = hermite(A.p, dA.p.multiplyScalar(mA), B.p, dB.p.multiplyScalar(mB), v);
     c = hermite(A.c, dA.c.multiplyScalar(mA), B.c, dB.c.multiplyScalar(mB), v);

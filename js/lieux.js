@@ -1,4 +1,4 @@
-// Les lieux de la Station Horizon : dix-sept photographies d'un observatoire imaginaire, remises en relief.
+// Les lieux de la Station Horizon : dix-huit photographies d'un observatoire imaginaire, remises en relief.
 // Une photographie suffit, parce que sa perspective dit tout : le point où fuient ses lignes, et la place du mur du fond,
 // donnent la distance de chaque pierre. Quand le visiteur se déplace, les premiers plans glissent donc plus vite que le fond,
 // et les reflets dans l'eau suivent l'objet qu'ils reflètent, comme dans une vraie salle.
@@ -15,6 +15,7 @@ export const LIEUX_PHOTO = {
   observatoire: { nom: 'La grande nef', force: 1, eau: 0.272, fuite: [0.5, 0.33, 0, 0], fond: [0.30, 0.60, 0.055, 1.9], film: true, vie: { filets: 0.8, eau: 1 } },
   veille: { nom: 'La salle de veille', force: 1, eau: 0.325, fuite: [0.5, 0.38, 0.3, 0], fond: [0.24, 0.42, 0.055, 2.1], film: true, vie: { filets: 0.4, eau: 1, balai: 1 } },
   lentilles: { nom: 'La galerie des lentilles', force: 0.8, eau: 0.333, fuite: [0.5, 0.375, 0, 0], fond: [0.13, 0.50, 0.042, 3], film: true, vie: { filets: 0.4, eau: 1, scan: 0.7 } },
+  lanternes: { nom: 'Le hall des lanternes', force: 0.9, eau: 0.333, fuite: [0.5, 0.405, 0, 0], fond: [0.13, 0.45, 0.072, 2.8], film: true, vie: { filets: 0.3, eau: 1, scan: 0.3 } },
   ondes: { nom: 'La chambre des ondes', force: 0.9, eau: 0.39, fuite: [0.5, 0.44, 0, 0], fond: [0.15, 0.45, 0.05, 2.8], film: true, vie: { voix: 0.8, eau: 1 } },
   standard: { nom: 'Le grand standard', force: 0.95, eau: 0.285, fuite: [0.5, 0.315, 0, 0], fond: [0.20, 0.60, 0.03, 2.4], film: true, vie: { voix: 0.6, filets: 0.5, eau: 1 } },
   heures: { nom: 'La salle des heures', force: 0.9, eau: 0.306, fuite: [0.5, 0.36, 0, 0], fond: [0.11, 0.60, 0.054, 3], film: true, vie: { cases: 1, eau: 1 } },
@@ -33,7 +34,7 @@ export const LIEUX_PHOTO = {
 
 // le lieu de chaque projet, pour les pages de lecture (dans la Salle 3D et le film, c'est js/decor.js qui distribue les pièces)
 export const LIEU_DU_PROJET = {
-  encaisse: 'observatoire', radar: 'veille', eclaireur: 'lentilles', doublage: 'ondes', standardiste: 'standard', sms: 'heures', devis: 'plans',
+  encaisse: 'observatoire', radar: 'veille', eclaireur: 'lentilles', guichet: 'lanternes', doublage: 'ondes', standardiste: 'standard', sms: 'heures', devis: 'plans',
   aiguilleur: 'aiguillage', rapport: 'colonnes', doublons: 'mecanismes', atelier: 'planetarium', sites: 'fenetres', films: 'projection',
 };
 

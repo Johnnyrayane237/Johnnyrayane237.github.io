@@ -2,6 +2,7 @@
 // leurs matières et leur vie sont ici :
 //   rhonda : la cheffe d'orchestre, en porcelaine, une baguette de lumière dans la main droite ;
 //   agent  : un petit robot laqué dont la visière est un écran : on y lit ce qu'il fait ;
+//            la Lanterne, l'agent du Guichet, est un agent tenu dans une cage de verre (rôle « lanterne ») ;
 //   code   : un tourbillon d'horlogerie autour d'une gemme menthe, sans visage (c'est un mécanisme exact) ;
 //   humain : un buste de verre soufflé, une constellation à l'intérieur.
 // Chaque personnage est construit dans un repère de hauteur 1 ; js/robots.js le place, le met à l'échelle et le dirige.
@@ -187,6 +188,10 @@ export function preparer() {
   })();
   return pret;
 }
+// Rhonda seule, pour la dernière scène du film : un modèle à télécharger au lieu de cinq
+export async function preparerRhonda() {
+  return { rhonda: await chargerModele('rhonda'), icones: null, lueurs: {}, lueur: new THREE.PlaneGeometry(0.9, 0.9), perle: new THREE.SphereGeometry(0.0125, 16, 12) };
+}
 // des étoiles tirées dans l'épaisseur du verre (toujours les mêmes), chacune reliée à ses deux plus proches voisines
 function constellation(geo) {
   let graine = 11; const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
@@ -244,6 +249,14 @@ function agent(O, m) {
     const mp = perleMat();
     for (let i = 0; i < 2; i++) r.halo.add(maille(O.perle, mp, [Math.cos(i * PI) * 0.403, Math.sin(i * PI) * 0.403, 0]));
   }
+  if (m.role === 'lanterne') {
+    // la Lanterne : l'agent du Guichet se tient dans une cage de verre ; trois cerceaux tournent lentement autour de sa lumière
+    const g = new THREE.Group(); g.position.y = 0.5; f.add(g); r.cage = g;
+    const verre = new THREE.MeshBasicMaterial({ color: vif(C.clair, 0.9), opacity: 0.55, ...additif });
+    for (let i = 0; i < 3; i++) { const a = maille(O.orbite, verre); a.scale.setScalar(1.5); a.rotation.y = (i * PI) / 3; g.add(a); }
+    const mp = perleMat();
+    g.add(maille(O.perle, mp, [0, 0.56, 0]), maille(O.perle, mp, [0, -0.56, 0]));
+  }
   r.matBras = matiere(r); r.matBras.uniforms.uGenou.value.set(-0.098, 0.004, 0.03);
   r.bras = [-1, 1].map((c) => { const b = maille(G.bras, r.matBras); b.scale.set(1.14 * c, 1.14, 1.14); f.add(b); return b; });
   r.matEcran = ecranMat(C.clair, Math.random() * 100);
@@ -290,6 +303,7 @@ function animerAgent(r, { tr, en, re, e, dt, t }) {
   r.matBras.uniforms.uPli.value = mix(r.matBras.uniforms.uPli.value, 0.10 + tr * (0.25 + 0.20 * Math.sin(t * 11 + ph)) - en * 0.30 - joie * 0.2, vers(dt, 12));
   const q = r.matEcran.uniforms; q.uForce.value = mix(q.uForce.value, tr * e * 0.9, vers(dt, 6)); r.ecran.visible = q.uForce.value > 0.01;
   if (r.halo) r.halo.rotation.z += dt * 0.6 * (1 + en * 5);
+  if (r.cage) r.cage.rotation.y += dt * 0.35 * (1 + tr + en * 3);
 }
 
 // ---------------------------------------------------------------- rhonda

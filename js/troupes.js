@@ -66,6 +66,17 @@ export const TROUPES = {
     ],
     noms: { page: 'Le site audité', sortiePage: 'Page web', sortiePdf: 'PDF', sortieMessage: 'Message' },
   },
+  guichet: {
+    resume: 'Sans Rhonda : un agent Copilot Studio répond et agit · Power Automate numérote · une personne décide toujours',
+    libIA: 'Agent Copilot Studio',
+    membres: [
+      { n: 'lanterne', type: 'agent', nom: 'Le Guichet', role: 'lanterne', echelle: 1.45 },
+      { n: 'salarie', type: 'humain', nom: 'Un salarié' },
+      { n: 'flux', type: 'code', nom: 'Flux Power Automate' },
+      { n: 'comptabilite', type: 'humain', nom: 'La comptabilité' },
+    ],
+    noms: { doc1: 'Guide d\'accueil', doc2: 'Congés et absences', doc3: 'Mutuelle et prévoyance', doc4: 'Support informatique', doc5: 'Factures fournisseurs', ticket: 'Tickets informatiques', facture: 'Registre des factures', garde: 'Le RIB', numero: 'T-2026-0004' },
+  },
   doublage: {
     resume: 'Sans Rhonda : un agent directeur coordonne trois agents · un clic humain lance le travail',
     membres: [

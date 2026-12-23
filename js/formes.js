@@ -151,6 +151,8 @@ const CAL = { x0: 0.4, y1: 1.05, cw: 0.62, ch: 0.5, cols: 5, rows: 4 };
 const cellule = (col, row) => V(CAL.x0 + (col + 0.5) * CAL.cw, CAL.y1 - (row + 0.5) * CAL.ch, 0);
 
 const DEST_AIG = [1.6, 0.8, 0, -0.8, -1.6].map((y, k) => V(3.95, y, (k - 2) * -0.12));
+// le Guichet : ses cinq documents internes, en arc au-dessus des listes SharePoint
+const DOCS_GUI = [0, 1, 2, 3, 4].map((k) => V(-0.35 + k * 0.78, 1.72 + 0.16 * Math.sin((k / 4) * Math.PI), -0.25));
 
 export const LIEUX = {
   rhonda: {
@@ -167,6 +169,11 @@ export const LIEUX = {
     sortiePage: V(3.85, 0.75, 0), sortiePdf: V(3.85, 0, 0), sortieMessage: V(3.85, -0.75, 0),
     ...Object.fromEntries(RANGEES.flatMap((rangee, col) => rangee.map((n, j) => [n, posEcl(col, j)]))),
   },
+  guichet: {
+    salarie: V(-4.05, -0.2, 0.3), lanterne: V(-1.55, 0.05, 0.1), comptabilite: V(4.35, 1.1, 0.1), garde: V(3.45, 1.0, 0.1),
+    ticket: V(1.2, -0.1, 0), facture: V(3.45, -0.1, 0), flux: V(0.55, -1.55, 0.25), numero: V(2.75, -1.55, 0),
+    ...Object.fromEntries(DOCS_GUI.map((c, k) => [`doc${k + 1}`, c])),
+  },
   doublage: {
     telegram: V(-4.65, 0, 0), source: V(-2.7, 0, 0), directeur: V(0, 0, 0), studio: V(0, 1.35, 0.25), voix: V(1.1, -1.0, 0.2),
     qualite: V(-1.1, -1.0, 0.2), cible: V(2.7, 0, 0), livraison: V(4.65, 0, 0), frise: V(0, -2.2, 0),
@@ -178,7 +185,7 @@ export const LIEUX = {
   },
   sms: {
     telephone: V(-2.45, 0.05, 0.2), ia: V(-0.45, 1.65, 0), calendrier: V(1.95, 0.05, 0),
-    creneau1: cellule(1, 0), creneau2: cellule(3, 1), creneau3: cellule(2, 3), mots: V(1.95, -1.6, 0),
+    creneau1: cellule(1, 0), creneau2: cellule(3, 1), creneau3: cellule(2, 3), mots: V(1.95, -1.26, 0),
   },
   devis: {
     demande: V(-4.55, 1.55, 0), grille: V(-3.15, -0.1, -0.2), ia: V(-1.35, 2.05, 0.2), document: V(0.45, -0.1, 0.3),
@@ -202,7 +209,8 @@ export const LIEUX = {
 };
 
 // ---------------------------------------------------------------- textes et logo en particules
-export async function echantillonner(texte, police = '500 200px Clash, Switzer, Arial, sans-serif') {
+export const echantillonner = async (texte, police) => relever(texte, police);
+function relever(texte, police = '500 200px Clash, Switzer, Arial, sans-serif') {
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
   ctx.font = police;
   const w = Math.ceil(ctx.measureText(texte).width + 40), h = 280, em = 200;
@@ -306,6 +314,37 @@ const FORMES = {
     return { pieces, poussiere };
   },
 
+  // le Guichet : un salarié pose sa question à la Lanterne, qui répond d'après cinq documents, ou agit dans SharePoint ;
+  // Power Automate numérote le ticket, et le RIB reste hors d'atteinte
+  guichet: (e) => {
+    const n = L.guichet, g = n.lanterne, s = n.salarie, pieces = [
+      [0.06, 1.0, 0, P.cadre(V(g.x, g.y + 0.55, -0.7), 2.0, 3.0, 0.55)],
+      [0.03, 0.85, 0, P.segment(V(g.x - 1.15, g.y - 0.8, 0.25), V(g.x + 1.15, g.y - 0.8, 0.25), 0.01)],
+      [0.025, 0.45, 0, P.plein(V(g.x, g.y - 1.15, 0.25), 2.3, 0.7)],
+      [0.03, 1.6, ROLE.souffle, P.boule(g, 0.2)],
+      [0.03, 1.0, ROLE.orbite, P.choix([0, 1, 2].map((k) => P.anneau(g, 0.5, V(Math.cos(k * TAU / 6), 0, Math.sin(k * TAU / 6)), 0.008)))],
+      [0.02, 1.2, 0, P.boule(s, 0.12)],
+      [0.03, 0.9, 0, P.cadre(V(s.x + 0.2, s.y + 1.0, 0.3), 0.9, 0.42, 0.18)],
+      [0.008, 0.6, 0, P.segment(V(s.x - 0.05, s.y + 0.79, 0.3), V(s.x - 0.15, s.y + 0.62, 0.3), 0.006)],
+      [0.02, 0.45, 0, P.segment(V(s.x + 0.35, s.y, 0.3), V(g.x - 0.55, g.y, 0.1), 0.008)],
+      [0.08, 1.15, 0, P.choix(DOCS_GUI.map((c) => P.cadre(c, 0.5, 0.66, 0.05)))],
+      [0.05, 0.8, ROLE.scan, P.choix(DOCS_GUI.flatMap((c) => [0, 1, 2, 3].map((k) => P.segment(V(c.x - 0.16, c.y + 0.18 - k * 0.12, c.z), V(c.x + (k % 2 ? 0.08 : 0.16), c.y + 0.18 - k * 0.12, c.z), 0.005))))],
+      [0.035, 0.45, 0, P.choix(DOCS_GUI.map((c) => P.courbe(V(g.x + 0.3, g.y + 0.45, 0.1), V((g.x + c.x) / 2, c.y + 0.35, 0), V(c.x, c.y - 0.36, c.z), 0.007)))],
+      [0.09, 0.85, 0, P.choix([P.grille(n.ticket, 3, 5, 0.46, 0.24), P.grille(n.facture, 3, 5, 0.46, 0.24)])],
+      [0.03, 1.7, ROLE.clignote, P.plein(V(n.ticket.x, n.ticket.y - 0.48, 0.01), 1.3, 0.2)],
+      [0.02, 1.5, ROLE.clignote, P.plein(V(n.facture.x, n.facture.y + 0.24, 0.01), 1.3, 0.2)],
+      [0.03, 0.45, 0, P.choix([P.courbe(V(g.x + 0.45, g.y - 0.1, 0.1), V(-0.1, -0.5, 0.3), V(n.ticket.x - 0.75, n.ticket.y, 0), 0.007), P.courbe(V(g.x + 0.45, g.y - 0.2, 0.1), V(1.2, -1.1, 0.4), V(n.facture.x - 0.75, n.facture.y - 0.2, 0), 0.007)])],
+      [0.04, 1.1, ROLE.orbite, P.choix([0, 1, 2].map((k) => P.anneau(n.flux, 0.32 + k * 0.08, V(Math.sin(k * 0.9), Math.cos(k * 0.9), 0.4), 0.007)))],
+      [0.015, 1.6, ROLE.souffle, P.boule(n.flux, 0.07)],
+      [0.02, 0.45, 0, P.segment(V(n.ticket.x - 0.3, n.ticket.y - 0.6, 0), n.flux, 0.008)],
+      [0.09, 1.3, 0, P.texte(e.guichet, n.numero, 0.5)],
+      [0.03, 1.25, ROLE.clignote, P.choix([P.anneau(n.garde, 0.26, V(0, 0, 1), 0.008), P.segment(V(n.garde.x - 0.18, n.garde.y - 0.18, n.garde.z), V(n.garde.x + 0.18, n.garde.y + 0.18, n.garde.z), 0.008)])],
+      [0.015, 0.45, 0, P.segment(V(n.facture.x, n.facture.y + 0.62, 0), V(n.garde.x, n.garde.y - 0.28, n.garde.z), 0.007)],
+      [0.05, 0.3, 0, P.sol(-2.6, 6)],
+    ];
+    return { pieces, poussiere };
+  },
+
   doublage: () => {
     const n = L.doublage, pieces = [
       [0.15, 1.15, ROLE.onde, P.barres(-4.0, -1.35, 40, 1.7, 0, 1.3)],
@@ -375,7 +414,7 @@ const FORMES = {
       [0.015, 0.45, 0, P.choix([P.segment(n.demande, n.ia, 0.008, 0.2), P.segment(n.ia, V(n.grille.x, n.grille.y + 1.1, n.grille.z), 0.008)])],
       [0.04, 1.1, 0, P.choix([P.anneau(n.horloge, 0.75, V(0, 0, 1), 0.01), P.anneau(n.horloge, 0.75, V(0, 0, 1), 0.01), ...Array.from({ length: 12 }, (_, k) => { const a = (k / 12) * TAU; return P.segment(V(n.horloge.x + Math.cos(a) * 0.6, n.horloge.y + Math.sin(a) * 0.6, 0), V(n.horloge.x + Math.cos(a) * 0.7, n.horloge.y + Math.sin(a) * 0.7, 0), 0.005); }),
         P.segment(n.horloge, V(n.horloge.x + 0.18, n.horloge.y + 0.5, 0), 0.01)])],
-      [0.08, 1.3, 0, P.texte(e.devis, V(n.horloge.x, n.horloge.y - 1.35, 0), 0.95)],
+      [0.08, 1.3, 0, P.texte(e.devis, V(n.horloge.x - 0.06, n.horloge.y - 1.22, 0), 0.62)],
       [0.015, 1.4, 0, P.boule(n.responsable, 0.13)],
       [0.01, 0.45, 0, P.segment(V(d.x + 0.9, d.y + 1.4, d.z), n.responsable, 0.008)],
       [0.05, 0.3, 0, P.sol(-2.6, 6)],
@@ -434,7 +473,7 @@ const FORMES = {
       [0.06, 1.3, 0, P.choix(outils.map((k) => noeud(n[k], 0.16)))],
       [0.035, 0.5, 0, P.choix(outils.map((k) => P.segment(n.hub, n[k], 0.008, 0.35)))],
       [0.02, 0.4, 0, P.segment(n.hub, V(0, y, 0), 0.008)],
-      [0.1, 1.35, 0, P.texte(e.doublons, V(0, y, 4.6), 1.3, [-Math.PI / 2, 0, 0], 0.01)],
+      [0.1, 1.35, 0, P.texte(e.doublons, V(-1.7, y, 4.2), 1.3, [-Math.PI / 2, 0, 0], 0.01)],
       [0.04, 0.28, 0, P.sol(-2.6, 6.5)],
     ];
     return { pieces, poussiere };
@@ -508,9 +547,10 @@ const FORMES = {
   },
 };
 
-export const ORDRE_FORMES = ['logo', 'sphere', 'rhonda', 'radar', 'eclaireur', 'doublage', 'standardiste', 'sms', 'devis', 'aiguilleur', 'rapport', 'doublons', 'atelier', 'ecran', 'pellicule', 'horizon'];
+export const ORDRE_FORMES = ['logo', 'sphere', 'rhonda', 'radar', 'eclaireur', 'guichet', 'doublage', 'standardiste', 'sms', 'devis', 'aiguilleur', 'rapport', 'doublons', 'atelier', 'ecran', 'pellicule', 'horizon'];
 
-function remplir(N, { pieces, poussiere: pous }, r, data, decalage) {
+// en rendant la main tous les 512 points : qui verse décide s'il va jusqu'au bout ou s'il s'arrête un instant
+function* verser(N, { pieces, poussiere: pous }, r, data, decalage) {
   let total = 0;
   const cumul = pieces.map((p) => (total += p[0]));
   const o = new THREE.Vector3();
@@ -523,29 +563,50 @@ function remplir(N, { pieces, poussiere: pous }, r, data, decalage) {
     else { pous(r, o); lum = 0.24; role = 0; }
     const j = (decalage + i) * 4;
     data[j] = o.x; data[j + 1] = o.y; data[j + 2] = o.z; data[j + 3] = role * 4 + Math.min(lum, 3.95);
+    if ((i & 511) === 511) yield;
   }
 }
 
-// Construit toutes les formes dans une seule texture (une forme toutes les « lignes » lignes), en rendant la main entre deux formes.
-export async function construireFormes(lignes, progression = () => {}) {
-  await Promise.all(['500 200px Clash', '500 200px Switzer'].map((f) => document.fonts.load(f).catch(() => {})));
-  const ech = {
-    vx: await echantillonnerImage('/media/vx.svg'),
-    radar: await echantillonner('74 → 34'),
-    aiguilleur: await echantillonner('32/32'),
-    doublons: await echantillonner('100 %'),
-    devis: await echantillonner('< 1 min'),
-    verite: await echantillonner('−2,2 %'),
-    faux: await echantillonner('+47 %'),
-    sms: await echantillonner('OUI · DEPLACER · ANNULER'),
-  };
-  const N = COLONNES * lignes, data = new Float32Array(N * 4 * ORDRE_FORMES.length);
-  for (let k = 0; k < ORDRE_FORMES.length; k++) {
-    remplir(N, FORMES[ORDRE_FORMES[k]](ech), hasard(1000 + k * 7919), data, k * N);
-    progression((k + 1) / ORDRE_FORMES.length);
-    await new Promise((ok) => setTimeout(ok, 0));
+// Les textes en particules, relevés au moment où une forme en a besoin
+const TEXTES = { radar: '74 → 34', aiguilleur: '32/32', doublons: '100 %', devis: '< 1 min', verite: '−2,2 %', faux: '+47 %', sms: 'OUI · DEPLACER · ANNULER', guichet: 'T-2026-0004' };
+
+// Toutes les formes tiennent dans une seule texture (une forme toutes les « lignes » lignes). On en réserve la place, vide ; le film n'attend que ses deux premières,
+// et les autres se calculent par petites tranches pendant qu'on lit le nom. Chacune part vers la carte graphique dès qu'elle est prête :
+// envoyées toutes ensemble (dix-neuf mégaoctets), elles figeaient la première image près d'une seconde.
+export function reserverFormes(lignes) {
+  const N = COLONNES * lignes, taille = N * 4, data = new Float32Array(taille * ORDRE_FORMES.length), index = Object.fromEntries(ORDRE_FORMES.map((n, k) => [n, k]));
+  const image = (valeurs, hauteur) => new THREE.DataTexture(valeurs, COLONNES, hauteur, THREE.RGBAFormat, THREE.FloatType), tex = image(data, lignes * ORDRE_FORMES.length); tex.needsUpdate = true;
+  const etat = ORDRE_FORMES.map(() => null), faites = new Set(), ech = {}; let file = [], rendu = null;
+  for (const [cle, texte] of Object.entries(TEXTES)) { let releve = null; Object.defineProperty(ech, cle, { get: () => (releve ??= relever(texte)) }); }
+  const debuter = (k) => (etat[k] ??= verser(N, FORMES[ORDRE_FORMES[k]](ech), hasard(1000 + k * 7919), data, k * N));
+  function finir(k) {
+    faites.add(k); etat[k] = true; formes.completes = faites.size === ORDRE_FORMES.length;
+    if (!rendu) return;
+    // l'envoi direct : la copie de three.js interroge d'abord la carte graphique, et la page s'arrête jusqu'à sa réponse
+    const gl = rendu.getContext(); rendu.state.bindTexture(gl.TEXTURE_2D, rendu.properties.get(tex).__webglTexture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, k * lignes, COLONNES, lignes, gl.RGBA, gl.FLOAT, data, k * taille); rendu.state.unbindTexture();
   }
-  const tex = new THREE.DataTexture(data, COLONNES, lignes * ORDRE_FORMES.length, THREE.RGBAFormat, THREE.FloatType);
-  tex.needsUpdate = true;
-  return { tex, N, index: Object.fromEntries(ORDRE_FORMES.map((n, k) => [n, k])) };
+  const formes = {
+    tex, N, index, completes: false,
+    // les formes demandées, tout de suite. Avec un moteur de rendu, chacune part aussitôt vers la carte graphique ; sans, elles partiront ensemble à la première image
+    async construire(noms = ORDRE_FORMES, moteur = null, progression = () => {}) {
+      await Promise.all(['500 200px Clash', '500 200px Switzer'].map((f) => document.fonts.load(f).catch(() => {})));
+      ech.vx ??= await echantillonnerImage('/media/vx.svg');
+      if (moteur && !rendu) { rendu = moteur; tex.source.dataReady = false; rendu.initTexture(tex); tex.source.dataReady = true; } // la place seulement, sans les données
+      for (const [i, nom] of noms.entries()) { formes.assurer(index[nom]); progression((i + 1) / noms.length); await new Promise((ok) => setTimeout(ok, 0)); }
+      return formes;
+    },
+    // l'ordre des suivantes : à partir de la salle où l'on se trouve
+    ensuite(depuis) { file = ORDRE_FORMES.map((_, i) => (depuis + i) % ORDRE_FORMES.length); },
+    // quelques millisecondes de travail, à chaque image du film
+    avancer(ms) {
+      const fin = performance.now() + ms;
+      while (file.length && performance.now() < fin) { const k = file[0]; if (faites.has(k)) { file.shift(); continue; } if (debuter(k).next().done) { finir(k); return; } }
+    },
+    // l'image a besoin de cette forme maintenant : si elle manque encore, elle se termine sur-le-champ
+    assurer(k) { if (k === undefined || faites.has(k)) return; const g = debuter(k); while (!g.next().done); finir(k); },
+  };
+  return formes;
 }
+export const construireFormes = (lignes, progression) => reserverFormes(lignes).construire(ORDRE_FORMES, null, progression);

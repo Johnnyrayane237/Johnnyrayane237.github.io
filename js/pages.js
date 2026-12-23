@@ -21,10 +21,12 @@
   const brouiller = (el) => {
     if (reduit) return;
     const final = el.dataset.final || (el.dataset.final = el.textContent), t0 = performance.now();
+    // la largeur du chiffre final est tenue pendant le brouillage : les chiffres voisins ne bougent pas d'un pixel
+    el.style.width = `${el.getBoundingClientRect().width}px`;
     const pas = () => {
       const p = Math.min(1, (performance.now() - t0) / 1000), n = Math.floor(p * final.length);
       el.textContent = [...final].map((c, i) => (i < n || !/[0-9]/.test(c) ? c : String(Math.floor(Math.random() * 10)))).join('');
-      if (p < 1) requestAnimationFrame(pas);
+      if (p < 1) requestAnimationFrame(pas); else el.style.width = '';
     };
     pas();
   };

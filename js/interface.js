@@ -1,16 +1,17 @@
 // L'interface autour du film : panneaux de texte de chaque salle, fil en direct, frise des chapitres,
 // habillage caméra, cartons, visionneuse (workflows, films), lecture recruteur et curseur.
-import { PLANS, CONTACT, WORKFLOWS, FILMS, SITES, RECRUTEUR } from './contenu.js';
+import { PLANS, CONTACT, WORKFLOWS, FILMS, SITES, RECRUTEUR, CAPTURE } from './contenu.js';
 import { DOSSIERS } from './dossiers-donnees.js';
 import { activiteDuDossier, svgPouls, nombreFr, dureeFenetre } from './dossier-html.js';
 import { ACTIVITE } from './activite-n8n.js';
 import { LOCALE, tr, adresse, decimale } from './langue.js';
 import { foyer } from './foyer.js';
+import { htmlAccueil } from './accueil.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const lisse = (x) => x * x * (3 - 2 * x);
-const CIBLES_RECRUTEUR = ['encaisse', 'radar', 'eclaireur', 'aiguilleur', 'doublons', 'rapport', 'standardiste', 'doublage'];
+const CIBLES_RECRUTEUR = ['encaisse', 'radar', 'eclaireur', 'guichet', 'aiguilleur', 'doublons', 'rapport', 'standardiste', 'doublage'];
 
 function htmlAction(a) {
   const c = `bouton${a.fantome ? ' fantome' : ''}`;
@@ -21,6 +22,7 @@ function htmlAction(a) {
   if (a.type === 'recruteur') return `<button class="${c}" data-recruteur>${a.t}</button>`;
   return '';
 }
+const htmlPied = () => `<p class="liens-pied mono"><a href="${adresse('/projets/')}">${tr('Tous les projets, sans 3D', 'All projects, without 3D')}</a><span aria-hidden="true">·</span><a href="${adresse('/a-propos/')}">${tr('Qui suis-je', 'About me')}</a><span aria-hidden="true">·</span><a href="${adresse('/mentions-legales/')}">${tr('Mentions légales', 'Legal notice')}</a></p>`;
 const htmlContact = () => `<div class="actions contact">
   <a class="bouton" href="${adresse('/contact/')}">${tr('Me confier une tâche', 'Give me a task')}</a>
   <a class="bouton fantome" href="mailto:${CONTACT.email}">${tr('Écrire un e-mail', 'Send an e-mail')}</a>
@@ -29,13 +31,15 @@ const htmlContact = () => `<div class="actions contact">
   <a class="bouton fantome" href="${CONTACT.github}" target="_blank" rel="noopener">GitHub ↗</a>
   <a class="bouton fantome" href="${CONTACT.cv}" download>${tr('Télécharger le CV', 'Download my CV (in French)')}</a>
 </div>
-<p class="liens-pied mono"><a href="${adresse('/projets/')}">${tr('Tous les projets, sans 3D', 'All projects, without 3D')}</a><span aria-hidden="true">·</span><a href="${adresse('/a-propos/')}">${tr('Qui suis-je', 'About me')}</a><span aria-hidden="true">·</span><a href="${adresse('/mentions-legales/')}">${tr('Mentions légales', 'Legal notice')}</a></p>`;
+${htmlPied()}`;
 
+// au doigt, on touche : on ne clique pas
+const geste = (t) => (matchMedia('(pointer: coarse)').matches ? t.replaceAll('Cliquez sur', 'Touchez').replace(/\bClick (?=an? )/g, 'Tap ') : t);
 function htmlPanneau({ id, panneau: p }) {
   const dossier = DOSSIERS[id] ? `<button class="bouton bouton-dossier" data-dossier="${id}">${tr('Ouvrir le dossier complet', 'Open the full case study')} <i aria-hidden="true">→</i></button>` : '';
   // salle en plein écran : un simple bandeau en bas, le texte complet est dans le dossier
   if (p.pleinEcran) {
-    return `<p class="sur mono"><span class="pastille"></span>${p.sur}</p><p class="consigne">${p.consigne}</p>
+    return `<p class="sur mono"><span class="pastille"></span>${p.sur}</p><p class="consigne">${geste(p.consigne)}</p>
       <div class="actions">${dossier}${id === 'atelier' ? `<button class="bouton fantome" data-preuves="${WORKFLOWS.map((w) => w[0]).join(',')}">${tr('Voir les 21 workflows en grand', 'See all 21 workflows full size')}</button>` : ''}</div>`;
   }
   let h = `<p class="sur mono">${p.sur}</p>`;
@@ -45,12 +49,12 @@ function htmlPanneau({ id, panneau: p }) {
   if (p.chiffres) h += `<div class="chiffres">${p.chiffres.map(([b, s]) => `<div><b data-chiffre>${b}</b><span>${s}</span></div>`).join('')}</div>`;
   if (p.sites) h += `<ul class="projets">${SITES.map(([, nom, url]) => `<li><a href="https://${url}" target="_blank" rel="noopener"><span class="mono">${tr('En ligne', 'Online')}</span><b>${nom}</b><i>${url} ↗</i></a></li>`).join('')}</ul>`;
   if (id === 'films') h += `<div class="films">${FILMS.map((f, i) => `<button data-film="${i}">▶ ${f.t}</button>`).join('')}</div>`;
-  if (p.liste) h += `<p class="liste mono">${p.liste}</p>`;
+  if (p.liste) h += `<p class="liste mono">${geste(p.liste)}</p>`;
   if (p.note) h += `<p class="note">${p.note}</p>`;
   // chaque projet a son dossier complet : c'est l'action principale, les autres passent en second
   const autres = [...(id === 'atelier' ? [{ type: 'preuves', t: tr('Voir les 21 workflows en grand', 'See all 21 workflows full size'), liste: WORKFLOWS.map((w) => w[0]) }] : []), ...(p.actions ?? [])];
   if (dossier || autres.length) h += `<div class="actions">${dossier}${autres.map((a) => htmlAction(dossier ? { ...a, fantome: true } : a)).join('')}</div>`;
-  if (p.contact) h += htmlContact();
+  if (p.contact) h += htmlAccueil() + htmlPied(); // à la fin, c'est Rhonda qui reçoit
   if (p.defiler) h += `<p class="defiler mono">${tr('Faites défiler', 'Scroll')} <i></i></p>`;
   return h;
 }
@@ -58,10 +62,11 @@ function htmlPanneau({ id, panneau: p }) {
 function brouiller(el) {
   const final = el.dataset.final || (el.dataset.final = el.textContent);
   const t0 = performance.now();
+  el.style.width = `${el.getBoundingClientRect().width}px`; // la largeur finale est tenue : les colonnes voisines ne bougent pas
   const pas = () => {
     const p = Math.min(1, (performance.now() - t0) / 900), n = Math.floor(p * final.length);
     el.textContent = [...final].map((ch, i) => (i < n || !/[0-9]/.test(ch) ? ch : String(Math.floor(Math.random() * 10)))).join('');
-    if (p < 1) requestAnimationFrame(pas);
+    if (p < 1) requestAnimationFrame(pas); else el.style.width = '';
   };
   pas();
 }
@@ -103,7 +108,7 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
   const panneauActif = () => uniques.find((el) => el.classList.contains('actif'));
 
   // ---------------------------------------------------------------- le fil en direct
-  const fil = { el: $('#fil'), liste: $('#fil-liste'), plan: null, i: 0, prochain: 0, horloge: 0 };
+  const LIGNES_FIL = 3, fil = { el: $('#fil'), liste: $('#fil-liste'), plan: null, i: 0, prochain: 0, horloge: 0 };
   function filActiver(plan, t) {
     if (fil.plan === plan) return;
     fil.plan = plan; fil.i = 0; fil.prochain = t + 0.5;
@@ -130,7 +135,7 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
     const li = document.createElement('li');
     li.innerHTML = `<time>${hhmmss(fil.horloge)}</time><span>${ev[2]}</span>`;
     fil.liste.prepend(li);
-    while (fil.liste.children.length > 4) fil.liste.lastChild.remove();
+    while (fil.liste.children.length > LIGNES_FIL) fil.liste.lastChild.remove();
     surEvenement(ev);
   }
 
@@ -144,6 +149,7 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
   });
   const boutonsFrise = [...frise.children];
   let affiche = -1, minuterieCarton;
+  let horodatage = -1, barre = '';
   function majHabillage(kAff, progression, t) {
     if (kAff !== affiche) {
       const ancien = affiche >= 0 ? PLANS[affiche].carton : null;
@@ -153,7 +159,7 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
       $('#num').textContent = `${tr('Plan', 'Shot')} ${String(kAff + 1).padStart(2, '0')} / ${PLANS.length}`;
       boutonsFrise.forEach((b) => b.classList.toggle('actif', b.dataset.aller === idFrise));
       document.querySelectorAll('.entete nav [data-aller]').forEach((a) => a.classList.toggle('actif', (a.dataset.groupe || a.dataset.aller).split(',').includes(idFrise)));
-      // l'onglet « Salle 3D » ouvre la page des seize salles sur la salle qu'on regarde
+      // l'onglet « Salle 3D » ouvre la page des dix-sept salles sur la salle qu'on regarde
       const lienSalle = $('#lien-salle');
       if (lienSalle) lienSalle.href = `${adresse('/salle-3d.html')}#${plan.id}`;
       clearTimeout(minuterieCarton);
@@ -161,24 +167,30 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
         // un nouvel acte a droit à son intermède plein écran ; les autres salles, au simple carton
         const acte = plan.carton.match(/^ACTE? ([IVX]+) — (.+)$/), avant = ancien.match(/^ACTE? ([IVX]+)/);
         if (acte && acte[1] !== avant?.[1] && !matchMedia('(prefers-reduced-motion: reduce)').matches) minuterieCarton = setTimeout(() => intermede(acte[1], acte[2]), 120);
-        else minuterieCarton = setTimeout(() => carton(plan.carton), 250);
+        else minuterieCarton = setTimeout(() => carton(plan.carton, plan.id === 'atelier'), 250);
       }
     }
-    $('#barre').style.transform = `scaleX(${progression.toFixed(4)})`;
+    const avance = `scaleX(${progression.toFixed(4)})`; if (avance !== barre) $('#barre').style.transform = barre = avance;
+    // le code temporel : douze lectures par seconde suffisent à l'œil, et la page n'est pas remise en forme à chaque image
+    if (t >= horodatage && t - horodatage < 0.08) return; horodatage = t;
     const tc = t * 25;
-    $('#tc').textContent = [tc / 90000, (tc / 1500) % 60, (tc / 25) % 60, tc % 25].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
+    $('#tc').firstChild.nodeValue = [tc / 90000, (tc / 1500) % 60, (tc / 25) % 60, tc % 25].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
   }
-  function carton(texte) { const el = $('#carton'); el.textContent = texte; el.classList.remove('vu'); void el.offsetWidth; el.classList.add('vu'); }
-  let minuterieEntracte;
+  function carton(texte, centre = false) { const el = $('#carton'); el.textContent = texte; el.classList.toggle('centre', centre); el.classList.remove('vu'); void el.offsetWidth; el.classList.add('vu'); }
+  let entracte = 0;
   function intermede(numero, titre) {
     const el = $('#intermede');
     document.body.classList.add('en-intermede');
-    clearTimeout(minuterieEntracte);
-    minuterieEntracte = setTimeout(() => document.body.classList.remove('en-intermede'), 2300);
-    el.querySelector('.intermede-num').textContent = numero;
+    const num = el.querySelector('.intermede-num'); num.textContent = num.dataset.n = numero;
     el.querySelector('.intermede-titre').textContent = `${tr('Acte', 'Act')} ${numero} · ${titre.toLowerCase()}`;
     el.classList.remove('vu'); void el.offsetWidth; el.classList.add('vu');
+    // le texte revient quand le titre de l'acte a fini de s'effacer. On lit l'avancement du titre lui-même : une minuterie n'attend pas une image en retard, et les deux textes se croisaient
+    const titreAnime = el.getAnimations().find((a) => a.animationName === 'intermede'), ici = ++entracte, limite = performance.now() + 7000;
+    const voir = () => { if (ici !== entracte) return; if ((titreAnime?.currentTime ?? 2800) >= 2800 || performance.now() > limite) document.body.classList.remove('en-intermede'); else requestAnimationFrame(voir); };
+    requestAnimationFrame(voir);
   }
+  // une fois joués, l'intermède et le carton quittent vraiment l'écran : un calque invisible coûterait encore du temps à chaque image
+  for (const id of ['#intermede', '#carton']) $(id).addEventListener('animationend', (e) => { if (e.target.id === id.slice(1)) e.target.classList.remove('vu'); });
 
   // ---------------------------------------------------------------- visionneuse : workflows en grand, films avec le son
   const boite = $('#visionneuse'), corps = $('#visionneuse-corps'), foyerBoite = foyer(boite);
@@ -197,14 +209,14 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
   function afficherGalerie(j) {
     galerieIndex = (j + galerieListe.length) % galerieListe.length;
     const [f, titre, famille] = galerieListe[galerieIndex], n = galerieListe.length;
-    ouvrir(`<p class="mono">Workflow n8n · ${famille}${n > 1 ? ` · ${galerieIndex + 1} / ${n}` : ''}</p><h3>${titre}</h3>
-      <img src="/media/n8n-hd/${f}.jpg" alt="${tr(`Capture du workflow n8n « ${titre} »`, `Screenshot of the n8n workflow “${titre}”`)}">
+    ouvrir(`<p class="mono">${f.startsWith('lumen-') ? 'Microsoft Power Platform' : 'Workflow n8n'} · ${famille}${n > 1 ? ` · ${galerieIndex + 1} / ${n}` : ''}</p><h3>${titre}</h3>
+      <img src="/media/n8n-hd/${f}.jpg" alt="${f.startsWith('lumen-') ? tr(`Capture d’écran : ${titre}`, `Screenshot: ${titre}`) : tr(`Capture du workflow n8n « ${titre} »`, `Screenshot of the n8n workflow “${titre}”`)}">
       ${n > 1 ? `<div class="galerie-nav"><button class="mono" data-g="-1">${tr('← Précédent', '← Previous')}</button>
       <div class="vignettes">${galerieListe.map(([ff], jj) => `<button data-gi="${jj}" class="${jj === galerieIndex ? 'actif' : ''}" aria-label="Workflow ${jj + 1}"><img src="/media/n8n/${ff}.jpg" alt=""></button>`).join('')}</div>
       <button class="mono" data-g="1">${tr('Suivant →', 'Next →')}</button></div>` : ''}`, 'galerie');
   }
   function galerie(fichiers, j = 0) {
-    galerieListe = fichiers.map((f) => WORKFLOWS.find((w) => w[0] === f)).filter(Boolean);
+    galerieListe = fichiers.map(CAPTURE).filter(Boolean);
     if (galerieListe.length) afficherGalerie(j);
   }
   function ouvrirWorkflow({ fichier }) { galerie([fichier]); }
@@ -261,7 +273,7 @@ export function creerInterface({ allerA, lancerFilm, arreterFilm, ouvrirDossier,
   function majCurseur(survole) {
     if (mobile) return;
     position.cx += (position.x - position.cx) * 0.22; position.cy += (position.y - position.cy) * 0.22;
-    curseur.style.transform = `translate(${position.cx.toFixed(1)}px, ${position.cy.toFixed(1)}px)`;
+    const ici = `translate(${position.cx.toFixed(1)}px, ${position.cy.toFixed(1)}px)`; if (ici !== position.ici) curseur.style.transform = position.ici = ici;
     const texte = survole ? (survole.userData.type === 'film' ? `▶ ${survole.userData.film.t}` : survole.userData.titre) : '';
     if (curseur.dataset.texte !== texte) { curseur.dataset.texte = texte; curseur.querySelector('span').textContent = texte; curseur.classList.toggle('actif', Boolean(texte)); }
   }

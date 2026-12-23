@@ -14,6 +14,7 @@ const HOLO = /* glsl */`
     float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
     vec3 bleu = vec3(.25, .58, 1.);
     vec3 col = mix(bleu * (.5 + encre * 2.2), c * 1.4, sat * .55);
+    float note = smoothstep(.10, .22, sat) * smoothstep(.44, .28, encre); col *= 1. - .70 * note; // les notes colorées : un verre sombre, sur lequel leur texte se lit
     // au survol, l'écran devient plein et net : fond de nuit, traits clairs, et les vraies couleurs des nœuds, sans jamais éblouir
     vec3 net = mix(vec3(.008, .024, .075), vec3(.40, .60, .95), smoothstep(.08, .62, encre));
     col = mix(col, mix(net, c * c * .55, smoothstep(.16, .5, sat)), uSurvol);
@@ -27,31 +28,49 @@ const HOLO = /* glsl */`
 const ECRAN = /* glsl */`
   uniform sampler2D tA, tB; uniform float uMix, uOpacite, uTemps, uAllume; varying vec2 vUv;
   float h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+  // l'écran s'adapte comme un œil dans la nuit : plus une page est claire, moins il l'éclaire. Une page blanche reste lisible au lieu d'éblouir
+  vec3 page(sampler2D t) { float clarte = dot(textureLod(t, vec2(.5), 12.).rgb, vec3(.3, .59, .11)); vec3 c = texture2D(t, vUv).rgb; return c * mix(vec3(.92), vec3(.27, .39, .58), smoothstep(.08, .60, clarte)) * mix(1., .80, max(c.r, max(c.g, c.b))); }
   void main() {
     float ligne = floor(vUv.y * 60.);
     float seuil = uMix * 1.4 - h(vec2(ligne, 3.)) * .4;
-    vec3 c = mix(texture2D(tA, vUv).rgb, texture2D(tB, vUv).rgb, step(vUv.x, seuil));
+    vec3 c = mix(page(tA), page(tB), step(vUv.x, seuil));
     float on = step(1. - vUv.y + h(vec2(ligne, 7.)) * .15, uAllume * 1.2);
     c *= .93 + .07 * sin(vUv.y * 900. + uTemps * 8.);
     gl_FragColor = vec4(c, uOpacite * on);
   }`;
 
 export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms, ouvrirFilm, surSite }) {
-  const chargeur = new THREE.TextureLoader();
-  const texture = (url) => { const t = chargeur.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  // les écrans n'apparaissent que plus loin dans le film : leurs images attendent la fin du générique (charger()),
+  // pour que le téléphone télécharge d'abord l'essentiel ; jusque-là, chaque écran a une texture vide, et il est invisible
+  // les images se décodent hors du fil principal, puis passent une par une dans la carte graphique un peu avant leur salle (envoyer()) :
+  // envoyées toutes ensemble à l'entrée de l'atelier, elles figeaient l'image
+  const apart = typeof createImageBitmap === 'function', recues = [];
+  const chargeur = apart ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) : new THREE.TextureLoader();
+  const differes = [];
+  let charge = false;
+  const plusTard = (f) => { if (charge) f(); else differes.push(f); };
+  const texture = (url, apres) => {
+    const t = new THREE.Texture(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    plusTard(() => chargeur.load(url, (pret) => {
+      const image = apart ? pret : pret.image; t.image = image; if (apart) t.flipY = false; t.needsUpdate = true; apres?.(image); recues.push(t);
+      t.onUpdate = () => { t.onUpdate = null; image.close?.(); }; // une fois dans la carte graphique, la copie rend sa mémoire
+    }));
+    return t;
+  };
+  const charger = () => { if (charge) return; charge = true; differes.splice(0).forEach((f) => f()); };
+  const envoyer = (rendu) => { const t = recues.shift(); if (t?.onUpdate) rendu.initTexture(t); };
 
   // ---------------------------------------------------------------- l'atelier : un anneau d'hologrammes tournés vers la caméra, au centre
   const atelier = new THREE.Group();
   scene.add(atelier);
   const holos = WORKFLOWS.map(([fichier, titre, famille], k) => {
+    // l'hologramme prend les proportions de sa capture à son arrivée (une seule fois téléchargée)
+    const proportions = (img) => { const r = img.width / img.height, h = Math.min(1.05, 1.75 / r); m.scale.set(h * r, h, 1); };
     const mat = new THREE.ShaderMaterial({
-      uniforms: { map: { value: texture(`/media/n8n/${fichier}.jpg`) }, uOpacite: { value: 0 }, uSurvol: { value: 0 }, uTemps: { value: 0 } },
+      uniforms: { map: { value: texture(`/media/n8n/${fichier}.jpg`, proportions) }, uOpacite: { value: 0 }, uSurvol: { value: 0 }, uTemps: { value: 0 } },
       vertexShader: SOMMET, fragmentShader: HOLO, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
-    const img = new Image();
-    img.onload = () => { const r = img.width / img.height, h = Math.min(1.05, 1.75 / r); m.scale.set(h * r, h, 1); };
-    img.src = `/media/n8n/${fichier}.jpg`;
     const a = (k / WORKFLOWS.length) * Math.PI * 2 + 0.4, R = 6.2;
     m.position.set(Math.sin(a) * R, 1.25 + (k % 2 ? 0.6 : -0.52) + Math.sin(k * 1.7) * 0.06, Math.cos(a) * R);
     m.lookAt(0, m.position.y, 0);
@@ -78,7 +97,8 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
   // ---------------------------------------------------------------- les films : suspendus dans la pellicule, ils jouent quand on passe devant
   const films = FILMS.map((film) => {
     const v = document.createElement('video');
-    Object.assign(v, { src: `/media/films/${film.f}.mp4`, muted: true, loop: true, playsInline: true, preload: 'metadata' });
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'metadata' });
+    plusTard(() => { v.src = `/media/films/${film.f}.mp4`; });
     const tex = new THREE.VideoTexture(v); tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshBasicMaterial({ map: tex, color: 0xb8c4d8, transparent: true, opacity: 0, side: THREE.DoubleSide, toneMapped: false });
     const plan = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
@@ -112,18 +132,23 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
     ecranMat.uniforms.uAllume.value = Math.min(1, vis.sites * 1.3);
     if (vis.sites > 0.5) {
       if (site.prochain === 0) site.prochain = t + 3.2;
-      if (site.debut < 0 && t > site.prochain) { site.debut = t; ecranMat.uniforms.tA.value = sitesTex[site.courant]; ecranMat.uniforms.tB.value = sitesTex[(site.courant + 1) % SITES.length]; }
+      if (site.debut < 0 && t > site.prochain) { site.debut = t; site.nomme = false; ecranMat.uniforms.tA.value = sitesTex[site.courant]; ecranMat.uniforms.tB.value = sitesTex[(site.courant + 1) % SITES.length]; }
       if (site.debut >= 0) {
         const f = Math.min(1, (t - site.debut) / 1.1);
         ecranMat.uniforms.uMix.value = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+        if (f >= 0.5 && !site.nomme) { site.nomme = true; surSite(SITES[(site.courant + 1) % SITES.length]); } // le nom change avec l'image, pas une demi-seconde après
         if (f >= 1) {
           site.courant = (site.courant + 1) % SITES.length; site.debut = -1; site.prochain = t + 3.8;
-          ecranMat.uniforms.tA.value = sitesTex[site.courant]; ecranMat.uniforms.uMix.value = 0; surSite(SITES[site.courant]);
+          ecranMat.uniforms.tA.value = sitesTex[site.courant]; ecranMat.uniforms.uMix.value = 0;
         }
       }
     } else site.prochain = 0;
     // films
-    films.forEach((fm) => {
+    // loin de la salle des films, rien à placer ni à écrire : la page se repose
+    // une seule étiquette à la fois : celle du film devant lequel on passe (la suivante ne prend la place que si elle est nettement mieux placée)
+    const presence = (fm) => { ecranPt.copy(fm.plan.position); ecranPt.y -= fm.plan.scale.y / 2 + 0.12; ecranPt.project(camera); const dist = fm.plan.position.distanceTo(camera.position); return ecranPt.z < 1 && Math.abs(ecranPt.x) < 1.05 && Math.abs(ecranPt.y) < 1.15 && fm.plan.position.z < camera.position.z - 0.8 ? THREE.MathUtils.clamp((10 - dist) / 3, 0, 1) * THREE.MathUtils.clamp((dist - 1.8) / 1.5, 0, 1) * (1.2 - 0.06 * dist) * (1 - 0.35 * Math.abs(ecranPt.x)) : 0; };
+    if (vis.films > 0) { let mieux = null, force = 0.02; for (const fm of films) { const p = presence(fm) * (fm === films.elue ? 1.25 : 1); if (p > force) { force = p; mieux = fm; } } films.elue = mieux; }
+    if (vis.films > 0 || !films.repos) films.forEach((fm) => {
       fm.mat.opacity = vis.films; fm.cadre.material.opacity = vis.films * (fm.plan === survole ? 1 : 0.5);
       fm.plan.visible = vis.films > 0.001;
       const dist = fm.plan.position.distanceTo(camera.position);
@@ -132,14 +157,15 @@ export function creerMedias(scene, { WORKFLOWS, SITES, FILMS }, { conteneurFilms
       if (!proche && !fm.v.paused) fm.v.pause();
       ecranPt.copy(fm.plan.position); ecranPt.y -= fm.plan.scale.y / 2 + 0.12; ecranPt.project(camera);
       const devant = ecranPt.z < 1 && fm.plan.position.z < camera.position.z - 0.8;
-      const o = devant ? vis.films * THREE.MathUtils.clamp((10 - dist) / 3, 0, 1) * THREE.MathUtils.clamp((dist - 1.8) / 1.5, 0, 1) : 0;
-      fm.etiquette.style.opacity = o;
-      fm.etiquette.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
-      fm.etiquette.style.transform = `translate(${((ecranPt.x + 1) / 2 * innerWidth).toFixed(1)}px, ${((1 - ecranPt.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%, 0)`;
+      const but = devant && fm === films.elue ? vis.films * THREE.MathUtils.clamp((10 - dist) / 3, 0, 1) * THREE.MathUtils.clamp((dist - 1.8) / 1.5, 0, 1) : 0;
+      let o = vis.films > 0 ? (fm.o ?? 0) + (but - (fm.o ?? 0)) * 0.16 : 0; if (o < 0.01) o = 0;
+      if (o !== fm.o) { fm.o = o; fm.etiquette.style.opacity = o; fm.etiquette.style.visibility = o > 0.01 ? 'visible' : 'hidden'; fm.etiquette.style.pointerEvents = o > 0.5 ? 'auto' : 'none'; }
+      if (o > 0 && ecranPt.z < 1) fm.etiquette.style.transform = `translate(${THREE.MathUtils.clamp((ecranPt.x + 1) / 2 * innerWidth, 140, innerWidth - 140).toFixed(1)}px, ${THREE.MathUtils.clamp((1 - ecranPt.y) / 2 * innerHeight, 90, innerHeight - 170).toFixed(1)}px) translate(-50%, 0)`;
     });
+    films.repos = !(vis.films > 0);
   }
 
   const cibles = () => [...holos.filter((h) => h.material.uniforms.uOpacite.value > 0.3), ...films.filter((fm) => fm.mat.opacity > 0.3).map((fm) => fm.plan)];
   const couperSon = () => films.forEach((fm) => fm.v.pause());
-  return { maj, cibles, couperSon };
+  return { maj, cibles, couperSon, charger, envoyer };
 }

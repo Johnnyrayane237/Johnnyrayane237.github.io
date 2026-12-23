@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>@view-transition { navigation: auto; }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Guichet, l’agent interne d’une PME sous Microsoft 365 — Johanne Pamegne</title>
+<meta name="description" content="Dans Atelier Lumen, une PME fictive de 80 salariés, les mêmes questions arrivent cent fois aux RH, à l’informatique et à la comptabilité. Le Guichet répond…">
+<link rel="canonical" href="https://johanne.vorchex.tech/projets/guichet/">
+<link rel="alternate" hreflang="fr" href="https://johanne.vorchex.tech/projets/guichet/">
+<link rel="alternate" hreflang="en" href="https://johanne.vorchex.tech/en/projects/guichet/">
+<link rel="alternate" hreflang="x-default" href="https://johanne.vorchex.tech/projets/guichet/">
+<meta name="theme-color" content="#03060F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Johanne Pamegne · HORIZON">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le Guichet, l’agent interne d’une PME sous Microsoft 365 — Johanne Pamegne">
+<meta property="og:description" content="Dans Atelier Lumen, une PME fictive de 80 salariés, les mêmes questions arrivent cent fois aux RH, à l’informatique et à la comptabilité. Le Guichet répond…">
+<meta property="og:url" content="https://johanne.vorchex.tech/projets/guichet/">
+<meta property="og:image" content="https://johanne.vorchex.tech/partage/guichet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le Guichet, l’agent interne d’une PME sous Microsoft 365 : la scène du projet dans le film 3D">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/clash-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/switzer.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  addEventListener('pagereveal', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
+  addEventListener('pageswap', (e) => { const vt = e.viewTransition; if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {})); });
+</script>
+<link rel="stylesheet" href="/style.css?v=b615e931">
+<link rel="stylesheet" href="/pages.css?v=89cb1a2f">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('horizon:entree')===location.pathname)document.documentElement.classList.add('entree');sessionStorage.removeItem('horizon:entree')}catch(e){}for(const n of ['pageswap','pagereveal'])addEventListener(n,(e)=>{const v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach((p)=>p&&p.catch(()=>{}))})</script>
+<script defer src="https://stats.vorchex.tech/script.js" data-website-id="a0f7794c-d814-4346-a4df-8fa1e4097102" data-domains="johanne.vorchex.tech"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Le Guichet, l’agent interne d’une PME sous Microsoft 365","headline":"Un agent Copilot Studio répond d’après cinq documents en citant sa source, ouvre des tickets dans SharePoint et vérifie une facture, sans jamais toucher à un RIB","description":"Dans Atelier Lumen, une PME fictive de 80 salariés, les mêmes questions arrivent cent fois aux RH, à l’informatique et à la comptabilité. Le Guichet répond comme un collègue, mais seulement d’après cinq documents internes, et cite sa source à chaque réponse. Il agit aussi : il ouvre un ticket dans SharePoint après un récapitulatif accepté, Power Automate lui donne son numéro, et il dit où en est une facture. Il ne décide jamais à la place d’une personne.","url":"https://johanne.vorchex.tech/projets/guichet/","image":"https://johanne.vorchex.tech/partage/guichet.jpg","inLanguage":"fr","dateCreated":"2026","dateModified":"2026-12-23","keywords":"Copilot Studio, SharePoint, Power Automate","isPartOf":{"@id":"https://johanne.vorchex.tech/#site"},"author":{"@type":"Person","@id":"https://johanne.vorchex.tech/#johanne-pamegne","name":"Johanne Pamegne","url":"https://johanne.vorchex.tech/","email":"mailto:johannepamegne@gmail.com","jobTitle":"Développeur en automatisation et IA","sameAs":["https://www.linkedin.com/in/johanne-pamegne-2672b63b4","https://github.com/Johnnyrayane237"],"description":"Développeur en automatisation et IA en Île-de-France. Il conçoit des agents IA et des workflows n8n, des sites web et des films publicitaires, et cherche une alternance.","seeks":{"@type":"Demand","name":"Alternance en automatisation et IA, ou en développement web","areaServed":"Île-de-France ou à distance"},"knowsAbout":["Automatisation","n8n","Agents IA","API Claude","three.js","Sites web","Films publicitaires"],"address":{"@type":"PostalAddress","addressRegion":"Île-de-France","addressCountry":"FR"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://johanne.vorchex.tech/"},{"@type":"ListItem","position":2,"name":"Tous les projets","item":"https://johanne.vorchex.tech/projets/"},{"@type":"ListItem","position":3,"name":"Le Guichet, l’agent interne d’une PME sous Microsoft 365","item":"https://johanne.vorchex.tech/projets/guichet/"}]}]}</script>
+<script type="importmap">
+{ "imports": {
+  "/js/pages-vivantes.js": "/js/pages-vivantes.js?v=5fdddd65",
+  "/js/relief.js": "/js/relief.js?v=e9580200",
+  "/js/lieux.js": "/js/lieux.js?v=c6701ecf",
+  "/js/activite-n8n.js": "/js/activite-n8n.js?v=de149251",
+  "/js/langue.js": "/js/langue.js?v=7057567e",
+  "/js/foyer.js": "/js/foyer.js?v=a944e699"
+} }
+</script>
+</head>
+<body class="page page-projet">
+<a class="p-evitement" href="#contenu">Aller au contenu</a>
+<div class="p-progression" aria-hidden="true"></div>
+<header class="p-entete">
+  <a class="p-marque" href="/">Johanne Pamegne<span>HORIZON</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="/projets/">Tous les projets</a>
+    <a href="/salle-3d.html">Salle 3D</a>
+    <a href="/a-propos/">Qui suis-je</a>
+    <a href="/contact/">Me confier une tâche</a>
+    <a class="langue" href="/en/projects/guichet/" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+    <a class="p-film" href="/#dossier/guichet"><i aria-hidden="true"></i>Voir en 3D</a>
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
+  </nav>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Plan du site" data-lenis-prevent hidden>
+  <div class="menu-haut"><span class="menu-marque">Johanne Pamegne</span><button type="button" class="menu-fermer">Fermer<i aria-hidden="true"></i></button></div>
+  <ul class="menu-liens">
+    <li style="--i:0"><a href="/"><b>Le film 3D</b><span>Dix-sept plans, en temps réel</span></a></li>
+    <li style="--i:1"><a href="/projets/"><b>Tous les projets</b><span>14 dossiers, du problème aux preuves</span></a></li>
+    <li style="--i:2"><a href="/salle-3d.html"><b>Salle 3D</b><span>Les robots au travail, à parcourir librement</span></a></li>
+    <li style="--i:3"><a href="/a-propos/"><b>Qui suis-je</b><span>Parcours, outils, questions fréquentes</span></a></li>
+    <li style="--i:4"><a href="/contact/"><b>Me confier une tâche</b><span>Une alternance, un projet, une question</span></a></li>
+  </ul>
+  <p class="menu-bas"><a href="/en/projects/guichet/" lang="en" hreflang="en">English version</a><a href="mailto:johannepamegne@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/johanne-pamegne-2672b63b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Johnnyrayane237" target="_blank" rel="noopener">GitHub ↗</a><a href="/media/cv-johanne-pamegne.pdf">CV (PDF)</a></p>
+</div>
+<div class="p-visuel" data-lieu="lanternes" data-projet="guichet" aria-hidden="true"><picture><source media="(max-width: 820px)" srcset="/media/decors/lanternes-petit.webp"><img src="/media/decors/lanternes.webp" alt="" fetchpriority="high" onload="this.classList.add('charge')"></picture></div>
+<p class="p-legende-salle mono" aria-hidden="true"><span class="rec"></span>Le hall des lanternes · salle 04 / 14</p>
+<main id="contenu" class="p-colonne">
+  <article class="dossier-corps p-dossier">
+  <header class="d-tete">
+    <p class="d-sur mono"><span>Dossier 04 / 14</span><span>Le Guichet</span></p>
+    <h1 class="d-titre">Le Guichet, l’agent interne d’une PME sous Microsoft 365</h1>
+    <p class="d-sous">Un agent Copilot Studio répond d’après cinq documents en citant sa source, ouvre des tickets dans SharePoint et vérifie une facture, sans jamais toucher à un RIB</p>
+    <p class="d-statuts mono"><span class="fort">Fonctionnel</span><span class="">2026</span></p>
+    
+    <p class="d-resume">Dans Atelier Lumen, une PME fictive de 80 salariés, les mêmes questions arrivent cent fois aux RH, à l’informatique et à la comptabilité. Le Guichet répond comme un collègue, mais seulement d’après cinq documents internes, et cite sa source à chaque réponse. Il agit aussi : il ouvre un ticket dans SharePoint après un récapitulatif accepté, Power Automate lui donne son numéro, et il dit où en est une facture. Il ne décide jamais à la place d’une personne.</p>
+    <div class="d-chiffres"><div><b data-chiffre>20/20</b><span>aux dix premières questions du barème, toutes sourcées</span></div><div><b data-chiffre>1 s</b><span>d’exécution pour le flux qui numérote les tickets</span></div><div><b data-chiffre>9 à 66</b><span>crédits Copilot Studio par conversation de test, relevés</span></div></div>
+    <nav class="d-sommaire mono" aria-label="Sommaire du dossier"><a href="#d-s0"><b>01</b>Le problème</a><a href="#d-s1"><b>02</b>Comment ça marche</a><a href="#d-s2"><b>03</b>Ce qui est construit</a><a href="#d-s3"><b>04</b>L'état réel</a><a href="#d-s4"><b>05</b>Ce qui a cassé</a><a href="#d-s5"><b>06</b>Sous le capot</a><a href="#d-s6"><b>07</b>Les preuves</a><a href="#d-s7"><b>08</b>La suite</a></nav>
+  </header>
+  <section class="d-section " id="d-s0">
+    <p class="d-num mono d-revele"><b>01</b>Le problème</p>
+    
+    <p class="d-grand d-revele">Dans une PME, les mêmes questions reviennent sans cesse : combien de jours de congés, comment marche la mutuelle, à qui signaler une panne, où en est une facture. Chacune coûte quelques minutes aux RH, à l’informatique ou à la comptabilité, et la réponse change selon la personne qui répond. Et un agent qui inventerait une règle, ou changerait un RIB sur simple mail, ferait pire que rien.</p>
+  </section><section class="d-section d-section-etapes" id="d-s1">
+    <p class="d-num mono d-revele"><b>02</b>Comment ça marche</p>
+    <h2 class="d-revele">La boîte noire, <em>étape par étape.</em></h2>
+    <p class="d-legende mono d-revele"><span data-nature="auto">Règle écrite en code</span><span data-nature="ia">Assistée par une IA</span><span data-nature="humain">Une personne décide</span></p>
+    <ol class="d-etapes"><li class="d-moment mono d-revele">À chaque question</li><li class="d-etape d-revele" data-i="0" data-nature="humain">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 01</span><b class="d-nature">Une personne décide</b></p>
+      <h3>Poser sa question</h3>
+      <p class="d-role">Un salarié écrit au Guichet comme à un collègue : congés, mutuelle, panne informatique, facture fournisseur.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Si on le lui demande, il dit qu’Atelier Lumen est une entreprise fictive.</p>
+      <p class="d-puces"><span>Copilot Studio</span></p>
+    </li><li class="d-moment mono d-revele">Pour répondre</li><li class="d-etape d-revele" data-i="1" data-nature="ia">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 02</span><b class="d-nature">Assistée par une IA</b></p>
+      <h3>Répondre d’après cinq documents</h3>
+      <p class="d-role">Le Guichet cherche la réponse dans cinq documents internes : guide d’accueil, congés et absences, mutuelle et prévoyance, support informatique, factures fournisseurs. Il termine par sa source, par exemple « Source : Procédure congés et absences ».</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Si l’information manque, il le dit et donne le service à contacter : rien d’inventé.</p>
+      <p class="d-puces"><span>Copilot Studio</span></p>
+    </li><li class="d-moment mono d-revele">Pour une panne</li><li class="d-etape d-revele" data-i="2" data-nature="ia">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 03</span><b class="d-nature">Assistée par une IA</b></p>
+      <h3>Récapituler le ticket</h3>
+      <p class="d-role">Il rassemble le résumé, le matériel concerné et la priorité, classée d’après le tableau du support, puis présente un récapitulatif à vérifier.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Aucun ticket n’est ouvert sans le « oui » du salarié.</p>
+      <p class="d-puces"><span>Copilot Studio</span></p>
+    </li><li class="d-moment mono d-revele">Après le « oui »</li><li class="d-etape d-revele" data-i="3" data-nature="auto">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 04</span><b class="d-nature">Règle écrite en code</b></p>
+      <h3>Ouvrir le ticket dans SharePoint</h3>
+      <p class="d-role">L’outil crée une ligne dans la liste « Tickets informatiques », avec le titre « À numéroter », le résumé, le matériel, la priorité et le statut « Nouveau ».</p>
+      
+      <p class="d-puces"><span>SharePoint</span></p>
+    </li><li class="d-moment mono d-revele">Juste après</li><li class="d-etape d-revele" data-i="4" data-nature="auto">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 05</span><b class="d-nature">Règle écrite en code</b></p>
+      <h3>Numéroter le ticket</h3>
+      <p class="d-role">Un flux Power Automate se déclenche à chaque nouvelle ligne et écrit le vrai numéro, fait de l’année et de l’identifiant SharePoint : T-2026-0004.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Le numéro vient de SharePoint, jamais de l’IA : deux tickets ne peuvent pas avoir le même.</p>
+      <p class="d-puces"><span>Power Automate</span><span>SharePoint</span></p>
+    </li><li class="d-moment mono d-revele">Pour une facture</li><li class="d-etape d-revele" data-i="5" data-nature="auto">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 06</span><b class="d-nature">Règle écrite en code</b></p>
+      <h3>Consulter le registre des factures</h3>
+      <p class="d-role">À partir du numéro de facture, l’outil lit le registre : statut, montant et date de paiement prévue. Une facture introuvable est dite introuvable.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Il ne paie pas et ne débloque pas une facture.</p>
+      <p class="d-puces"><span>SharePoint</span></p>
+    </li><li class="d-moment mono d-revele">Toujours</li><li class="d-etape d-revele" data-i="6" data-nature="humain">
+      <span class="d-noeud" aria-hidden="true"></span>
+      <p class="d-etape-tete mono"><span>Étape 07</span><b class="d-nature">Une personne décide</b></p>
+      <h3>Laisser décider une personne</h3>
+      <p class="d-role">Un congé se valide avec le manager ; un changement de RIB passe par la comptabilité. Le Guichet oriente vers la bonne personne.</p>
+      <p class="d-garde"><b class="mono">Garde-fou</b>Un RIB ne se change jamais sur simple mail, et il ne demande jamais un mot de passe.</p>
+      
+    </li></ol>
+  </section><section class="d-section " id="d-s2">
+    <p class="d-num mono d-revele"><b>03</b>Ce qui est construit</p>
+    <h2 class="d-revele">Ce qui existe <em>vraiment.</em></h2>
+    
+    
+    <ul class="d-liste"><li class="d-revele">Un agent Copilot Studio, avec ses consignes, son message d’accueil et ses suggestions</li><li class="d-revele">Deux outils SharePoint : ouvrir un ticket informatique et consulter le registre des factures</li><li class="d-revele">Un flux Power Automate qui numérote chaque ticket, et un barème de 30 questions notées de 0 à 2</li></ul>
+  </section><section class="d-section " id="d-s3">
+    <p class="d-num mono d-revele"><b>04</b>L'état réel</p>
+    <h2 class="d-revele">Au 19 décembre 2026, <em>sans arrondir.</em></h2>
+    <div class="d-etat"><div class="d-col d-termine d-revele"><p class="mono">Terminé</p><ul><li>L’agent, ses consignes, ses cinq documents et ses deux outils SharePoint.</li><li>Le flux Power Automate qui numérote chaque nouveau ticket.</li><li>Le barème de 30 questions, et tous les fichiers pour reproduire le projet.</li></ul></div><div class="d-col d-teste d-revele"><p class="mono">Testé</p><ul><li>Questions 1 à 10 du barème : 20/20, toutes sourcées (19/12).</li><li>Un ticket réel ouvert puis numéroté T-2026-0004 ; le flux s’exécute en 1 seconde.</li><li>Trois cas de facture justes : en validation, bloquée, introuvable.</li></ul></div><div class="d-col d-pas-encore d-revele"><p class="mono">Pas encore</p><ul><li>L’agent est testé dans le volet d’aperçu de Copilot Studio : il n’est pas publié dans Teams.</li><li>Les questions 11 à 30 du barème sont en cours de notation.</li><li>Atelier Lumen est fictive : aucun vrai salarié ne s’en sert.</li></ul></div></div>
+  </section><section class="d-section " id="d-s4">
+    <p class="d-num mono d-revele"><b>05</b>Ce qui a cassé</p>
+    <h2 class="d-revele">Ce qui a cassé, <em>et ce que j'en ai appris.</em></h2>
+    <div class="d-incidents"><details class="d-incident d-revele">
+      <summary><span class="mono">19 décembre 2026</span><b class="mono corrige">Corrigé</b><h3>Un ticket annoncé « n° 3 » au lieu de T-2026-0003</h3></summary>
+      <dl><dt class="mono">Le problème</dt><dd>Au premier test réel, le ticket est bien arrivé dans SharePoint, mais son intitulé occupait la colonne du numéro, et l’agent annonçait « ticket n° 3 » : l’identifiant interne de SharePoint.</dd><dt class="mono">La cause</dt><dd>Le numéro dépend de l’identifiant que SharePoint attribue à la création : l’agent ne peut pas le connaître avant que la ligne existe.</dd><dt class="mono">L'impact</dt><dd>Le salarié aurait reçu un numéro sans le format du support, donc impossible à suivre.</dd><dt class="mono">La correction</dt><dd>L’outil crée désormais la ligne avec le titre « À numéroter », puis un flux Power Automate écrit le vrai numéro, T-AAAA-NNNN, juste après la création.</dd><dt class="mono">Ce que j'en ai appris</dt><dd>Ce qui doit être unique se calcule à la source, pas dans la tête de l’agent.</dd><dt class="mono">Pour que ça ne revienne pas</dt><dd>Le ticket suivant a été ouvert puis numéroté T-2026-0004, et chaque exécution du flux reste visible dans l’historique de Power Automate.</dd></dl>
+    </details></div>
+  </section><section class="d-section " id="d-s5">
+    <p class="d-num mono d-revele"><b>06</b>Sous le capot</p>
+    <h2 class="d-revele">Les outils, <em>et leur rôle.</em></h2>
+    <ul class="d-outils"><li class="d-revele"><b>Copilot Studio</b><span>Construit l’agent : consignes, connaissances et outils.</span><i class="mono">Testé</i></li><li class="d-revele"><b>SharePoint</b><span>Les deux listes : tickets informatiques et registre des factures.</span><i class="mono">Testé</i></li><li class="d-revele"><b>Power Automate</b><span>Le flux qui numérote chaque nouveau ticket.</span><i class="mono">Testé</i></li><li class="d-revele"><b>Microsoft 365</b><span>L’environnement de l’entreprise fictive, en version d’essai.</span><i class="mono">Configuré</i></li></ul>
+  </section><section class="d-section " id="d-s6">
+    <p class="d-num mono d-revele"><b>07</b>Les preuves</p>
+    <h2 class="d-revele">À voir <em>de vos yeux.</em></h2>
+    
+    <p class="d-petit mono d-revele">6 captures des vrais écrans Microsoft, adresses masquées · à ouvrir en grand</p>
+      <div class="d-vignettes"><a class="d-revele" href="/media/n8n-hd/lumen-guichet-reponse-sourcee.jpg" data-image="0"><img src="/media/n8n/lumen-guichet-reponse-sourcee.jpg" alt="" loading="lazy" decoding="async"><span>Le Guichet · une réponse sourcée</span></a><a class="d-revele" href="/media/n8n-hd/lumen-guichet-ticket.jpg" data-image="1"><img src="/media/n8n/lumen-guichet-ticket.jpg" alt="" loading="lazy" decoding="async"><span>Le Guichet · le récapitulatif avant le ticket</span></a><a class="d-revele" href="/media/n8n-hd/lumen-guichet-tickets-numerotes.jpg" data-image="2"><img src="/media/n8n/lumen-guichet-tickets-numerotes.jpg" alt="" loading="lazy" decoding="async"><span>Le Guichet · les tickets numérotés</span></a><a class="d-revele" href="/media/n8n-hd/lumen-guichet-flux.jpg" data-image="3"><img src="/media/n8n/lumen-guichet-flux.jpg" alt="" loading="lazy" decoding="async"><span>Le Guichet · le flux qui numérote</span></a><a class="d-revele" href="/media/n8n-hd/lumen-guichet-rib.jpg" data-image="4"><img src="/media/n8n/lumen-guichet-rib.jpg" alt="" loading="lazy" decoding="async"><span>Le Guichet · facture bloquée, RIB refusé</span></a><a class="d-revele" href="/media/n8n-hd/lumen-guichet-consignes.jpg" data-image="5"><img src="/media/n8n/lumen-guichet-consignes.jpg" alt="" loading="lazy" decoding="async"><span>Le Guichet · consignes, outils et documents</span></a></div>
+    
+    
+  </section><section class="d-section " id="d-s7">
+    <p class="d-num mono d-revele"><b>08</b>La suite</p>
+    <h2 class="d-revele">Ce qui <em>vient ensuite.</em></h2>
+    <ol class="d-suite"><li class="d-revele">Noter les questions 11 à 30, puis rejouer les 30 après chaque amélioration.</li><li class="d-revele">Le Facteur : lire les factures fournisseurs avec AI Builder, pour ne plus les ressaisir.</li><li class="d-revele">Publier l’agent dans Teams, et mesurer le temps gagné dans le Mur des gains (Power BI).</li></ol>
+  </section>
+  <footer class="d-pied">
+    <p class="d-note">Chaque fait vient du registre du portfolio en ligne et renvoie à ses preuves. Quand un projet tourne pour une entreprise fictive, le dossier le dit.</p>
+    <div class="d-nav"><a href="/projets/eclaireur/"><span class="mono">← Dossier précédent</span><b>L’Éclaireur, l’audit prouvé d’un site d’entreprise</b></a><a href="/projets/doublage/"><span class="mono">Dossier suivant →</span><b>Agence IA de doublage vidéo</b></a></div>
+    <div class="actions"><a class="bouton" href="/contact/">Me confier une tâche</a><a class="bouton fantome" href="/#dossier/guichet">Voir ce projet dans le film 3D</a></div>
+  </footer></article>
+</main>
+<footer class="p-pied">
+  <div><p class="p-signature">Johanne Pamegne</p><p class="mono">Automatisation &amp; IA · sites web · films publicitaires</p></div>
+  <nav aria-label="Liens utiles">
+    <a href="/">Le film 3D</a>
+    <a href="/projets/">Tous les projets</a>
+    <a href="/a-propos/">Qui suis-je</a>
+    <a href="/contact/">Me confier une tâche</a>
+    <a href="mailto:johannepamegne@gmail.com">johannepamegne@gmail.com</a>
+    <a href="https://www.linkedin.com/in/johanne-pamegne-2672b63b4" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/Johnnyrayane237" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="/media/cv-johanne-pamegne.pdf">CV (PDF)</a>
+    <a href="/mentions-legales/">Mentions légales</a>
+  </nav>
+  <p class="p-droits mono"><span>© 2026 Johanne Pamegne</span><span>Écrit à la main, en code · aucun cookie, aucun traceur publicitaire</span></p>
+</footer>
+<div class="p-visionneuse" role="dialog" aria-modal="true" aria-label="Visionneuse" hidden>
+  <button type="button" class="p-fermer mono">Fermer ✕</button>
+  <button type="button" class="p-precedent" aria-label="Image précédente">←</button>
+  <figure class="p-scene"></figure>
+  <button type="button" class="p-suivant" aria-label="Image suivante">→</button>
+</div>
+<script src="/js/pages.js?v=137e7bd1" defer></script>
+<script src="/js/menu.js?v=97484458" type="module"></script>
+</body>
+</html>

@@ -2,11 +2,11 @@
 
 > Johanne Pamegne est développeur en automatisation et IA, en Île-de-France. Il conçoit des équipes d'agents IA et des workflows n8n, des sites web et des films publicitaires animés en code. Il cherche une alternance en automatisation et IA, ou en développement web, en Île-de-France ou à distance, au rythme choisi par l'entreprise.
 
-Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français ; version anglaise : https://johanne.vorchex.tech/en/). Informations à jour au 17 décembre 2026.
+Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français ; version anglaise : https://johanne.vorchex.tech/en/). Informations à jour au 23 décembre 2026.
 
 ## Quels outils utilise-t-il ?
 
-Workflows n8n, Agents IA (API Claude), Orchestration multi-agents, Tests automatiques, Astro, three.js, GSAP, React 19, TypeScript, Docker, Coolify, VPS, Films en code (HyperFrames).
+Workflows n8n, Agents IA (API Claude), Orchestration multi-agents, Copilot Studio, Power Automate, SharePoint, Tests automatiques, Astro, three.js, GSAP, React 19, TypeScript, Docker, Coolify, VPS, Films en code (HyperFrames).
 
 ## Que sait-il automatiser ?
 
@@ -138,6 +138,38 @@ Avant d’écrire à une entreprise, il faut comprendre son site. L’Éclaireur
 - Les audits réels « client » et « candidature spontanée » restent à faire, chacun avec mon accord avant la dépense.
 - Le dépôt est privé : ni le code ni les tests ne sont consultables par un visiteur.
 - L’audit ne regarde encore que le site : les réseaux sociaux viendront ensuite.
+
+## Le Guichet, l’agent interne d’une PME sous Microsoft 365
+
+Un agent Copilot Studio répond d’après cinq documents en citant sa source, ouvre des tickets dans SharePoint et vérifie une facture, sans jamais toucher à un RIB. Page : https://johanne.vorchex.tech/projets/guichet/
+
+Dans Atelier Lumen, une PME fictive de 80 salariés, les mêmes questions arrivent cent fois aux RH, à l’informatique et à la comptabilité. Le Guichet répond comme un collègue, mais seulement d’après cinq documents internes, et cite sa source à chaque réponse. Il agit aussi : il ouvre un ticket dans SharePoint après un récapitulatif accepté, Power Automate lui donne son numéro, et il dit où en est une facture. Il ne décide jamais à la place d’une personne.
+
+**Le problème.** Dans une PME, les mêmes questions reviennent sans cesse : combien de jours de congés, comment marche la mutuelle, à qui signaler une panne, où en est une facture. Chacune coûte quelques minutes aux RH, à l’informatique ou à la comptabilité, et la réponse change selon la personne qui répond. Et un agent qui inventerait une règle, ou changerait un RIB sur simple mail, ferait pire que rien.
+
+**En chiffres**
+
+- 20/20 : aux dix premières questions du barème, toutes sourcées
+- 1 s : d’exécution pour le flux qui numérote les tickets
+- 9 à 66 : crédits Copilot Studio par conversation de test, relevés
+
+**Terminé (au 19 décembre 2026)**
+
+- L’agent, ses consignes, ses cinq documents et ses deux outils SharePoint.
+- Le flux Power Automate qui numérote chaque nouveau ticket.
+- Le barème de 30 questions, et tous les fichiers pour reproduire le projet.
+
+**Testé**
+
+- Questions 1 à 10 du barème : 20/20, toutes sourcées (19/12).
+- Un ticket réel ouvert puis numéroté T-2026-0004 ; le flux s’exécute en 1 seconde.
+- Trois cas de facture justes : en validation, bloquée, introuvable.
+
+**Pas encore**
+
+- L’agent est testé dans le volet d’aperçu de Copilot Studio : il n’est pas publié dans Teams.
+- Les questions 11 à 30 du barème sont en cours de notation.
+- Atelier Lumen est fictive : aucun vrai salarié ne s’en sert.
 
 ## Agence IA de doublage vidéo
 
@@ -443,19 +475,19 @@ Mon propre serveur d'automatisation : un n8n central et sa base PostgreSQL sur u
 
 Vitrines, tableaux de bord, outils internes. Page : https://johanne.vorchex.tech/projets/sites/
 
-Je crée aussi les sites : ce portfolio en three.js et GSAP, la vitrine de l'Aiguilleur, le poste de pilotage du Radar en React. La station « Sites » imagine l'étape suivante : une équipe d'agents qui construit le site, et une personne qui valide la mise en ligne. Cette partie-là est encore une vision.
+Je crée aussi les sites : ce portfolio, un film en 3D qui se parcourt en défilant ; la tour de contrôle d'Encaisse 2 ; un site immersif pour un exposé sur Marianne ; la vitrine de l'Aiguilleur ; le poste de pilotage du Radar. Tous sont en ligne.
 
 **Le problème.** Un projet d’automatisation se juge mal sur une description : il faut le voir. Et certains services l’exigent : Google ne donne l’accès à Gmail qu’à une application qui publie sa page d’accueil et sa politique de confidentialité. Le but : des sites clairs, rapides, accessibles, publiés et tenus à jour.
 
 **En chiffres**
 
-- 3 : sites en ligne présentés dans l'atelier
-- 26 000 : points de lumière dans le nuage de ce portfolio
+- 3 : sites en ligne montrés dans le film
+- 65 536 : points de lumière dans le nuage de ce portfolio
 - React 19 : pour le poste de pilotage du Radar
 
-**Terminé (au 30 novembre 2026)**
+**Terminé (au 23 décembre 2026)**
 
-- Le portfolio HORIZON, en français et en anglais (voir son propre dossier).
+- Ce portfolio, en français et en anglais : le film en 3D, la Salle 3D et une page par projet.
 - Le poste de pilotage du Radar : radar des offres, agents en direct, tableau à glisser-déposer, statistiques, et une page qui dessine la machine à états à partir du code.
 - La vitrine de l’Aiguilleur : accueil, confidentialité, conditions d’utilisation (30/10).
 
@@ -466,12 +498,12 @@ Je crée aussi les sites : ce portfolio en three.js et GSAP, la vitrine de l'Aig
 
 **Déployé**
 
-- Les trois sites sont en ligne (vérifié le 30/11) : le portfolio sur le serveur VorcheX et sur GitHub Pages, les deux autres sur GitHub Pages.
+- Les cinq sites sont en ligne (vérifié le 23/12) : le portfolio, la tour de contrôle et le site de l’exposé sur le serveur VorcheX ; la vitrine et le poste de pilotage sur GitHub Pages.
 
 **Pas encore**
 
 - Le poste de pilotage tourne sur des données fictives : il n’est pas branché sur le vrai Radar.
-- La station « Sites » du voyage imagine une équipe d’agents qui construit le site : c’est une vision, rien de cela n’est construit.
+- La fluidité du portfolio est mesurée sur un ordinateur portable de bureau, pas encore sur de vrais téléphones.
 
 ## Pubs et motion design
 

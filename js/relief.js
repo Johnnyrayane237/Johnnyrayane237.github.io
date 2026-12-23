@@ -9,6 +9,7 @@
 //               est coupée en haut (mêmes règles que « object-fit: cover » et « object-position » : l'image fixe et le lieu se superposent)
 //     deja    : le visiteur arrive de la rotonde, la salle est déjà sous ses yeux : pas de fondu d'entrée
 //     acteurs : les personnages du projet, détourés depuis la Salle 3D, qui se tiennent dans le lieu
+//     projection : { film, image } : ce que montre l'écran de la salle de projection (l'image seule sur un téléphone)
 import { LIEUX_PHOTO, CLES_VIE, RELIEF } from './lieux.js';
 
 const SOMMET = `#version 300 es
@@ -39,6 +40,9 @@ const IMAGE = (mode) => /* glsl */`#version 300 es
   ${PELLICULE}
   // au-delà des bords, la photographie se prolonge en miroir : c'est toujours sous l'ombre du texte
   vec2 miroir(vec2 v) { float k = mod(v.x, 2.); return vec2(k > 1. ? 2. - k : k, v.y); }
+  #ifdef PROJECTION
+  float projete(vec2 e) { return 1.12 * pow(dot(textureLod(tActeurs, clamp(e, .004, .996), 0.).rgb, vec3(.3333)), 1.75); }
+  #endif
   vec3 voir(sampler2D t, vec2 v, float lod) { return etalonner(pow(textureLod(t, vec2(clamp(v.x, .002, .998), clamp(v.y < .004 ? abs(.008 - v.y) * .6 + .0016 : v.y, .004, .996)), lod).rgb, vec3(2.2))); }
 
   void main() {
@@ -65,7 +69,7 @@ const IMAGE = (mode) => /* glsl */`#version 300 es
     if (uBrume > .001) k += uBrume * (brume(vec2(uv.x * 5. + uTemps * .022, uv.y * 4.5 - uTemps * .010)) - .5) * 1.5 / max(m, .6);
     if (uVie.x > .001) k += uVie.x * clair * 1.7 * filets(uv.x, uv.y, uTemps);
     k += voix * 1.5;
-    if (uVie.z > .001) k += uVie.z * smoothstep(.1, .36, nu) * .6 * sin(uTemps * (1.2 + 2. * hasard(floor(uv * 420.))) + hasard(floor(uv * 420.) + 7.) * 40.);
+    if (uVie.z > .001) { vec2 g = uv * vec2(420., 236.), ca = floor(g), ec = fract(g) - .5 - (vec2(hasard(ca + 3.), hasard(ca + 11.)) - .5) * .5; k += uVie.z * smoothstep(.1, .36, nu) * 1.3 * smoothstep(.5, .04, length(ec)) * sin(uTemps * (1.2 + 2. * hasard(ca)) + hasard(ca + 7.) * 40.); } // des points ronds, jamais posés en quadrillage
     if (uVie2.x > .001) { float ba = mod(uTemps * 1.25 - atan((uv.x - .5) * 2.1), 6.28318), fa = exp(-ba * 1.5) * smoothstep(0., .18, ba); k += uVie2.x * (1.3 * fa - .2); c += uVie2.x * vec3(.002, .012, .036) * fa * smoothstep(.5, 0., abs(uv.y - uEau)); }
     if (uVie2.y > .001) k += uVie2.y * clair * 2. * pow(.5 + .5 * sin((px - uTemps * .9) * 2.6), 8.);
     if (uVie2.z > .001) k += uVie2.z * 1.5 * smoothstep(.07, 0., abs(fract(py * .22 - uTemps * .18) - .5)) * (.25 + clair);
@@ -104,6 +108,19 @@ const IMAGE = (mode) => /* glsl */`#version 300 es
     #endif
     c *= max(k, .2) * uForce;
 
+    #ifdef PROJECTION
+    // la salle de projection projette : un vrai film sur la toile, en lumière bleue ; l'eau le reflète, et toute la salle vit de sa clarté
+    if (uActeursDose > .002) {
+      float dessous = step(v.y, uEau), ey = (mix(v.y, 2. * uEau - v.y, dessous) - .3667) / .2363, ex = (v.x - .5) / mix(.2532, .2480, ey) + .5;
+      vec2 bords = smoothstep(vec2(-.002), vec2(.006), vec2(ex, ey)) * smoothstep(vec2(1.002), vec2(.994), vec2(ex, ey));
+      float clarteFilm = (projete(vec2(.25, .3)) + projete(vec2(.75, .3)) + projete(vec2(.25, .7)) + projete(vec2(.75, .7)) + projete(vec2(.5))) * .2;
+      float toile = bords.x * bords.y, l = projete(vec2(ex, ey)); vec2 loin = max(abs(vec2(ex, ey) - .5) - .5, 0.) * vec2(.45, .236);
+      vec3 lumiere = l * mix(vec3(.10, .38, 1.), vec3(.72, .89, 1.), smoothstep(.06, .7, l)) * .95 + vec3(.0015, .008, .030);
+      c = mix(c, c * .22 + lumiere, toile * uActeursDose * mix(1., .40 * exp(-(uEau - v.y) * 3.2), dessous));
+      c += (vec3(.006, .030, .110) * exp(-length(loin) * 13.) + vec3(.0006, .003, .012)) * clarteFilm * 4. * (1. - toile) * uActeursDose * mix(1., .5, dessous);
+    }
+    #endif
+
     // un halo : les vraies lumières débordent, toujours en bleu
     vec3 h = vec3(0.); float L = uLod + 4.6; vec2 o = vec2(.011, .02);
     h += textureLod(tLieu, v, L).rgb * 2. + textureLod(tLieu, v + o, L).rgb + textureLod(tLieu, v - o, L).rgb + textureLod(tLieu, v + o * vec2(-1., 1.), L).rgb + textureLod(tLieu, v + o * vec2(1., -1.), L).rgb;
@@ -117,6 +134,7 @@ const IMAGE = (mode) => /* glsl */`#version 300 es
     }
     vec3 image = pellicule(c + vec3(.00063, .00126, .00336));
 
+    #ifndef PROJECTION
     // ---- les personnages du projet, détourés, debout dans le lieu : plus près de nous que les murs, ils glissent donc davantage
     if (uActeursDose > .002) {
       vec2 a = (uFuite.xy + q0 * (1. - uAvance * uProf) + uPas * uProf - uActeurs.xy) / uActeurs.zw;
@@ -127,6 +145,7 @@ const IMAGE = (mode) => /* glsl */`#version 300 es
         image = image * (1. - masque * bord) + max(col - .008, 0.) * bord;
       }
     }
+    #endif
     #ifdef ROTONDE
     // franchir une porte : le battant s'efface, on avance, et l'arche grandit avec la salle qu'elle contient jusqu'à devenir la page qui suit
     //   uPage : où se trouve la salle à l'écran (milieu, largeur, hauteur) ; uSeuil : les bords de l'ouverture, puis ceux de l'arche, dans la salle
@@ -170,7 +189,7 @@ export function cadreDe({ x = 0.5, haut = 0.5 }, L, W, H, ratio = 16 / 9) {
   return { x: L.fuite[0] - (x - 0.5) * w, y: 1 - h / 2 - haut * (1 - h), w, h };
 }
 
-export async function creerRelief(hote, { lieu, mode = 'lieu', cadrer = () => ({}), force = LIEUX_PHOTO[lieu].force ?? 1, marche = 0.16, glisse = 1, deja = false, portes = null, baies = null, acteurs = null, poussieres = 110, dossier = '/media' } = {}) {
+export async function creerRelief(hote, { lieu, mode = 'lieu', cadrer = () => ({}), force = LIEUX_PHOTO[lieu].force ?? 1, marche = 0.16, glisse = 1, deja = false, portes = null, baies = null, acteurs = null, projection = null, poussieres = 110, dossier = '/media' } = {}) {
   const L = LIEUX_PHOTO[lieu], toile = Object.assign(document.createElement('canvas'), { className: 'p-relief' });
   toile.setAttribute('aria-hidden', 'true');
   const gl = toile.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
@@ -235,14 +254,14 @@ export async function creerRelief(hote, { lieu, mode = 'lieu', cadrer = () => ({
     };
     return e;
   };
-  const films = []; let film = null, scene = null, leger = econome;
+  const montre = acteurs ?? projection, films = []; let film = null, scene = null, leger = econome;
   const lancerFilms = () => {
     if (leger || etroit) return;
     if (L.film) films.push(film = ecran(1, `${dossier}/lieux/${lieu}.mp4`));
-    if (acteurs?.film) films.push(scene = ecran(2, acteurs.film));
+    if (montre?.film) films.push(scene = ecran(2, montre.film));
   };
   let acteursPrets = false;
-  if (acteurs) lire(acteurs.image).then((i) => { if (scene?.pret) return; gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); acteursPrets = true; }).catch(() => {});
+  if (montre && (acteurs || etroit || econome)) lire(montre.image).then((i) => { if (scene?.pret) return; gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); acteursPrets = true; }).catch(() => {});
 
   // ---- le visiteur : sa souris, son défilement, et un léger balancement quand il ne bouge plus
   const vise = { x: 0, y: 0, avance: 0 }, oeil = { x: 0, y: 0, avance: 0 }; let fige = false;
@@ -313,7 +332,7 @@ export async function creerRelief(hote, { lieu, mode = 'lieu', cadrer = () => ({
     poser('uTaille', toile.width, toile.height); poser('uCadre', cadre.x, cadre.y, cadre.w, cadre.h); poser('uPas', etat.px, etat.py); poser('uAvance', etat.avance);
     poser('uTemps', t); poser('uFilm', film ? film.dose * Number(L.film) : 0); poser('uForce', force); poser('uBrume', leger ? 0 : 1); poser('uArrivee', arrivee * arrivee * (3 - 2 * arrivee));
     poser('uLod', Math.max(0, Math.log2(photo.width * cadre.w / toile.width) - 0.35));
-    poser('uActeursDose', acteurs ? doseActeurs : 0);
+    poser('uActeursDose', montre ? doseActeurs : 0);
     if (acteurs) { const p = acteurs.placer(W, H, cadre, L); poser('uActeurs', p.x, p.y, p.w, p.h); poser('uProf', p.m ?? 1.5); }
     ondes.forEach((o, i) => { if (o[2] < 1) o[2] += dt / 1.9; poser(`uOnde[${i}]`, ...o); poser(`uTeinte[${i}]`, ...teintes[i]); });
     api.surImage?.(dt, t, poser);

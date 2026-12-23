@@ -3,7 +3,7 @@
 // - « page » : la vraie page du projet, /projets/<id>/, lisible par Google et sans 3D (outils/generer-pages.mjs).
 // Aucun accès au navigateur ici : le même code tourne dans la page et dans Node.
 import { DOSSIERS } from './dossiers-donnees.js';
-import { PLANS, WORKFLOWS, FILMS, SITES } from './contenu.js';
+import { PLANS, WORKFLOWS, FILMS, SITES, CAPTURE } from './contenu.js';
 import { ACTIVITE } from './activite-n8n.js';
 import { EN, LOCALE, tr, adresse, nombre, decimale } from './langue.js';
 import { trad } from './traduction.js';
@@ -14,7 +14,8 @@ export const ORDRE_DOSSIERS = PLANS.filter((p) => DOSSIERS[p.id]).map((p) => p.i
 export const NATURE = { auto: tr('Règle écrite en code', 'Rule written in code'), ia: tr('Assistée par une IA', 'AI-assisted'), humain: tr('Une personne décide', 'A person decides') };
 export const NATURE_COURTE = { auto: 'Code', ia: tr('IA', 'AI'), humain: tr('Humain', 'Human') };
 
-export const ech = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// typographie française : un guillemet fermant, deux-points ou un point d'interrogation ne commencent jamais une ligne
+export const ech = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/« /g, '«\u00a0').replace(/ ([»:;!?%€])/g, '\u00a0$1');
 export const deux = (n) => String(n).padStart(2, '0');
 export const dateFr = (iso) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
@@ -122,14 +123,14 @@ export function htmlDossier(id, { mode = 'film' } = {}) {
   if (d.outils.length) ajouter(tr('Sous le capot', 'Under the hood'), `<ul class="d-outils">${d.outils.map((o) => `<li class="d-revele"><b>${ech(o.nom)}</b><span>${ech(o.role)}</span><i class="mono">${ech(o.statut)}</i></li>`).join('')}</ul>`, tr('Les outils, <em>et leur rôle.</em>', 'The tools, <em>and what they do.</em>'));
   if (workflows.length || films.length || liens.length) {
     const vignette = (f, j) => {
-      const w = WORKFLOWS.find((x) => x[0] === f), img = `<img src="${media}/n8n/${f}.jpg" alt="" loading="lazy" decoding="async"><span>${ech(w?.[1] ?? f)}</span>`;
+      const w = CAPTURE(f), img = `<img src="${media}/n8n/${f}.jpg" alt="" loading="lazy" decoding="async"><span>${ech(w?.[1] ?? f)}</span>`;
       return page ? `<a class="d-revele" href="${media}/n8n-hd/${f}.jpg" data-image="${j}">${img}</a>` : `<button type="button" class="d-revele" data-galerie="${j}">${img}</button>`;
     };
     const film = (f) => (page
       ? `<a class="d-revele" href="${media}/films/${f.f}.mp4" data-video><b>▶ ${ech(f.t)}</b><span>${ech(f.d)}</span></a>`
       : `<button type="button" class="d-revele" data-film-f="${f.f}"><b>▶ ${ech(f.t)}</b><span>${ech(f.d)}</span></button>`);
     ajouter(tr('Les preuves', 'The proof'), `
-    ${workflows.length ? `<p class="d-petit mono d-revele">${EN ? `${workflows.length} screenshot${workflows.length > 1 ? 's' : ''} of real n8n workflows · click to enlarge` : `${workflows.length} capture${workflows.length > 1 ? 's' : ''} de workflow${workflows.length > 1 ? 's' : ''} n8n réel${workflows.length > 1 ? 's' : ''} · cliquez pour ouvrir en grand`}</p>
+    ${workflows.length ? `<p class="d-petit mono d-revele">${EN ? `${workflows.length} screenshot${workflows.length > 1 ? 's' : ''}${workflows[0].startsWith('lumen-') ? ' of the real Microsoft screens, addresses masked' : ' of real n8n workflows'} · open full size` : `${workflows.length} capture${workflows.length > 1 ? 's' : ''} ${workflows[0].startsWith('lumen-') ? 'des vrais écrans Microsoft, adresses masquées' : `de workflow${workflows.length > 1 ? 's' : ''} n8n réel${workflows.length > 1 ? 's' : ''}`} · à ouvrir en grand`}</p>
       <div class="d-vignettes">${workflows.map(vignette).join('')}</div>` : ''}
     ${films.length ? `<div class="d-films">${films.map(film).join('')}</div>` : ''}
     ${liens.length ? `<p class="d-liens d-revele">${liens.map(([t, u]) => `<a class="bouton fantome" href="${ech(u)}" target="_blank" rel="noopener">${ech(t)} ↗</a>`).join('')}</p>` : ''}`, tr('À voir <em>de vos yeux.</em>', 'See it <em>for yourself.</em>'));

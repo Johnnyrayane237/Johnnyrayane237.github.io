@@ -2,12 +2,12 @@
 
 > Johanne Pamegne est développeur en automatisation et IA, en Île-de-France. Il conçoit des équipes d'agents IA et des workflows n8n, des sites web et des films publicitaires animés en code. Il cherche une alternance en automatisation et IA, ou en développement web, en Île-de-France ou à distance, au rythme choisi par l'entreprise.
 
-Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français ; version anglaise : https://johanne.vorchex.tech/en/). Informations à jour au 17 décembre 2026.
+Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français ; version anglaise : https://johanne.vorchex.tech/en/). Informations à jour au 23 décembre 2026.
 
 ## Pages principales
 
 - [Qui est Johanne Pamegne ?](https://johanne.vorchex.tech/a-propos/) : profil, recherche d'alternance, outils, questions fréquentes
-- [Tous les projets](https://johanne.vorchex.tech/projets/) : les 13 projets documentés
+- [Tous les projets](https://johanne.vorchex.tech/projets/) : les 14 projets documentés
 - [Salle 3D](https://johanne.vorchex.tech/salle-3d.html) : les projets mis en scène en 3D
 - [Me confier une tâche](https://johanne.vorchex.tech/contact/) : le formulaire de contact
 - [English version](https://johanne.vorchex.tech/en/) : le même site en anglais
@@ -32,11 +32,16 @@ Site : https://johanne.vorchex.tech/ (portfolio « HORIZON », en français ; ve
 - [Sites et outils web](https://johanne.vorchex.tech/projets/sites/) : Vitrines, tableaux de bord, outils internes
 - [Pubs et motion design](https://johanne.vorchex.tech/projets/films/) : Pubs et films de marque animés en code
 
+## Microsoft Power Platform (Opération Lumen, entreprise fictive)
+
+- [Le Guichet, l’agent interne d’une PME sous Microsoft 365](https://johanne.vorchex.tech/projets/guichet/) : Un agent Copilot Studio répond d’après cinq documents en citant sa source, ouvre des tickets dans SharePoint et vérifie une facture, sans jamais toucher à un RIB
+
 ## Outils maîtrisés
 
 - Workflows n8n
 - Agents IA (API Claude)
 - Orchestration multi-agents
+- Copilot Studio, Power Automate, SharePoint
 - Tests automatiques
 - Astro, three.js, GSAP
 - React 19, TypeScript

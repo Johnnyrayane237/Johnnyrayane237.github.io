@@ -2908,17 +2908,17 @@ export const DOSSIERS = {
   "registre": "sites",
   "titre": "Sites et outils web",
   "sousTitre": "Vitrines, tableaux de bord, outils internes",
-  "resume": "Je crée aussi les sites : ce portfolio en three.js et GSAP, la vitrine de l'Aiguilleur, le poste de pilotage du Radar en React. La station « Sites » imagine l'étape suivante : une équipe d'agents qui construit le site, et une personne qui valide la mise en ligne. Cette partie-là est encore une vision.",
+  "resume": "Je crée aussi les sites : ce portfolio, un film en 3D qui se parcourt en défilant ; la tour de contrôle d'Encaisse 2 ; un site immersif pour un exposé sur Marianne ; la vitrine de l'Aiguilleur ; le poste de pilotage du Radar. Tous sont en ligne.",
   "maturite": "Déployé",
   "deploiement": "en-service",
   "annee": "2026",
   "chiffres": [
    [
     "3",
-    "sites en ligne présentés dans l'atelier"
+    "sites en ligne montrés dans le film"
    ],
    [
-    "26 000",
+    "65 536",
     "points de lumière dans le nuage de ce portfolio"
    ],
    [
@@ -2927,8 +2927,8 @@ export const DOSSIERS = {
    ]
   ],
   "construit": [
-   "Ce portfolio : un seul nuage de particules qui prend la forme de chaque étape, shaders écrits à la main",
-   "Mode calme, mouvement réduit, navigation au clavier, version téléphone",
+   "Ce portfolio : un film de 17 plans piloté au défilement, un objet modélisé dans Blender, un nuage de particules qui prend la forme de chaque projet, et des shaders écrits à la main",
+   "Mouvement réduit respecté, navigation au clavier, version téléphone, et une version complète sans 3D",
    "Vitrine de l'Aiguilleur et poste de pilotage du Radar publiés sur GitHub Pages"
   ],
   "fonctionnalites": [],
@@ -2936,6 +2936,11 @@ export const DOSSIERS = {
    {
     "nom": "three.js",
     "role": "3D dans le navigateur.",
+    "statut": "Confirmé"
+   },
+   {
+    "nom": "Blender",
+    "role": "Objet 3D du portfolio, modélisé par script.",
     "statut": "Confirmé"
    },
    {
@@ -2990,7 +2995,7 @@ export const DOSSIERS = {
     "moment": "Avant le code",
     "nature": "humain",
     "titre": "Fixer le but et la règle",
-    "role": "Johanne décide de ce que chaque site doit montrer, et de sa règle : « les agents préparent, l’humain décide » pour le poste de pilotage ; la Machine seule sur le noir pour le portfolio ; les trois pages exigées par Google pour la vitrine.",
+    "role": "Johanne décide de ce que chaque site doit montrer, et de sa règle : « les agents préparent, l’humain décide » pour le poste de pilotage ; du bleu sur la nuit et rien de superflu pour le portfolio ; les trois pages exigées par Google pour la vitrine.",
     "garde": null,
     "outils": []
    },
@@ -3019,8 +3024,8 @@ export const DOSSIERS = {
     "moment": "Construire",
     "nature": "auto",
     "titre": "Animer sans gêner la lecture",
-    "role": "Pour le portfolio : un seul nuage de particules qui prend la forme de chaque étape, piloté au défilement.",
-    "garde": "Mode calme, mouvement réduit respecté, navigation au clavier, version téléphone allégée (11 000 points au lieu de 26 000).",
+    "role": "Pour le portfolio : la caméra avance au rythme du défilement, et un nuage de particules prend la forme de chaque projet.",
+    "garde": "Mouvement réduit respecté, navigation au clavier, version sans 3D. La finesse de l’image s’ajuste toute seule à la machine ; le téléphone reçoit 53 248 points au lieu de 65 536.",
     "outils": [
      "three.js",
      "GSAP",
@@ -3058,9 +3063,9 @@ export const DOSSIERS = {
    }
   ],
   "etat": {
-   "date": "2026-11-30",
+   "date": "2026-12-23",
    "termine": [
-    "Le portfolio HORIZON, en français et en anglais (voir son propre dossier).",
+    "Ce portfolio, en français et en anglais : le film en 3D, la Salle 3D et une page par projet.",
     "Le poste de pilotage du Radar : radar des offres, agents en direct, tableau à glisser-déposer, statistiques, et une page qui dessine la machine à états à partir du code.",
     "La vitrine de l’Aiguilleur : accueil, confidentialité, conditions d’utilisation (30/10)."
    ],
@@ -3069,11 +3074,11 @@ export const DOSSIERS = {
     "Un bug de glisser-déposer trouvé par un test dans un vrai navigateur (voir « Ce qui a cassé »)."
    ],
    "deploye": [
-    "Les trois sites sont en ligne (vérifié le 30/11) : le portfolio sur le serveur VorcheX et sur GitHub Pages, les deux autres sur GitHub Pages."
+    "Les cinq sites sont en ligne (vérifié le 23/12) : le portfolio, la tour de contrôle et le site de l’exposé sur le serveur VorcheX ; la vitrine et le poste de pilotage sur GitHub Pages."
    ],
    "pasEncore": [
     "Le poste de pilotage tourne sur des données fictives : il n’est pas branché sur le vrai Radar.",
-    "La station « Sites » du voyage imagine une équipe d’agents qui construit le site : c’est une vision, rien de cela n’est construit."
+    "La fluidité du portfolio est mesurée sur un ordinateur portable de bureau, pas encore sur de vrais téléphones."
    ]
   },
   "incidents": [
@@ -3091,7 +3096,7 @@ export const DOSSIERS = {
   ],
   "suite": [
    "Brancher le poste de pilotage sur les vraies données du Radar.",
-   "Publier la nouvelle structure du portfolio (dossiers à adresse, page recruteur), avec l’accord de Johanne."
+   "Mesurer la fluidité du portfolio sur de vrais téléphones, modestes et récents."
   ]
  },
  "films": {
@@ -3314,3 +3319,6 @@ export const DOSSIERS = {
   ]
  }
 };
+// l'aile Lumen (projets Microsoft Power Platform), écrite à la main dans js/dossiers-lumen.js
+import { DOSSIERS_LUMEN } from './dossiers-lumen.js';
+Object.assign(DOSSIERS, DOSSIERS_LUMEN);

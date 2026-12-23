@@ -10,6 +10,8 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/johanne-pamegne-2672b63b4',
   github: 'https://github.com/Johnnyrayane237',
   cv: '/media/cv-johanne-pamegne.pdf',
+  whatsapp: '33749163792',
+  reception: '', // l'adresse qui recevrait les messages directement (son n8n) ; vide : ils partent de l'application du visiteur
 };
 
 export const WORKFLOWS = [
@@ -36,6 +38,10 @@ export const WORKFLOWS = [
   ['21-eclaireur-reperage', 'L\'Éclaireur · repérage', 'Audit de sites'],
 ];
 
+// les captures des projets Microsoft Power Platform (l'aile Lumen) : de vrais écrans, adresses masquées, entreprise fictive
+export const CAPTURES_LUMEN = [["lumen-guichet-reponse-sourcee","Le Guichet · une réponse sourcée","Copilot Studio"],["lumen-guichet-ticket","Le Guichet · le récapitulatif avant le ticket","Copilot Studio"],["lumen-guichet-tickets-numerotes","Le Guichet · les tickets numérotés","SharePoint"],["lumen-guichet-flux","Le Guichet · le flux qui numérote","Power Automate"],["lumen-guichet-rib","Le Guichet · facture bloquée, RIB refusé","Copilot Studio"],["lumen-guichet-consignes","Le Guichet · consignes, outils et documents","Copilot Studio"]];
+export const CAPTURE = (f) => WORKFLOWS.find((w) => w[0] === f) ?? CAPTURES_LUMEN.find((w) => w[0] === f);
+
 export const SITES = [
   ['horizon', 'HORIZON', 'johanne.vorchex.tech'],
   ['marianne', 'L\'Exposé Marianne', 'expose.vorchex.tech'],
@@ -54,7 +60,7 @@ export const FILMS = [
 
 const RECONSTITUTION = 'Reconstitution animée du fonctionnement réel';
 
-// ---------------------------------------------------------------- les seize plans du film
+// ---------------------------------------------------------------- les dix-sept plans du film
 export const PLANS = [
   {
     id: 'ouverture', forme: 'sphere', chapitre: 'Ouverture', carton: 'SCÈNE 01 — L\'ORIGINE', mouvement: 'PLAN FIXE · TRAVELLING AVANT',
@@ -164,10 +170,40 @@ export const PLANS = [
     },
   },
   {
+    id: 'guichet', forme: 'guichet', chapitre: 'Le Guichet', carton: 'ACTE I — LE GUICHET', mouvement: 'TRAVELLING AVANT VERS LA LANTERNE',
+    lumiere: ['guichet', 'lanterne', 0.4],
+    panneau: {
+      sur: '04 — Microsoft Power Platform · Le Guichet', titre: 'Les questions de tous les jours, <em>une réponse sourcée.</em>',
+      texte: 'Dans Atelier Lumen, une PME fictive de 80 salariés, les mêmes questions arrivent cent fois aux RH, à l\'informatique et à la comptabilité. Le Guichet, un agent Copilot Studio, répond d\'après cinq documents internes en citant sa source, ouvre de vrais tickets dans SharePoint, numérotés par Power Automate, et vérifie où en est une facture&nbsp;: sans jamais toucher à un RIB.',
+      chiffres: [['20/20', 'aux dix premières questions du barème, toutes sourcées'], ['1 s', 'd\'exécution pour le flux qui numérote les tickets'], ['5', 'documents internes, sa seule source autorisée']],
+      actions: [{ type: 'preuves', t: 'Voir les captures', liste: ["lumen-guichet-reponse-sourcee","lumen-guichet-ticket","lumen-guichet-tickets-numerotes","lumen-guichet-flux","lumen-guichet-rib","lumen-guichet-consignes"] }],
+    },
+    etiquettes: [
+      { n: 'salarie', t: 'Un salarié', s: 'pose sa question' }, { n: 'lanterne', t: 'Le Guichet', s: 'agent Copilot Studio', fort: true, dy: -0.75 },
+      { n: 'doc3', t: 'Cinq documents internes', s: 'sa seule source', dy: 0.5 }, { n: 'ticket', t: 'Tickets informatiques', s: 'liste SharePoint', dy: 0.75 },
+      { n: 'facture', t: 'Registre des factures', s: 'liste SharePoint', dy: 0.75 }, { n: 'flux', t: 'Power Automate', s: 'numérote le ticket', dy: -0.55 },
+      { n: 'garde', t: 'Le RIB', s: 'jamais changé par mail', cote: 'droite' },
+    ],
+    obstacles: [{ n: 'numero', dx: 1.6, dy: 0.25 }],
+    flux: [['salarie', 'lanterne'], ['lanterne', 'doc3'], ['lanterne', 'ticket'], ['ticket', 'flux'], ['lanterne', 'facture'], ['facture', 'garde']],
+    fil: {
+      titre: 'Fil du Guichet', note: RECONSTITUTION + ' · Atelier Lumen est une entreprise fictive',
+      evenements: [
+        ['salarie', 'lanterne', 'Un salarié pose sa question, comme à un collègue'],
+        ['lanterne', 'doc2', 'Congés payés : la réponse vient de la procédure interne, source citée'],
+        ['salarie', 'lanterne', 'Une panne : le Guichet récapitule le ticket et attend le « oui »'],
+        ['lanterne', 'ticket', 'Le ticket est créé dans SharePoint, titre « À numéroter »'],
+        ['ticket', 'flux', 'Power Automate lui donne son numéro : T-2026-0004'],
+        ['lanterne', 'facture', 'Facture F-2026-0147 : bloquée, et il explique pourquoi'],
+        ['lanterne', 'comptabilite', 'Un RIB changé par simple mail : jamais. Il renvoie vers la comptabilité'],
+      ],
+    },
+  },
+  {
     id: 'doublage', forme: 'doublage', chapitre: 'Agence de doublage', carton: 'ACTE I — L\'AGENCE DE DOUBLAGE', mouvement: 'TRAVELLING LATÉRAL',
     lumiere: ['doublage', 'directeur', 0.3],
     panneau: {
-      sur: '04 — Équipe d\'agents · Doublage vidéo', titre: 'Une vidéo envoyée, <em>revenue doublée avec la voix d\'origine.</em>',
+      sur: '05 — Équipe d\'agents · Doublage vidéo', titre: 'Une vidéo envoyée, <em>revenue doublée avec la voix d\'origine.</em>',
       texte: 'Une vidéo envoyée sur Telegram revient doublée dans une autre langue, avec la voix d\'origine. Un agent directeur coordonne la traduction, la voix et le contrôle qualité&nbsp;; rien ne part sans un clic humain sur «&nbsp;Lancer&nbsp;».',
       chiffres: [['4 min 40', 'pour doubler une vidéo réelle de 2 min 10'], ['8/10', 'au contrôle qualité, voix jamais accélérée'], ['75', 'tests automatisés, 32 workflows n8n']],
     },
@@ -194,7 +230,7 @@ export const PLANS = [
     id: 'standardiste', forme: 'standardiste', chapitre: 'Standardiste vocal', carton: 'ACTE I — LE STANDARDISTE VOCAL', mouvement: 'PANORAMIQUE FILÉ, PUIS TRAVELLING AVANT',
     entree: 'tour',
     panneau: {
-      sur: '05 — Pour les entreprises · Standardiste vocal IA · en service', titre: 'Lucie décroche <em>quand personne ne peut.</em>',
+      sur: '06 — Pour les entreprises · Standardiste vocal IA · en service', titre: 'Lucie décroche <em>quand personne ne peut.</em>',
       texte: 'Elle prend, déplace et annule les rendez-vous, repère les urgences et prévient le responsable. Six fonctions appelées en plein appel. Démo réalisée pour un plombier, réglable pour tout métier qui vit de ses rendez-vous.',
       chiffres: [['6', 'fonctions appelées par l\'agent en plein appel'], ['65', 'tests automatiques au vert'], ['60', 'blocs n8n générés par du code']],
       actions: [{ type: 'film', t: '▶ Voir le film de Lucie', f: 'lucie-film' }, { type: 'preuves', t: 'Voir le workflow n8n', liste: ['01-standardiste-vocal'], fantome: true }],
@@ -222,7 +258,7 @@ export const PLANS = [
   {
     id: 'sms', forme: 'sms', chapitre: 'Accueil par SMS', carton: 'ACTE I — L\'ACCUEIL PAR SMS', mouvement: 'ARC DE CERCLE',
     panneau: {
-      sur: '06 — Pour les entreprises · Accueil client par SMS · en service', titre: 'Un appel manqué, <em>un SMS dans la minute.</em>',
+      sur: '07 — Pour les entreprises · Accueil client par SMS · en service', titre: 'Un appel manqué, <em>un SMS dans la minute.</em>',
       texte: 'L\'IA comprend la demande, propose trois créneaux vraiment libres et réserve, puis rappelle le rendez-vous, gère les annulations et la liste d\'attente. Sans application&nbsp;: un simple SMS suffit.',
       chiffres: [['3', 'créneaux vraiment libres proposés par SMS'], ['69', 'tests automatiques au vert'], ['48', 'blocs n8n générés par du code']],
       actions: [{ type: 'preuves', t: 'Voir le workflow n8n', liste: ['02-accueil-sms'] }],
@@ -247,7 +283,7 @@ export const PLANS = [
   {
     id: 'devis', forme: 'devis', chapitre: 'Devis IA', carton: 'ACTE I — LE DEVIS', mouvement: 'MISE AU POINT, DE LA GRILLE AU DEVIS',
     panneau: {
-      sur: '07 — Pour les entreprises · Devis IA et relance · en service', titre: 'Un devis chiffré en moins d\'une minute, <em>sans un prix inventé.</em>',
+      sur: '08 — Pour les entreprises · Devis IA et relance · en service', titre: 'Un devis chiffré en moins d\'une minute, <em>sans un prix inventé.</em>',
       texte: 'L\'IA ne voit jamais les prix&nbsp;: elle choisit des ouvrages dans la grille de l\'entreprise, et le code calcule chaque montant. Le responsable valide d\'un geste&nbsp;; sans réponse, trois relances sur mesure partent seules.',
       chiffres: [['< 1 min', 'de la demande au brouillon de devis chiffré'], ['0', 'prix fixé par l\'IA : chaque montant vient de la grille'], ['41', 'tests au vert, 44 blocs n8n']],
       actions: [{ type: 'preuves', t: 'Voir le workflow n8n', liste: ['03-devis-ia-relance'] }],
@@ -274,7 +310,7 @@ export const PLANS = [
     id: 'aiguilleur', forme: 'aiguilleur', chapitre: 'Aiguilleur IA', carton: 'ACTE I — L\'AIGUILLEUR', mouvement: 'TRAVELLING D\'ACCOMPAGNEMENT',
     lumiere: ['aiguilleur', 'prisme', 0.45],
     panneau: {
-      sur: '08 — Pour les entreprises · Aiguilleur IA', titre: 'Chaque e-mail trié, résumé <em>et confié au bon collègue.</em>',
+      sur: '09 — Pour les entreprises · Aiguilleur IA', titre: 'Chaque e-mail trié, résumé <em>et confié au bon collègue.</em>',
       texte: 'Il relève la boîte contact@ toutes les 15 secondes. Un seul appel à Claude classe l\'e-mail, mesure l\'urgence, résume et rédige un brouillon. Sous 85&nbsp;% de confiance, une personne tranche.',
       chiffres: [['32/32', 'e-mails de test bien classés'], ['1,5 ct', 'par e-mail analysé'], ['15 s', 'entre deux relèves de la boîte']],
       actions: [{ type: 'preuves', t: 'Voir les 8 workflows n8n', liste: ['06-aiguilleur-ia', '07-aiguilleur-tour-de-controle', '08-aiguilleur-prise-en-charge', '09-aiguilleur-chien-de-garde', '10-aiguilleur-relance-urgences', '12-aiguilleur-corrections', '13-aiguilleur-banc-essai'] }],
@@ -304,7 +340,7 @@ export const PLANS = [
   {
     id: 'rapport', forme: 'rapport', chapitre: 'Le rapport du lundi', carton: 'ACTE I — LE RAPPORT DU LUNDI', mouvement: 'CONTRE-PLONGÉE',
     panneau: {
-      sur: '09 — Pour les entreprises · Le rapport du lundi', titre: 'Un rapport <em>qui se vérifie tout seul.</em>',
+      sur: '10 — Pour les entreprises · Le rapport du lundi', titre: 'Un rapport <em>qui se vérifie tout seul.</em>',
       texte: 'Les erreurs du fichier sont trouvées et écartées, les chiffres calculés par le code, et l\'IA rédige le commentaire. Chaque nombre est comparé aux calculs&nbsp;: un seul chiffre inventé, et le texte est rejeté.',
       chiffres: [['42 239 €', 'd\'erreurs écartées en une semaine'], ['18/18', 'nombres du commentaire IA vérifiés, 0 inventé'], ['9', 'erreurs du fichier trouvées, chaque décision notée']],
       actions: [{ type: 'preuves', t: 'Voir le workflow n8n', liste: ['11-aiguilleur-rapport-du-lundi'] }],
@@ -330,7 +366,7 @@ export const PLANS = [
   {
     id: 'doublons', forme: 'doublons', chapitre: 'Zéro doublon', carton: 'ACTE I — ZÉRO DOUBLON', mouvement: 'PLONGÉE ZÉNITHALE',
     panneau: {
-      sur: '10 — Pour les entreprises · Zéro doublon', titre: 'Un client saisi une fois, <em>partout à jour.</em>',
+      sur: '11 — Pour les entreprises · Zéro doublon', titre: 'Un client saisi une fois, <em>partout à jour.</em>',
       texte: 'Saisi une seule fois dans HubSpot, il apparaît en moins d\'une minute dans la facturation, le tableur et l\'agenda. Si un collègue le ressaisit autrement, le doublon est bloqué, et la raison expliquée en clair.',
       chiffres: [['100 %', 'de précision : aucun vrai client bloqué par erreur'], ['10 000', 'fiches de test jamais vues, dont 800 doublons cachés'], ['99,6 %', 'des doublons bloqués d\'office, 100 % avec la vérification humaine']],
       actions: [{ type: 'preuves', t: 'Voir les workflows n8n', liste: ['04-zero-doublon-synchronisation', '05-zero-doublon-controle-de-nuit'] }],
@@ -359,7 +395,7 @@ export const PLANS = [
     // le titre, le texte et les chiffres ci-dessous sont repris en tête de son dossier complet
     panneau: {
       pleinEcran: true, consigne: 'Cliquez sur un workflow pour l\'ouvrir en grand.',
-      sur: '11 — L\'atelier · 21 workflows n8n réels', titre: 'Tout ce que vous venez de voir <em>tourne vraiment.</em>',
+      sur: '12 — L\'atelier · 21 workflows n8n réels', titre: 'Tout ce que vous venez de voir <em>tourne vraiment.</em>',
       texte: 'Ces 21 workflows sont des captures de mon serveur n8n, auto-hébergé sur un VPS que j\'administre avec Docker et Coolify. Seuls les ports 22, 80 et 443 sont ouverts. Cliquez sur un workflow pour l\'ouvrir.',
       chiffres: [['21', 'workflows n8n à ouvrir ici'], ['3', 'ports ouverts seulement : 22, 80, 443'], ['1', 'n8n central pour toutes les agences']],
     },
@@ -367,7 +403,7 @@ export const PLANS = [
   {
     id: 'sites', forme: 'ecran', chapitre: 'Sites web', carton: 'ACTE II — LES SITES WEB', mouvement: 'CONTRE-PLONGÉE TROIS-QUARTS',
     panneau: {
-      sur: '12 — Sites web · interfaces vivantes', titre: 'Des sites qu\'on <em>ne fait pas que lire.</em>',
+      sur: '13 — Sites web · interfaces vivantes', titre: 'Des sites qu\'on <em>ne fait pas que lire.</em>',
       texte: 'Astro, three.js, GSAP, React&nbsp;: des vitrines et des tableaux de bord pensés comme des expériences. Les trois sites qui s\'allument dans l\'écran sont en ligne.',
       sites: true,
     },
@@ -375,7 +411,7 @@ export const PLANS = [
   {
     id: 'films', forme: 'pellicule', chapitre: 'Films publicitaires', carton: 'ACTE III — LES FILMS', mouvement: 'EFFET VERTIGO, ENTRÉE DANS LA PELLICULE',
     panneau: {
-      sur: '13 — Films publicitaires · motion design en code', titre: 'Des films <em>qui se regardent</em> jusqu\'au bout.',
+      sur: '14 — Films publicitaires · motion design en code', titre: 'Des films <em>qui se regardent</em> jusqu\'au bout.',
       texte: 'Écriture, voix, musique, animation, étalonnage&nbsp;: du script au film livré en 60, 30, 15 et 6 secondes, son mixé à −14 LUFS pour les réseaux.',
       liste: '7 films défilent dans la pellicule. Cliquez sur un film pour le regarder avec le son.',
       note: 'Les pubs PLAQ Chocolat et Sessile sont des maquettes personnelles, non commandées par les marques.',
@@ -383,7 +419,7 @@ export const PLANS = [
   },
   { id: 'films-2', forme: 'pellicule', chapitre: 'Dans la pellicule', carton: 'ACTE III — LES FILMS', mouvement: 'VOL EN IMMERSION', panneauDe: 'films' },
   {
-    id: 'epilogue', forme: 'horizon', chapitre: 'Épilogue', carton: 'ÉPILOGUE — VOTRE TÂCHE', mouvement: 'GRUE ARRIÈRE, PLONGÉE SUR L\'HORIZON',
+    id: 'epilogue', forme: 'horizon', chapitre: 'Épilogue', carton: 'ÉPILOGUE — VOTRE TÂCHE', mouvement: 'TRAVELLING AVANT, LEVER SUR L\'HORIZON',
     lumiere: ['horizon', 'planete', 0.5], entree: 'coupe',
     panneau: {
       sur: 'Épilogue · votre tâche', titre: 'Le prochain système, <em>c\'est le vôtre.</em>', grand: true,
@@ -397,7 +433,7 @@ export const PLANS = [
 export const RECRUTEUR = {
   titre: 'Johanne Pamegne, en 30 secondes',
   recherche: 'Je cherche une <b>alternance en automatisation et IA</b>, ou en développement web, en Île-de-France ou à distance, au rythme choisi par l\'entreprise.',
-  savoir: ['Workflows n8n', 'Agents IA (API Claude)', 'Orchestration multi-agents', 'Tests automatiques', 'Astro, three.js, GSAP', 'React 19, TypeScript', 'Docker, Coolify, VPS', 'Films en code (HyperFrames)'],
+  savoir: ['Workflows n8n', 'Agents IA (API Claude)', 'Orchestration multi-agents', 'Copilot Studio, Power Automate, SharePoint', 'Tests automatiques', 'Astro, three.js, GSAP', 'React 19, TypeScript', 'Docker, Coolify, VPS', 'Films en code (HyperFrames)'],
   preuves: [
     ['Encaisse 2', 'Rhonda et six agents IA pour une boutique (fictive)', '134 tests · 7/7 au contrôle qualité'],
     ['Le Radar', 'Rhonda et quatorze agents pour la recherche d\'alternance', '74 → 34 offres · 0,07 $ par candidature'],
@@ -411,4 +447,4 @@ export const RECRUTEUR = {
   infra: 'Mon propre serveur d\'automatisation : n8n central et PostgreSQL sur un VPS que j\'administre, déployés avec Docker et Coolify. Seuls les ports 22, 80 et 443 sont ouverts.',
 };
 
-trad([WORKFLOWS, SITES, FILMS, PLANS, RECRUTEUR]); // sur les pages /en/ seulement
+trad([WORKFLOWS, CAPTURES_LUMEN, SITES, FILMS, PLANS, RECRUTEUR]); // sur les pages /en/ seulement

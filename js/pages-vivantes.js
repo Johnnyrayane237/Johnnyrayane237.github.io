@@ -19,7 +19,9 @@ const cadrerProjet = (W) => ({ x: (colonne(W) + W) / 2 / W, haut: 0.96 });
 
 async function pageProjet(hote) {
   const lieu = hote.dataset.lieu, L = LIEUX_PHOTO[lieu];
-  const api = await creerRelief(hote, { lieu, cadrer: cadrerProjet, marche: 0.17, deja: document.documentElement.classList.contains('entree') });
+  // la salle de projection montre pour de vrai les films du portfolio
+  const projection = lieu === 'projection' ? { film: '/media/lieux/projection-films.mp4', image: '/media/lieux/projection-films.webp' } : null;
+  const api = await creerRelief(hote, { lieu, mode: projection ? 'projection' : 'lieu', projection, cadrer: cadrerProjet, marche: 0.17, deja: document.documentElement.classList.contains('entree') });
   if (!api) return;
   // on avance d'un bon pas au premier défilement, puis lentement jusqu'au bout de la lecture
   const marcher = () => {
